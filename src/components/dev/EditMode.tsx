@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 에디터 모드 — Shift 를 빠르게 두 번 누르면 켜지고 꺼진다.
+ * 에디터 모드 — Shift 를 빠르게 두 번 누르거나, 화면 왼쪽 아래 [에디터] 버튼을 누르면 켜지고 꺼진다.
  *
  * 켜진 동안 화면의 요소에 마우스를 올리면 테두리로 표시되고, 누르면 그 자리에 "수정 메모"를 남길 수 있다.
  * (링크 · 버튼은 눌러도 동작하지 않는다.) 메모는 이 브라우저(localStorage)에만 저장되고,
@@ -338,7 +338,28 @@ export default function EditMode() {
     showToast(ok ? "수정 목록을 복사했어요. Claude 에게 붙여 넣으세요." : "복사하지 못했어요. 목록을 직접 선택해 복사해 주세요.");
   };
 
-  if (!on) return null;
+  /* 화면 왼쪽 아래 켜기 / 끄기 버튼 — 늘 보인다 (개발 서버에서는 Next.js 표시 버튼 위로 비켜 선다) */
+  const toggle = (
+    <button
+      {...{ [UI_ATTR]: "" }}
+      type="button"
+      className={`${styles.toggle} ${on ? styles.toggleOn : ""} ${process.env.NODE_ENV === "development" ? styles.toggleDev : ""}`}
+      aria-pressed={on}
+      title="에디터 모드 켜기 / 끄기 (Shift 두 번)"
+      onClick={() => {
+        setOn((v) => !v);
+        setDraft(null);
+        setHover(null);
+      }}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+      </svg>
+      {on ? "에디터 끄기" : "에디터"}
+    </button>
+  );
+
+  if (!on) return toggle;
 
   const pageNotes = notes.filter((n) => n.page === page);
   const numberOf = (n: Note) => notes.indexOf(n) + 1;
@@ -350,8 +371,9 @@ export default function EditMode() {
     <div {...{ [UI_ATTR]: "" }} className={styles.root}>
       <div className={styles.bar} role="status">
         <strong>에디터 모드</strong>
-        <span>고칠 곳을 눌러 메모를 남기세요 · 끄기: Shift 두 번 또는 Esc</span>
+        <span>고칠 곳을 눌러 메모를 남기세요 · 끄기: 왼쪽 아래 버튼 · Shift 두 번 · Esc</span>
       </div>
+      {toggle}
 
       {hover ? (
         <div

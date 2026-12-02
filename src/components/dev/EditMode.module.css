@@ -357,3 +357,51 @@
     display: none;
   }
 }
+
+/* 왼쪽 아래 켜기 / 끄기 버튼 — 꺼져 있을 때도 보인다. 작은 버튼 32 · 13 Bold */
+.toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483005;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--card);
+  color: var(--text-strong);
+  font: 700 13px/1 var(--font-sans), sans-serif;
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.12s, background 0.12s;
+}
+
+.toggle:hover {
+  opacity: 1;
+}
+
+.toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggleOn {
+  opacity: 1;
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 개발 서버: Next.js 표시 버튼(왼쪽 아래 N) 위로 */
+.toggleDev {
+  bottom: 68px;
+}
