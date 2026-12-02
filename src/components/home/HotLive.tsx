@@ -81,7 +81,7 @@ export default function HotLive({ hot }: { hot: HomeData["hot"] }) {
         id="hot-title"
         title={
           <>
-            <span aria-hidden="true">🔥 </span>라이브 랭킹 3
+            라이브 랭킹 3
           </>
         }
         desc="지금 시청자나 채팅이 평소보다 급격히 늘어난 채널"

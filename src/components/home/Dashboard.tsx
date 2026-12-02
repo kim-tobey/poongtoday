@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "@/components/ui/AppLink";
 import { Avatar, Delta } from "@/components/ui";
 import RankCrown from "@/components/ui/RankCrown";
@@ -8,12 +7,6 @@ import { SectionHead } from "./parts";
 import WindTimer from "./WindTimer";
 import styles from "./home.module.css";
 
-/** 지표 제목 옆 아이콘 (poonggo.com 의 오늘 별풍선 · 누적 별풍선 아이콘) */
-const STAT_ICON: Partial<Record<StatCardData["kind"], string>> = {
-  don: "/images/ic-stat-today.png",
-  cum: "/images/ic-stat-cum.png",
-};
-
 /* ── 지표 카드 ── */
 function StatCard({ stat }: { stat: StatCardData }) {
   return (
@@ -21,15 +14,6 @@ function StatCard({ stat }: { stat: StatCardData }) {
       className={`${styles.stat} ${styles[`stat_${stat.kind}`]}`}
     >
       <h3 className={styles.statLabel}>
-        {STAT_ICON[stat.kind] ? (
-          <Image
-            src={STAT_ICON[stat.kind]!}
-            alt=""
-            width={22}
-            height={22}
-            className={styles.statIcon}
-          />
-        ) : null}
         {stat.label}
       </h3>
       {/* 숫자 · 단위 옆에 증감률 라벨 (비교 기준 설명은 화면 읽기 프로그램에만) */}
@@ -58,7 +42,7 @@ function WindChart({ wind }: { wind: WindEntry[] }) {
         id="wind-title"
         title={
           <>
-            <span aria-hidden="true">📈 </span>시간 풍력 랭킹 10
+            시간 풍력 랭킹 10
           </>
         }
         desc="최근 1시간, 가장 많은 후원을 받은 스트리머"

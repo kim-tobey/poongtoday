@@ -406,14 +406,6 @@
   color: var(--text-2);
 }
 
-/* 제목 옆 별풍선 아이콘 */
-.statIcon {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-  flex: none;
-}
-
 .statValueRow {
   display: flex;
   flex-wrap: wrap;
