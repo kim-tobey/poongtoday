@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import Link from "@/components/ui/AppLink";
 import { EmptyState, Icon, PageHead } from "@/components/misc/parts";
 import ms from "@/components/misc/misc.module.css";
-import { COMMUNITY_RULES as R, HEAD_LABEL, HEADS, TOPIC_BOARDS, type PostHead, type TopicKey } from "@/data/community";
+import { COMMUNITY_RULES as R, TOPIC_BOARDS, type TopicKey } from "@/data/community";
 import { fmt } from "@/lib/format";
 import { BoardNav } from "./parts";
 import styles from "./community.module.css";
@@ -14,7 +14,6 @@ type Errors = Partial<Record<"board" | "title" | "body" | "files", string>>;
 /** 글쓰기 — 게시판 · 말머리 · 제목 · 본문 · 이미지(파일 이름만, 실제 업로드 없음) · 등록(완료 안내) */
 export default function WriteForm() {
   const [board, setBoard] = useState<TopicKey | "">("");
-  const [head, setHead] = useState<PostHead>("free");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [files, setFiles] = useState<{ name: string; size: number }[]>([]);
@@ -86,7 +85,7 @@ export default function WriteForm() {
         <EmptyState
           icon={<Icon name="check" />}
           title="글을 등록했어요"
-          desc={`${boardInfo.title} · ${HEAD_LABEL[head]} · “${title.trim()}” — 예시 화면이라 실제로 저장되지는 않아요. 글 작성 포인트 ${R.writePoint}P (예시)`}
+          desc={`${boardInfo.title} · “${title.trim()}” — 예시 화면이라 실제로 저장되지는 않아요. 글 작성 포인트 ${R.writePoint}P (예시)`}
         >
           <Link href={`/community/${boardInfo.key}`} className={`${ms.btn} ${ms.btnPrimary}`}>
             게시판으로
@@ -136,19 +135,6 @@ export default function WriteForm() {
           {err("board")}
         </fieldset>
 
-        <fieldset className={ms.field}>
-          <legend className={ms.label} style={{ marginBottom: 8 }}>
-            말머리
-          </legend>
-          <div className={styles.chipRow} role="radiogroup" aria-label="말머리">
-            {HEADS.map((h) => (
-              <button key={h} type="button" role="radio" aria-checked={head === h} className={head === h ? `${ms.chip} ${ms.chipOn}` : ms.chip} onClick={() => setHead(h)}>
-                {HEAD_LABEL[h]}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-
         <div className={ms.field}>
           <label className={ms.label} htmlFor="w-title">
             제목
@@ -168,7 +154,7 @@ export default function WriteForm() {
           <div className={ms.fieldFoot}>
             {err("title")}
             <span className={ms.counter}>
-              {title.length} / {R.titleMax}
+              {title.length} / {R.titleMax}자
             </span>
           </div>
         </div>

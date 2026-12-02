@@ -77,6 +77,8 @@ export interface Post {
   comments: number;
   media: PostMedia;
   body: string[];
+  /** 본문 이미지 (홈 인기글 썸네일과 같은 그림) */
+  images: string[];
   /** 인기 점수 (추천×5 + 댓글×3 + 조회/20 + 미디어 가산) */
   score: number;
   /** 인기 점수 50 이상 → "인기글" 표시 */
@@ -135,6 +137,100 @@ const TOPIC_POSTS: [string, string[]][] = [
 
 const CMT_TXT = ["공감합니다 ㅎㅎ", "저도 그렇게 생각해요", "오 정보 감사합니다!", "이거 몰랐는데 도움됐어요", "다음 방송도 기대되네요", "좋은 글이네요 추천 누르고 갑니다", "ㅋㅋㅋ 레전드"];
 
+/**
+ * 홈(최신글 · 인기글)에 나오는 글 — 제목에 맞는 본문 · 이미지.
+ * 이미지는 sooplive.com 전체 라이브에서 가져온 예시 (홈 인기글 오른쪽 썸네일과 같은 그림).
+ */
+const HOME_POST_EXTRA: Record<string, { body: string[]; images?: string[] }> = {
+  "후원 시급 계산법 정리": {
+    body: [
+      "방송 보다 보면 \"이 방송 시급 얼마야?\" 궁금할 때가 많죠. 제가 쓰는 계산법 정리해 봤어요.",
+      "① 하루 받은 별풍선 수 × 1개당 금액(약 100원) = 하루 후원 금액",
+      "② 하루 후원 금액 ÷ 방송한 시간 = 후원 시급",
+      "예를 들어 8시간 방송에 별풍선 4만 개를 받았다면 4만 × 100원 ÷ 8 = 시간당 약 50만 원이에요. 수수료는 플랫폼 · 계약마다 달라서 빼고 계산했어요.",
+      "풍투데이 시간 풍력 랭킹을 같이 보면 시간대별로 후원이 언제 몰리는지도 알 수 있어요.",
+    ],
+    images: ["/images/post-img-1.jpg"],
+  },
+  "랭킹 보는 법 (초보용)": {
+    body: [
+      "풍투데이 처음 오신 분들을 위해 랭킹 보는 법 간단히 정리해요.",
+      "· 시간 풍력 랭킹: 최근 1시간 동안 후원을 가장 많이 받은 스트리머예요. 매 정각에 다시 집계돼요.",
+      "· 오늘의 랭킹: 플랫폼 탭(SOOP · 치지직 …)을 고르면 후원 · 시청자수 · 큰손 순위를 따로 볼 수 있어요.",
+      "· 라이브 랭킹: 평소보다 시청자나 채팅이 갑자기 늘어난 방송을 10분마다 골라 줘요.",
+      "숫자 옆 초록 · 빨강 표시는 어제 같은 시간과 비교한 증감이에요.",
+    ],
+    images: ["/images/post-img-2.jpg"],
+  },
+  "이번 주 최고 시청자 기록 정리해봤어요": {
+    body: [
+      "이번 주 펀네이션 라이브에서 동시 시청자 기록이 가장 높았던 방송을 모아 봤어요.",
+      "주말 저녁 합동 방송이 역시 강했고, 평일에는 새벽 토크 방송이 의외로 순위에 많이 올라왔어요.",
+      "실시간 탭에서 시청자 수 기준으로 정렬하면 같은 순서로 볼 수 있어요. 빠진 기록 있으면 댓글로 알려 주세요!",
+    ],
+    images: ["/images/post-img-3.jpg"],
+  },
+  "엑셀 방송 입문 가이드": {
+    body: [
+      "엑셀 방송이 처음이신 분들을 위한 짧은 가이드예요.",
+      "엑셀 방송은 여러 방송인이 팀을 나눠 받은 후원을 표(엑셀)처럼 실시간으로 합산해 순위를 겨루는 방송이에요.",
+      "처음엔 팀 하나를 정해서 응원하면서 보면 훨씬 재밌어요. 순위가 바뀌는 순간 채팅이 제일 뜨거워요.",
+      "풍투데이 엑셀 랭킹 메뉴에서 일간 · 월간 팀 순위도 확인해 보세요.",
+    ],
+    images: ["/images/post-img-4.jpg"],
+  },
+  "직관 후기 사진 없이 글만": {
+    body: [
+      "어제 경기장 다녀왔는데 사진을 거의 못 찍어서 글로만 남겨요. (방송 화면 캡처 한 장만 붙여요)",
+      "경기 시작 전부터 응원 소리가 대단했고, 후반에 역전골 나왔을 때는 옆 사람이랑 하이파이브까지 했어요.",
+      "같은 경기 중계한 방송도 나중에 다시 봤는데 현장 분위기가 그대로 느껴지더라고요. 다음엔 같이 가실 분 구해요!",
+    ],
+    images: ["/images/post-img-5.jpg"],
+  },
+  "이번 달 팀 순위 1위 확정인가요?": {
+    body: [
+      "월말까지 며칠 안 남았는데 지금 1위 팀이랑 2위 팀 차이가 꽤 벌어졌더라고요.",
+      "남은 기간에 큰 이벤트 방송이 없으면 이대로 확정일 것 같은데, 다들 어떻게 보세요?",
+    ],
+  },
+  "이번 시즌 엑셀 방송 팀 순위 예측": {
+    body: [
+      "이번 시즌 새로 꾸려진 팀들 보니까 상위권 싸움이 치열할 것 같아요.",
+      "저는 작년 우승 팀이 그래도 1위, 새로 합류한 팀이 깜짝 3위 안에 들 거라고 예상해요. 여러분 예측도 댓글로 남겨 주세요!",
+    ],
+  },
+  "스타 래더 요즘 메타 어떤가요": {
+    body: [
+      "오랜만에 래더 돌려 보는데 예전이랑 빌드가 많이 달라졌네요.",
+      "요즘 많이 쓰는 빌드나 맵별로 조심해야 할 점 알려 주시면 감사하겠습니다.",
+    ],
+  },
+  "이번 패치 챔피언 티어 정리": {
+    body: [
+      "이번 패치 노트랑 솔랭 승률 기준으로 라인별 티어를 정리해 봤어요.",
+      "상향 받은 정글 챔피언들이 확실히 많이 보이고, 미드는 아직 지난 패치 메타가 그대로예요. 개인 의견이라 참고만 해 주세요!",
+    ],
+  },
+  "오늘 라온 방송 보신 분 계세요?": {
+    body: [
+      "오늘 라온 방송 마지막 30분 진짜 레전드였어요.",
+      "다시보기 올라오면 꼭 보세요. 채팅창도 역대급으로 빨랐어요 ㅋㅋ",
+    ],
+  },
+  "FC온 신규 시즌 선수 카드 평가": {
+    body: [
+      "이번 신규 시즌 카드 몇 장 직접 써 봤어요.",
+      "공격수 카드는 체감이 좋은데 수비수는 가격 대비 아쉬운 느낌이에요. 쓰고 계신 분들 후기도 궁금해요.",
+    ],
+  },
+  "이번 주 신작 게임 모아보기": {
+    body: [
+      "이번 주에 나온 신작 게임들 정리해 봤어요.",
+      "방송에서도 벌써 여러 분이 플레이 중이라, 사기 전에 방송으로 먼저 보고 고르는 것도 방법이에요.",
+    ],
+  },
+};
+
 /** 인기글 기준 (기획서 CFG.community) */
 export const COMMUNITY_RULES = {
   pageSize: 10,
@@ -162,11 +258,14 @@ function mediaOf(id: string): PostMedia {
   return h % 11 === 0 || h % 11 === 5 ? "video" : "image";
 }
 
-function makePost(id: string, head: PostHead, topicLabel: string, title: string, user: { nick: string; level: number }, n: Omit<Post, "id" | "topic" | "topicLabel" | "head" | "title" | "author" | "level" | "media" | "score" | "hot" | "body">, body: string[]): Post {
+function makePost(id: string, head: PostHead, topicLabel: string, title: string, user: { nick: string; level: number }, n: Omit<Post, "id" | "topic" | "topicLabel" | "head" | "title" | "author" | "level" | "media" | "score" | "hot" | "body" | "images">, body: string[]): Post {
   const board = TOPIC_BY_LABEL.get(topicLabel)!;
-  const media = mediaOf(id);
+  const extra = HOME_POST_EXTRA[title];
+  if (extra) body = extra.body;
+  const images = extra?.images ?? [];
+  const media: PostMedia = images.length ? "image" : extra ? "" : mediaOf(id);
   const score = n.up * 5 + n.comments * 3 + n.views / 20 + (media === "video" ? 20 : media === "image" ? 10 : 0);
-  return { id, topic: board.key, topicLabel, head, title, author: user.nick, level: user.level, media, body, score, hot: score >= COMMUNITY_RULES.hotMin, ...n };
+  return { id, topic: board.key, topicLabel, head, title, author: user.nick, level: user.level, media, body, images, score, hot: score >= COMMUNITY_RULES.hotMin, ...n };
 }
 
 function buildPosts(): Post[] {
@@ -207,6 +306,11 @@ function buildPosts(): Post[] {
 }
 
 const POSTS = buildPosts();
+
+/** 홈에 나오는 글의 주소 — 파일로 여는 빌드에도 이 글들은 제 화면을 만든다 (제목이 겹치면 첫 글) */
+export const HOME_POST_IDS: string[] = Object.keys(HOME_POST_EXTRA)
+  .map((title) => POSTS.find((p) => p.title === title)?.id)
+  .filter((id): id is string => !!id);
 
 const NOTICES: PinnedNotice[] = [
   { id: "n1", title: "SOOP 계정 연동 및 정보 공개·비공개 설정 안내", date: "11.28", views: 1200 },
@@ -308,7 +412,7 @@ export async function getPost(id: string): Promise<PostData | null> {
  */
 export function postPath(id: string) {
   const samples = SAMPLE_PARAMS.post;
-  if (!FILE_BUILD || samples.includes(id)) return `/community/post/${id}`;
+  if (!FILE_BUILD || samples.includes(id) || HOME_POST_IDS.includes(id)) return `/community/post/${id}`;
   return `/community/post/${samples[seedOf(id) % samples.length]}`;
 }
 

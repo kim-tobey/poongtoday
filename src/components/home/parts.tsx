@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
+import { CountBadge } from "@/components/ui";
 import styles from "./home.module.css";
 
 /** 오른쪽 위 화살표 (전체 보기 링크) */
@@ -39,13 +40,7 @@ export function SectionHead({
           <h2 id={id} className={`${styles.sectionTitle} ds-h6`}>
             {title}
           </h2>
-          {count != null ? (
-            <span className={styles.countBadge}>
-              <span className="sr-only">방송 </span>
-              {count}
-              <span className="sr-only">개</span>
-            </span>
-          ) : null}
+          {count != null ? <CountBadge value={count} label="방송" /> : null}
           {tag}
           {more ? (
             <Link href={more.href} className={styles.more}>

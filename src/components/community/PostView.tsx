@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "@/components/ui/AppLink";
 import { Icon, useToast } from "@/components/misc/parts";
 import ms from "@/components/misc/misc.module.css";
-import { COMMUNITY_RULES, HEAD_LABEL, relTime, type PostComment, type PostData } from "@/data/community";
+import { COMMUNITY_RULES, relTime, type PostComment, type PostData } from "@/data/community";
 import { fmt } from "@/lib/format";
+import { CountBadge } from "@/components/ui";
+import { ChatIcon, ClockIcon, FlagIcon, ShareIcon, ThumbDownIcon, ThumbUpIcon } from "@/components/ui/StatIcons";
 import { DUMMY_USER } from "@/lib/sitemap";
 import { Author, BoardNav, HotTag, postHref } from "./parts";
 import styles from "./community.module.css";
@@ -84,7 +87,6 @@ export default function PostView({ data }: { data: PostData }) {
           <Link href={`/community/${post.topic}`} className={styles.topicTag}>
             {post.topicLabel}
           </Link>
-          <span className={styles.headTag}>{HEAD_LABEL[post.head]}</span>
           {post.hot ? <HotTag /> : null}
         </div>
         <h1 id="post-title" className={styles.postH1}>
@@ -92,16 +94,29 @@ export default function PostView({ data }: { data: PostData }) {
         </h1>
         <div className={styles.postInfo}>
           <Author name={post.author} level={post.level} />
-          <span>{relTime(post.minutes)}</span>
+          <span className={styles.metaIcon}>
+            <ClockIcon />
+            {relTime(post.minutes)}
+          </span>
           <span>조회 {fmt(post.views)}</span>
-          <span>댓글 {comments.length}</span>
+          <span className={styles.metaIcon}>
+            <ChatIcon />
+            <span className="sr-only">댓글</span>
+            {comments.length}
+          </span>
         </div>
 
         <div className={styles.postBody}>
           {post.body.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          {post.media ? (
+          {post.images.length ? (
+            <div className={styles.postImages}>
+              {post.images.map((src) => (
+                <Image key={src} src={src} alt={`${post.title} 첨부 이미지`} width={480} height={270} sizes="(max-width: 767px) 100vw, 480px" className={styles.postImage} />
+              ))}
+            </div>
+          ) : post.media ? (
             <div className={styles.attach}>
               <Icon name="image" />
               {post.media === "video" ? "영상 첨부" : "이미지 첨부"} (예시 화면에서는 표시를 생략해요)
@@ -111,19 +126,19 @@ export default function PostView({ data }: { data: PostData }) {
 
         <div className={styles.actions}>
           <button type="button" className={`${ms.btn} ${vote === "up" ? ms.btnOn : ""}`} aria-pressed={vote === "up"} onClick={() => onVote("up")}>
-            <Icon name="up" />
+            <ThumbUpIcon />
             추천 {up}
           </button>
           <button type="button" className={`${ms.btn} ${vote === "down" ? ms.btnOn : ""}`} aria-pressed={vote === "down"} onClick={() => onVote("down")}>
-            <Icon name="down" />
+            <ThumbDownIcon />
             비추천 {down}
           </button>
           <button type="button" className={ms.btn} onClick={onShare}>
-            <Icon name="share" />
+            <ShareIcon />
             공유
           </button>
           <button type="button" className={ms.btn} aria-expanded={reportOpen} onClick={() => setReportOpen((o) => !o)} disabled={reported}>
-            <Icon name="flag" />
+            <FlagIcon />
             {reported ? "신고함" : "신고"}
           </button>
         </div>
@@ -157,9 +172,12 @@ export default function PostView({ data }: { data: PostData }) {
       </article>
 
       <section className={styles.comments} aria-labelledby="cmt-title">
-        <h2 id="cmt-title" className="ds-h6">
-          댓글 {comments.length}
-        </h2>
+        <div className={styles.cmtTitleRow}>
+          <h2 id="cmt-title" className="ds-h6">
+            댓글
+          </h2>
+          <CountBadge value={comments.length} label="댓글" />
+        </div>
         <form className={styles.commentForm} onSubmit={onComment}>
           <label htmlFor="cmt-input" className="sr-only">
             댓글
@@ -177,9 +195,15 @@ export default function PostView({ data }: { data: PostData }) {
             aria-invalid={!!cmtErr}
             aria-describedby={cmtErr ? "cmt-err" : undefined}
           />
-          <button type="submit" className={`${ms.btn} ${ms.btnPrimary}`}>
-            등록
-          </button>
+          {/* 네이버 카페 · 유튜브 댓글처럼 입력창 아래 줄: 왼쪽 글자 수 · 오른쪽 등록 (카드 안 버튼 높이 36) */}
+          <div className={styles.commentBar}>
+            <span className={styles.commentCount} aria-live="polite">
+              {draft.length} / {COMMUNITY_RULES.commentMax}자
+            </span>
+            <button type="submit" className={`${ms.btn} ${ms.btnPrimary} ${styles.commentSubmit}`}>
+              등록
+            </button>
+          </div>
         </form>
         <div className={ms.fieldFoot}>
           {cmtErr ? (
@@ -187,9 +211,6 @@ export default function PostView({ data }: { data: PostData }) {
               {cmtErr}
             </p>
           ) : null}
-          <span className={ms.counter}>
-            {draft.length} / {COMMUNITY_RULES.commentMax}
-          </span>
         </div>
 
         {comments.length ? (

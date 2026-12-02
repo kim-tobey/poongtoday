@@ -6,6 +6,21 @@ import styles from "./ui.module.css";
 
 export { default as Logo, PlatformLogo } from "./Logo";
 
+/**
+ * 개수 배지 — 제목 옆 숫자 (홈 "펀네이션 라이브 11", 게시글 "댓글 10" 등).
+ * 알약 높이 20 · 최소 폭 24 · 바탕 BG Label 100 · 글자 링크 파랑 Bold 12. DESIGN.md "개수 배지" 참고.
+ * label 은 화면 읽기용 앞말 · unit 은 뒷말 (예: label="댓글" unit="개")
+ */
+export function CountBadge({ value, label, unit = "개" }: { value: number; label?: string; unit?: string }) {
+  return (
+    <span className={styles.countBadge}>
+      {label ? <span className="sr-only">{label} </span> : null}
+      {value}
+      <span className="sr-only">{unit}</span>
+    </span>
+  );
+}
+
 /** 페이지 본문 컨테이너 (콘텐츠 최대 1480px + 좌우 28px) */
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={`${styles.container} ${className ?? ""}`}>{children}</div>;

@@ -146,7 +146,7 @@ export default function InquiryForm() {
           <div className={ms.fieldFoot}>
             {err("title")}
             <span className={ms.counter}>
-              {title.length} / {R.titleMax}
+              {title.length} / {R.titleMax}자
             </span>
           </div>
         </div>

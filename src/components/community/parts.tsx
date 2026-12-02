@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Icon } from "@/components/misc/parts";
 import { postPath } from "@/data/community";
-import { ALL_BOARDS, HEAD_LABEL, relTime, type BoardKey, type PinnedNotice, type Post } from "@/data/community";
+import { ALL_BOARDS, relTime, type BoardKey, type PinnedNotice, type Post } from "@/data/community";
 import { fmt } from "@/lib/format";
+import { ClockIcon } from "@/components/ui/StatIcons";
 import styles from "./community.module.css";
 
 /**
@@ -53,7 +54,11 @@ export function Author({ name, level }: { name: string; level: number }) {
 }
 
 export function HotTag() {
-  return <span className={styles.hotTag}>인기글</span>;
+  return (
+    <span className={styles.hotTag}>
+      <span aria-hidden="true">🔥</span>인기글
+    </span>
+  );
 }
 
 export function MediaMark({ media }: { media: Post["media"] }) {
@@ -90,11 +95,11 @@ export function PostLine({ post, rank, showTopic = true }: { post: Post; rank?: 
         </span>
         <span className={styles.metaLine}>
           <Author name={post.author} level={post.level} />
-          <span aria-hidden="true">·</span>
-          <span>{relTime(post.minutes)}</span>
-          <span aria-hidden="true">·</span>
+          <span className={styles.metaIcon}>
+            <ClockIcon />
+            {relTime(post.minutes)}
+          </span>
           <span>조회 {fmt(post.views)}</span>
-          <span aria-hidden="true">·</span>
           <span>추천 {post.up}</span>
         </span>
       </span>
@@ -107,7 +112,6 @@ export function TableHead() {
   return (
     <li aria-hidden="true">
       <div className={`${styles.tr} ${styles.th}`}>
-        <span className={styles.center}>말머리</span>
         <span>제목</span>
         <span className={styles.cMeta}>
           <span>작성자</span>
@@ -120,16 +124,12 @@ export function TableHead() {
   );
 }
 
-/** 게시판 목록 한 줄: 말머리 · 제목[댓글] · 작성자 Lv · 시간 · 조회 · 추천 */
+/** 게시판 목록 한 줄: 제목[댓글] · 작성자 Lv · 시간 · 조회 · 추천 (말머리 칸은 기획서처럼 없음) */
 export function TableRow({ post, showTopic = false }: { post: Post; showTopic?: boolean }) {
   return (
     <li>
       <Link href={postHref(post.id)} className={styles.tr}>
-        <span className={`${styles.center} ${styles.cHead}`}>
-          <span className={styles.headTag}>{HEAD_LABEL[post.head]}</span>
-        </span>
         <span className={styles.titleLine}>
-          <span className={`${styles.headTag} ${styles.mOnly}`}>{HEAD_LABEL[post.head]}</span>
           {showTopic ? <span className={styles.topicTag}>{post.topicLabel}</span> : null}
           {post.hot ? <HotTag /> : null}
           <span className={styles.postTitle}>{post.title}</span>
@@ -162,11 +162,8 @@ export function NoticeRow({ notice }: { notice: PinnedNotice }) {
   return (
     <li>
       <Link href="/support/notices" className={`${styles.tr} ${styles.pinRow}`}>
-        <span className={`${styles.center} ${styles.cHead}`}>
-          <span className={styles.pinTag}>공지</span>
-        </span>
         <span className={styles.titleLine}>
-          <span className={`${styles.pinTag} ${styles.mOnly}`}>공지</span>
+          <span className={styles.pinTag}>공지</span>
           <span className={styles.postTitle}>{notice.title}</span>
         </span>
         <span className={styles.cMeta}>

@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import EditMode from "@/components/dev/EditMode";
 import "./globals.css";
 
-// 서체(Pretendard · S-Core Dream)는 globals.css 에서 불러온다 — 펀네이션 v2.0 디자인 시스템
+// 서체(본문 Pretendard · 제목 학교안심 알림장)는 globals.css 에서 불러온다 — 펀네이션 v2.0 디자인 시스템
 
 export const metadata: Metadata = {
   title: {

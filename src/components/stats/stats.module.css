@@ -76,7 +76,7 @@ h3.restName {
   margin-bottom: 16px;
 }
 
-/* 글꼴·크기는 전역 .ds-h5 (S-Core Dream 28/1) */
+/* 글꼴·크기는 전역 .ds-h5 (학교안심 알림장 28/1) */
 .title {
   color: var(--text-strong);
 }
@@ -455,7 +455,7 @@ h3.restName {
   gap: 12px;
 }
 
-/* 글꼴·크기는 전역 .ds-h6 (S-Core Dream 19/1) */
+/* 글꼴·크기는 전역 .ds-h6 (학교안심 알림장 19/1) */
 .catTitle {
   color: var(--text-strong);
 }

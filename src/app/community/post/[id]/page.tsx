@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import PostView from "@/components/community/PostView";
 import { Container } from "@/components/ui";
-import { getPost } from "@/data/community";
+import { getPost, HOME_POST_IDS } from "@/data/community";
 import { SAMPLE_PARAMS } from "@/lib/sitemap";
 
 type Props = { params: Promise<{ id: string }> };
 
-/** 정적 빌드(파일로 열기)에서 미리 만들 예시 주소 — 개발 서버에서는 다른 글 주소도 열린다 */
+/** 정적 빌드(파일로 열기)에서 미리 만들 주소 — 예시 글 + 홈 최신글 · 인기글. 개발 서버에서는 다른 글 주소도 열린다 */
 export function generateStaticParams() {
-  return SAMPLE_PARAMS.post.map((id) => ({ id }));
+  return [...new Set([...SAMPLE_PARAMS.post, ...HOME_POST_IDS])].map((id) => ({ id }));
 }
 
 export async function generateMetadata({ params }: Props) {

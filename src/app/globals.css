@@ -8,12 +8,12 @@
  * 3) 라이트 테마는 디자인 시스템에 확정본이 없어, 펀네이션 사이트가 쓰는 라이트 제안값을 같은 역할에 1:1로 대응했다.
  */
 
-/* 서체 — 디자인 시스템 4개 서체 중 풍투데이에서 쓰는 2개 (Pretendard · S-Core Dream) */
+/* 서체 — 본문 Pretendard · 제목(페이지 H5 · 섹션 H6) 학교안심 알림장 */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css");
 /* 이모지 — 토스페이스 (poonggo.com 과 같은 납작한 이모지). 순위 메달 👑🥈🥉 과 --font-sans 에서 쓴다 */
 @import url("https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css");
 
-/* 학교안심 알림장 (눈누, OFL) — 홈 섹션 제목 */
+/* 학교안심 알림장 (눈누, OFL) — 모든 페이지 제목 · 섹션 제목 */
 @font-face {
   font-family: "SchoolSafetyNotification";
   font-weight: 400;
@@ -26,13 +26,6 @@
   font-weight: 700;
   font-display: swap;
   src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimAllimjangTTF-B.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "S-Core Dream";
-  font-weight: 700;
-  font-display: swap;
-  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff") format("woff");
 }
 
 :root {
@@ -86,7 +79,8 @@
   --font-sans: "Pretendard", "Tossface", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
   /* 숫자도 Pretendard (디자인 시스템 4개 서체 외 사용 금지) — 자리 맞춤은 tabular-nums 로 */
   --font-mono: var(--font-sans);
-  --font-score: "S-Core Dream", var(--font-sans); /* 페이지 제목 H5 · 섹션 제목 H6 */
+  /* 페이지 제목 H5 · 섹션 제목 H6 — 학교안심 알림장 (2026-12-02 홈 섹션 제목에서 전체 페이지로 확대, 예전 S-Core Dream) */
+  --font-score: "SchoolSafetyNotification", "Tossface", var(--font-sans);
 
   /* 화면 폭 — XL 콘텐츠 최대 1480 + 좌우 28 = 컨테이너 1536 (design.md 8장) */
   --container-max: 1536px;
@@ -226,13 +220,13 @@ body > main {
   flex: 1;
 }
 
-/* 페이지 제목 H5 · 섹션 제목 H6 (S-Core Dream 7 ExtraBold, 자간 -1%) */
+/* 페이지 제목 H5 · 섹션 제목 H6 (학교안심 알림장 Bold, 자간 0) */
 .ds-h5 {
   font-family: var(--font-score) !important;
   font-weight: 700 !important;
   font-size: 28px !important;
   line-height: 1 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0 !important;
 }
 
 .ds-h6 {
@@ -240,7 +234,7 @@ body > main {
   font-weight: 700 !important;
   font-size: 19px !important;
   line-height: 1 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0 !important;
 }
 
 @media (max-width: 767px) {
