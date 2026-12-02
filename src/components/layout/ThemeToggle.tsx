@@ -21,7 +21,7 @@ export default function ThemeToggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("ptd-theme", next);
+      sessionStorage.setItem("ptd-theme", next); // 이 탭에서만 유지 — 새로 접속하면 다시 다크
     } catch {
       /* 저장이 막혀 있어도 화면 전환은 그대로 동작 */
     }

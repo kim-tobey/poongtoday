@@ -14,8 +14,10 @@ export const metadata: Metadata = {
   description: "SOOP · 유튜브 스트리머의 별풍선, 시청자, 방송 랭킹을 실시간으로 집계합니다.",
 };
 
-// 첫 화면이 그려지기 전에 저장된 테마를 적용해 깜빡임을 막는다.
-const themeScript = `(function(){try{var t=localStorage.getItem('ptd-theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+// 첫 화면이 그려지기 전에 테마를 적용해 깜빡임을 막는다.
+// 접속할 때마다 다크로 시작하고, 라이트로 바꾼 건 그 탭에서 페이지를 옮겨 다니는 동안만 유지 (sessionStorage).
+// 예전에 영구 저장하던 값(localStorage)은 지운다.
+const themeScript = `(function(){var d=document.documentElement;try{localStorage.removeItem('ptd-theme')}catch(e){}try{d.dataset.theme=sessionStorage.getItem('ptd-theme')==='light'?'light':'dark'}catch(e){d.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

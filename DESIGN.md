@@ -20,6 +20,7 @@
 | 역할 | `--bg`, `--card`, `--text`, `--accent` … | 화면 코드가 쓰는 이름. 값은 항상 `--ds-*` 를 가리킴 |
 | 페이지 | `--home-*`, `--soop-*`, `--yt-*` … | 페이지 전용 이름. 값은 역할 토큰 또는 `--ds-*` 만 |
 
+접속할 때 기본은 **다크**. 라이트로 바꾸면 그 탭에서만 유지(sessionStorage `ptd-theme`)하고 새로 접속하면 다시 다크로 시작한다.
 라이트 테마는 `--ds-*` 값 자체를 바꾸므로, `--ds-*` 나 역할 토큰을 쓰면 다크·라이트가 자동으로 맞춰진다.
 
 ## 2. 색상 (Dark)
@@ -72,7 +73,8 @@
 
 | 컴포넌트 | 규격 |
 |---|---|
-| GNB | 높이 64 · BG100 · 아래 선 Border100 · 메뉴 14 Medium(Depth300) / 활성 SemiBold + 2px Primary 밑줄 |
+| GNB | 높이 64 · 글래스 `--glass-bar`(BG100 70%, 라이트 흰 72%) + 뒤 흐림 · 아래 선 Border100 · 메뉴 14 Medium(Depth300) / 활성 SemiBold + 2px Primary 밑줄 |
+| 글래스 | 반투명 배경 + 뒤 흐림 `--glass-blur`(saturate 160~180% · blur 18) · 테두리 `--glass-edge`. 쓰는 곳: GNB(`--glass-bar`, 헤더 `::before` 에 깔아 드롭다운 흐림이 막히지 않게) · 메뉴 드롭다운 · 후원 알림 설정 창(`--glass-pop`, 창 뒤 어둡게 + 흐림 4) · 후원 토스트(`--glass-toast`, 글씨 읽히게 더 진하게). 흐림 미지원 브라우저는 원래 꽉 찬 색. 필터칩처럼 뒤가 단색인 곳에는 쓰지 않음. 되돌리기: `git tag before-glass` |
 | 필터 칩 · 세그먼트 탭 (기간 · 카테고리 · 플랫폼) | 높이 28 · 좌우 12 · 반경 24 · 간격 8 · 기본 Border400 `#31354F` + Normal `#DFE5ED` Medium 12 (BG Cancel보다 한 단계 진하게) / 활성 Primary + 흰 Bold |
 | 태그 | 높이 20 · 2px 8px · 반경 20 · 바탕 `#31354F`(`--tag`) · 글씨 Depth400 `--text-3` 500 11/16 (SOOP 처럼 한 톤 흐리게) |
 | 검색바 | 높이 36 · 좌우 16 · 반경 pill · BG400 · Border400 · 14 Medium |
