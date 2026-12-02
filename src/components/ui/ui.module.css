@@ -224,7 +224,6 @@
   outline: 0;
   background: transparent;
   font: 500 14px/22px var(--font-sans);
-  letter-spacing: 0.25px;
   color: var(--text-strong);
 }
 
