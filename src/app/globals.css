@@ -137,7 +137,7 @@
   --accent: var(--ds-action);
   --accent-hover: var(--ds-action-hover);
   --accent-pressed: var(--ds-action-pressed);
-  --accent-text: var(--ds-link);
+  --accent-text: var(--ds-link); /* 글자 파랑 — 다크 #6CA6FF(밝은 파랑, 어두운 바탕 가독성) · 라이트 #2563EB(진한 파랑). 버튼 파랑(--accent #2C78FD)은 글자에 쓰지 않음 */
   --on-accent: #ffffff;
   --focus: var(--ds-focus);
   --up: var(--ds-success);

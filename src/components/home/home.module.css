@@ -430,6 +430,11 @@
     var(--card);
 }
 
+/* 라이트: 그라데이션 없이 카드 단색 */
+:global(:root[data-theme="light"]) .windCard {
+  background: var(--card);
+}
+
 .windScroll {
   overflow-x: auto;
   scrollbar-width: thin;

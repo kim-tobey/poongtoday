@@ -37,7 +37,7 @@
 | `--text-strong` / `--text` | Strong / Normal | `#FFFFFF` / `#DFE5ED` |
 | `--text-2` / `--text-3` | Depth 300 / 400 | `#969DA8` / `#7C8594` |
 | `--accent` / hover / pressed | 버튼 Primary (`--ds-action*`, 2026-12-02 사용자 지정 파랑) | `#2C78FD` / `#1F66E6` / `#1A57C7` — 버튼 · 켜진 칩 · 진행 막대 등. 차트 파랑은 `--ds-primary` `#4A92FF` 그대로 |
-| `--accent-text` (링크) | | `#6CA6FF` |
+| `--accent-text` (글자 파랑 · 링크) | Link (`--ds-link`) | `#6CA6FF` · 라이트 `#2563EB` — 글자로 쓰는 파랑은 모두 이 색(별풍선 TOP 제목 포함). 버튼 파랑 `#2C78FD` 는 어두운 바탕에서 글자로 읽기 어려워 글자에 쓰지 않음 |
 | `--focus` | Focus | `#81B3FF` |
 | `--up` | Sys/Success | `#48D481` |
 | `--down`, `--live` | Overlay/Live | `#FF4242` |
@@ -110,7 +110,7 @@
 | 홈 검색 띠 바탕 | 이 영역만 위 → 아래 옅은 그라데이션 (산돌구름 검색 섹션 참고). 라이트 `#EDF1FF → #FFFFFF`, 다크 `BG100 + Primary 8% → BG100` · 아래 선 `--line` |
 | 홈 검색창 | 알약 760 × 64 · 왼쪽 24 · 입력 17 Medium · 테두리 2px 바이올렛 원뿔 그라데이션이 6초에 한 바퀴(`@property --search-angle`, 동작 줄이기면 멈춤) · 오른쪽 48px 동그란 Primary 화살표 버튼 · 포커스 시 Primary 18% 링 |
 | 오늘의 지표 | 박스 없음 · 4칸 격자 간격 12 · 칸 사이 왼쪽 선 `--line` · 숫자는 칸 폭 기준 크기(container query) · 증감률 라벨(상승 `--up` / 하락 `--down` 옅은 바탕) |
-| 풍력 막대 그래프 | 카드 안쪽 22/24/16 · 막대 최대 180 · 1위 막대 Warning → 별풍선 주황, 2위 은 `#eef2f8 → #9aa6b8 → #6f7b8f`, 3위 동 `#f3c08f → #c27a43 → #8d4e22`, 그 밖 Primary · 가로 점선 4px/4px Border300, 바닥선 Border400 · 카드 은은한 Primary 빛 |
+| 풍력 막대 그래프 | 카드 안쪽 22/24/16 · 막대 최대 180 · 1위 막대 Warning → 별풍선 주황, 2위 은 `#eef2f8 → #9aa6b8 → #6f7b8f`, 3위 동 `#f3c08f → #c27a43 → #8d4e22`, 그 밖 Primary · 가로 점선 4px/4px Border300, 바닥선 Border400 · 카드 빛: 다크는 오른쪽 위에서 퍼지는 Primary 14% 빛, 라이트는 그라데이션 없이 카드 단색 |
 | 라이브 랭킹 3 | 카드 한 칸 폭 · 행: 프사 40(라이브 링, 순위 표시 없음) · 이름/플랫폼 · 급증 문구(아이콘 + 굵은 %) · 강조 행은 바탕 BG400 + Primary 1px 테두리 · 아래 일시정지 버튼 |
 | 플랫폼 탭 | `Segmented` · 앱 아이콘 16 + 이름 · 내용 세로 가운데(`display:flex; height:100%`) |
 | 라이브 카드 | 썸네일 16:9 (카드 위쪽에 붙음) · LIVE 배지 왼쪽 위 (+ PARTNER 배지) · 별풍선 수(SOOP): 왼쪽 아래 12/10, 별풍선 그림 40 × 37 위에 숫자 900 16px `#ff2f00` + 흰 4px 외곽선 · 메타 12 Medium Depth300, 아이콘 14 |

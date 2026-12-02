@@ -121,6 +121,7 @@
 
 .toneDon {
   --tone: var(--ds-primary);
+  --tone-text: var(--accent-text); /* 글자는 글자 파랑 (다크 밝은 파랑 · 라이트 진한 파랑) */
 }
 
 .toneView {
@@ -142,14 +143,14 @@
   width: 8px;
   height: 8px;
   border-radius: var(--r-4);
-  background: var(--tone);
+  background: var(--tone-text, var(--tone)); /* 점 = 제목과 같은 색 */
   display: block;
   flex: none;
 }
 
 .topTitle {
   font: 700 14px/20px var(--font-sans), sans-serif;
-  color: var(--tone);
+  color: var(--tone-text, var(--tone));
 }
 
 .topPeriod {
@@ -176,7 +177,7 @@
 .topTitleM {
   display: none;
   font: 600 11px/16px var(--font-sans), sans-serif;
-  color: var(--tone);
+  color: var(--tone-text, var(--tone));
 }
 
 .topNameLine {
@@ -209,7 +210,7 @@
 
 .topNum {
   font: 700 18px var(--font-mono), sans-serif;
-  color: var(--tone);
+  color: var(--tone-text, var(--tone));
   letter-spacing: var(--tracking);
 }
 
