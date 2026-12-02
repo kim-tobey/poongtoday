@@ -543,7 +543,7 @@
 }
 
 /* 더보기 · 빈 상태 — Neutral 버튼 */
-/* 더보기 — 표 밖 가운데 파란(Primary) 버튼, 높이 36 · 글자 13 Bold · 반경 8 */
+/* 더보기 — 표 밖 가운데 파란(Primary) 버튼, 높이 40 · 글자 15 Bold · 반경 8 */
 .moreWrap {
   display: flex;
   justify-content: center;
