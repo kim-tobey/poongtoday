@@ -73,14 +73,20 @@
   background: color-mix(in srgb, var(--accent) 18%, var(--card));
 }
 
+/* 라벨 상자 없이 글자만 + 앞에 게임 아이콘 */
 .bannerTag {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-strong);
+  font: 700 14px/20px var(--font-sans);
+}
+
+.bannerTag svg {
+  width: 20px;
   height: 20px;
-  padding: 2px 8px;
-  border-radius: var(--r-20);
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 700 11px/16px var(--font-sans);
+  flex: none;
 }
 
 .bannerText {
@@ -89,7 +95,7 @@
   font: 600 14px/20px var(--font-sans);
 }
 
-.banner svg {
+.bannerArrow {
   width: 18px;
   height: 18px;
   flex: none;

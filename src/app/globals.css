@@ -8,8 +8,9 @@
  * 3) 라이트 테마는 디자인 시스템에 확정본이 없어, 펀네이션 사이트가 쓰는 라이트 제안값을 같은 역할에 1:1로 대응했다.
  */
 
-/* 서체 — 본문 Pretendard · 제목(페이지 H5 · 섹션 H6) 학교안심 알림장 */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css");
+/* 서체 — 본문 스포카 한 산스 네오 (Spoqa Han Sans Neo, OFL · 2026-12-02 Pretendard 에서 교체) · 제목(페이지 H5 · 섹션 H6) 학교안심 알림장
+ * 굵기는 100 · 300 · 400 · 500 · 700 다섯 가지뿐 → 600 은 700 으로, 800 · 900 도 700 으로 보인다 */
+@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@3.3.0/css/SpoqaHanSansNeo.css");
 /* 이모지 — 토스페이스 (poonggo.com 과 같은 납작한 이모지). 순위 메달 👑🥈🥉 과 --font-sans 에서 쓴다 */
 @import url("https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css");
 
@@ -75,10 +76,12 @@
   --ds-av-gap: #0e0e14; /* 링과 사진 사이 어두운 띠 — 다크 기준, 라이트는 아래에서 흰색 */
 
   /* 서체 */
-  /* 이모지는 토스페이스로 (Pretendard 에 이모지가 없어 그다음 글꼴인 토스페이스가 그린다 — poonggo.com 과 같은 이모지) */
-  --font-sans: "Pretendard", "Tossface", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
-  /* 숫자도 Pretendard (디자인 시스템 4개 서체 외 사용 금지) — 자리 맞춤은 tabular-nums 로 */
+  /* 이모지는 토스페이스로 (스포카 한 산스 네오에 이모지가 없어 그다음 글꼴인 토스페이스가 그린다 — poonggo.com 과 같은 이모지) */
+  --font-sans: "Spoqa Han Sans Neo", "Tossface", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+  /* 숫자도 스포카 한 산스 네오 (디자인 시스템 4개 서체 외 사용 금지) — 자리 맞춤은 tabular-nums 로 */
   --font-mono: var(--font-sans);
+  /* 본문 자간 — 스포카 한 산스 네오는 한글 글자 칸이 Pretendard 보다 약 7% 넓고 그 대부분이 양옆 여백이라 벌어져 보인다 → -0.015em 로 살짝만 좁힌다 (-0.03em 은 너무 촘촘했다) */
+  --tracking: -0.015em;
   /* 페이지 제목 H5 · 섹션 제목 H6 — 학교안심 알림장 (2026-12-02 홈 섹션 제목에서 전체 페이지로 확대, 예전 S-Core Dream) */
   --font-score: "SchoolSafetyNotification", "Tossface", var(--font-sans);
 
@@ -201,6 +204,11 @@ body {
   padding: 0;
 }
 
+/* 모든 글자에 본문 자간 (em 은 각 요소의 글자 크기 기준). 클래스에서 따로 정한 자간(제목 0 · 영문 대문자 라벨 +) 이 있으면 그쪽이 이긴다 */
+:where(body, body *) {
+  letter-spacing: var(--tracking);
+}
+
 body {
   background: var(--bg-page);
   background-color: var(--bg);
@@ -227,6 +235,12 @@ body > main {
   font-size: 28px !important;
   line-height: 1 !important;
   letter-spacing: 0 !important;
+}
+
+/* 제목 서체(학교안심 알림장)는 본문 자간(--tracking)을 받지 않는다 — 제목 안의 글자 조각도 0 */
+.ds-h5 *,
+.ds-h6 * {
+  letter-spacing: 0;
 }
 
 .ds-h6 {

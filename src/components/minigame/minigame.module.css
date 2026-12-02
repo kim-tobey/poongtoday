@@ -116,6 +116,7 @@
 .ovTitle {
   margin: 0;
   font: 700 20px/26px var(--font-score);
+  letter-spacing: 0;
   color: var(--text-strong);
 }
 

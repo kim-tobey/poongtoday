@@ -407,7 +407,7 @@
   /* 카드가 좁으면 숫자를 조금 줄여 증감 라벨이 숫자 옆 한 줄에 남게 (가장 긴 숫자 11자 + 단위 + 라벨 기준) */
   font-size: max(18px, min(24px, calc((100cqi - 92px) / 6.6)));
   color: var(--text-strong);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
   flex: none; /* 숫자는 줄이거나 자르지 않는다 — 자리가 모자라면 증감 라벨이 다음 줄로 */
 }
 
@@ -809,7 +809,7 @@
   padding: 0 16px 8px;
 }
 
-/* 카드 제목 — Pretendard Bold 16/20 */
+/* 카드 제목 — 스포카 한 산스 네오 Bold 16/20 */
 .rankTitle {
   margin: 0;
   font: 700 16px/20px var(--font-sans);

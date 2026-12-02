@@ -10,7 +10,7 @@ import f from "@/components/member/form.module.css";
 import { gradeOf, type MissionKey, type ShopData } from "@/data/shop";
 import { fmt } from "@/lib/format";
 import { ShopHead } from "./ShopHead";
-import { AttendIcon, ChatIcon, PencilIcon, PostViewIcon, ProfileViewIcon } from "@/components/ui/StatIcons";
+import { AttendIcon, ChatIcon, GameIcon, PencilIcon, PostViewIcon, ProfileViewIcon } from "@/components/ui/StatIcons";
 import s from "./shop.module.css";
 
 /** 미션 아이콘 — 사이트 공통 아이콘 스타일 (꽉 찬 모양 + 위아래 그라데이션, 흰 디테일) */
@@ -46,10 +46,13 @@ export default function ShopView({ data }: { data: ShopData }) {
 
       <div className={s.stack}>
         <Link href="/minigame" className={s.banner}>
-          <span className={s.bannerTag}>미니게임</span>
+          <span className={s.bannerTag}>
+            <GameIcon />
+            미니게임
+          </span>
           <span className={s.beta}>BETA</span>
           <span className={s.bannerText}>주간 랭킹 1등에게 퀵뷰 · 지금 도전해 보세요</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={s.bannerArrow} viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />
           </svg>
         </Link>

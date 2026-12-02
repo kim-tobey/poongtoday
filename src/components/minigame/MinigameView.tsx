@@ -56,9 +56,9 @@ export default function MinigameView({ data }: { data: MinigameData }) {
             <span className={f.demoNote}>예시 데이터</span>
           </div>
           <p className={s.reset}>
-            매주 월요일 00:00 초기화 · 이번 주 {data.weekLabel}
+            이번 주 {data.weekLabel}
             <br />
-            다음 초기화 {data.resetLabel}
+            다음 초기화 {data.resetLabel} · 매주 월요일
           </p>
           <ol className={s.rankList}>
             {rows.map((r) => (

@@ -132,6 +132,19 @@
   white-space: nowrap;
 }
 
+/* 모바일 2단 카드는 폭이 좁아 "펀네이션 게시판"이 꺾인다 → 이름 아래 줄에 글 수 (모든 카드 같은 모양) */
+@media (max-width: 767px) {
+  .boardCardTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .boardCardTop b {
+    white-space: nowrap;
+  }
+}
+
 .boardCardLatest {
   font: 500 13px/20px var(--font-sans);
   color: var(--text-2);

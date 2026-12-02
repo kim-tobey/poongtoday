@@ -178,3 +178,17 @@ export function ProfileViewIcon() {
     </svg>
   );
 }
+
+/** 미니게임 — 보라 게임패드 + 흰 십자 · 버튼 (상점 미니게임 배너) */
+export function GameIcon() {
+  const id = `mg${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#c79bff" to="#7a46dc" />
+      <path d="M7 5.5h10a5.5 5.5 0 0 1 5.4 6.5l-1 5.3a2.9 2.9 0 0 1-5 1.4l-2-2.2h-4.8l-2 2.2a2.9 2.9 0 0 1-5-1.4l-1-5.3A5.5 5.5 0 0 1 7 5.5z" fill={`url(#${id})`} />
+      <path d="M7.6 9.4v4M5.6 11.4h4" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" />
+      <circle cx="16.4" cy="10.2" r="1.25" fill="#fff" />
+      <circle cx="18.2" cy="12.6" r="1.25" fill="#fff" />
+    </svg>
+  );
+}

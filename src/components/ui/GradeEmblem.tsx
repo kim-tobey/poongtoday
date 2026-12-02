@@ -111,6 +111,7 @@ export default function GradeEmblem({
           top: pct(119 - BOX.y, BOX.h),
           transform: "translate(-50%, -50%)",
           font: `700 ${35 * k}px/1 var(--font-score)`,
+          letterSpacing: 0,
           color: b.num,
           textShadow: `0 ${2 * k}px ${2 * k}px rgba(${b.shadow}, 0.3)`,
           whiteSpace: "nowrap",

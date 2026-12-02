@@ -36,7 +36,7 @@
 .notice {
   margin: 4px 0 0;
   font: 400 12px/1.6 var(--font-sans);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
   color: var(--text-2);
 }
 
@@ -44,13 +44,18 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  max-width: 520px;
+  /* 링크 8개가 한 줄에 들어가는 폭 (스포카 한 산스 네오 기준 약 540px) */
+  max-width: 600px;
   row-gap: 8px;
   column-gap: 20px;
   font: 400 12px/1.6 var(--font-sans);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
   color: var(--text-2);
   flex: none;
+}
+
+.links a {
+  white-space: nowrap;
 }
 
 .links a:hover {

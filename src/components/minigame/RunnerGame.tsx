@@ -195,7 +195,7 @@ export default function RunnerGame({ onBest }: { onBest?: (best: number) => void
     }
 
     // 별 먹은 자리 +20
-    ctx.font = "700 13px Pretendard, sans-serif";
+    ctx.font = "700 13px 'Spoqa Han Sans Neo', sans-serif";
     ctx.textAlign = "center";
     for (const p of wd.pops) {
       const a = Math.max(0, 1 - p.t / 0.7);

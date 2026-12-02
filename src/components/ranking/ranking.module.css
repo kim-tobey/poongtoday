@@ -210,7 +210,7 @@
 .topNum {
   font: 700 18px var(--font-mono), sans-serif;
   color: var(--tone);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
 }
 
 .topUnit {
@@ -848,7 +848,7 @@
   font: 700 20px/28px var(--font-sans);
   color: var(--text-strong);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
   white-space: nowrap;
 }
 
