@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "@/components/ui/AppLink";
 import { fmt } from "@/lib/format";
 import type { LatestPost, PopularPost } from "@/data/home";
@@ -79,6 +80,8 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
                     </span>
                   </span>
                 </span>
+                {/* 오른쪽 1:1 썸네일 */}
+                <Image src={p.thumb} alt="" width={52} height={52} className={styles.popularThumb} />
               </Link>
             </li>
           ))}

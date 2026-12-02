@@ -46,8 +46,14 @@ export default function LiveCard({
     <article className={`${styles.card} ${className ?? ""}`}>
       <div className={styles.thumb}>
         <Image src={item.thumb} alt="" fill sizes="(max-width: 767px) 80vw, 360px" />
-        <LiveBadge className={styles.thumbLive} />
-        {showPlatform ? <span className={styles.thumbPlatform}>{PLATFORM_LABEL[item.platform]}</span> : null}
+        {/* 위쪽 배지 줄: 왼쪽 LIVE · 오른쪽 (파트너면) PARTNER + (켜면) 플랫폼 — LIVE 와 PARTNER 는 같은 모양 · 크기, 색만 다름 */}
+        <div className={styles.thumbBadges}>
+          <LiveBadge />
+          <span className={styles.thumbRight}>
+            {item.partner ? <span className={styles.partnerBadge}>PARTNER</span> : null}
+            {showPlatform ? <span className={styles.thumbPlatform}>{PLATFORM_LABEL[item.platform]}</span> : null}
+          </span>
+        </div>
         {item.platform === "soop" ? <BalloonCount value={item.donation} /> : null}
       </div>
       <div className={styles.body}>
@@ -59,7 +65,6 @@ export default function LiveCard({
           <Link href="/streamer/s16" className={styles.channel}>
             {item.channel}
           </Link>
-          {item.partner ? <span className={styles.partner}>PARTNER</span> : null}
         </div>
         <dl className={styles.stats}>
           <div>

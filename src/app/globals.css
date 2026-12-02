@@ -72,6 +72,8 @@
   --ds-success: #48d481;
   --ds-warning: #f7df4e;
   --ds-live: #ff4242; /* Overlay/Live — LIVE 배지 · 라이브 링 */
+  /* 포인트 그라데이션 — 검색 버튼(산돌 무드) 바이올렛 → 파랑. PARTNER 배지 등 강조 라벨 */
+  --point-gradient: radial-gradient(177.54% 177.54% at 41.25% -42.5%, #e190ff 0%, #2f63f6 100%);
 
   /* 아바타 링 — 금·은·동 = 랭킹 1·2·3위, 라이브 = #FF4242 (design.md 42장) */
   --ds-av-gold: linear-gradient(180deg, #d4a041 -3%, #f7d14e 29%, #fcfbe7 62%, #fbe67b 91%, #8c421d 136%);

@@ -327,7 +327,7 @@
 }
 
 :global(:root[data-theme="light"]) .searchSubmit {
-  background: radial-gradient(177.54% 177.54% at 41.25% -42.5%, #e190ff 0%, #2f63f6 100%);
+  background: var(--point-gradient);
 }
 
 :global(:root[data-theme="light"]) .searchSubmit:hover,
@@ -1044,6 +1044,17 @@
 
 .popularMain .postMeta {
   flex-wrap: wrap;
+}
+
+/* 인기글 오른쪽 썸네일 — 1:1 정사각형 52, 반경 8 */
+.popularThumb {
+  flex: none;
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-8);
+  object-fit: cover;
+  background: var(--ds-bg-400);
 }
 
 /* ───────── 선물 알림 토스트 ───────── */

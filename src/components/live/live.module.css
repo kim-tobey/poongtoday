@@ -77,18 +77,42 @@
   -webkit-text-stroke: 4px #ffffff;
 }
 
-.thumbLive {
+.thumbBadges {
   position: absolute;
   top: 8px;
   left: 8px;
+  right: 8px;
   z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.thumbRight {
+  display: flex;
+  gap: 4px;
+}
+
+/* PARTNER — LIVE 배지와 같은 모양 · 크기(높이 18 · radius 4 · Bold 11), 색은 검색 버튼 포인트 그라데이션 */
+.partnerBadge {
+  font: 700 11px/16px var(--font-sans);
+  letter-spacing: 0;
+  color: var(--on-accent);
+  background: var(--point-gradient);
+  border-radius: var(--r-4);
+  min-width: 36px;
+  height: 18px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
 }
 
 .thumbPlatform {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
   height: 18px;
   display: inline-flex;
   align-items: center;
@@ -139,18 +163,6 @@
 }
 
 /* Tag 규격 (높이 20 · 반경 20) — 파트너는 Primary 글자 */
-.partner {
-  flex: none;
-  height: 20px;
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--r-20);
-  background: var(--tag);
-  color: var(--accent-text);
-  font: 700 10px/16px var(--font-sans);
-  letter-spacing: 0.02em;
-}
 
 .stats {
   display: flex;

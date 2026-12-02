@@ -100,6 +100,8 @@ export interface PopularPost {
   ago: string;
   views: number;
   comments: number;
+  /** 오른쪽 1:1 썸네일 (sooplive.com 전체 라이브에서 가져온 예시) */
+  thumb: string;
 }
 
 export interface GiftEvent {
@@ -436,7 +438,7 @@ export async function getHomeData(): Promise<HomeData> {
     funnation: funnationLive,
     soop: soopLive,
     latestPosts: LATEST.map(([topic, title, comments, ago], i) => ({ id: `latest-${i + 1}`, topic, title, comments, ago })),
-    popularPosts: POPULAR.map(([title, topic, ago, views, comments], i) => ({ id: `popular-${i + 1}`, title, topic, ago, views, comments })),
+    popularPosts: POPULAR.map(([title, topic, ago, views, comments], i) => ({ id: `popular-${i + 1}`, title, topic, ago, views, comments, thumb: `/images/post-thumb-${i + 1}.jpg` })),
     gifts: [
       { name: "루다♥", amount: "1,190", avatar: "/images/wind-3.jpg", ring: 1 },
       { name: "설영욱:)", amount: "5,000", avatar: "/images/wind-9.jpg", ring: 2 },
