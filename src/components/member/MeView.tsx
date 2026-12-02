@@ -89,7 +89,7 @@ function SummaryPanel({ data, nick, onNick, toast }: { data: MemberData; nick: s
             활동 등급
           </h2>
           <div className={m.gradeRow}>
-            <GradeEmblem level={g.cur.level} size={48} showNumber={false} />
+            <GradeEmblem level={g.cur.level} size={48} />
             <div className={m.grow}>
               <p className={m.big}>{g.cur.name}</p>
               <p className={m.sub}>누적 {fmt(data.total)}P</p>

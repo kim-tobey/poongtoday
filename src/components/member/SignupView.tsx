@@ -332,7 +332,7 @@ export default function SignupView() {
             <b>{done.nick}</b> 님, 풍투데이에 오신 걸 환영해요!
           </p>
           <p className={a.badge}>
-            <GradeEmblem level={1} size={24} showNumber={false} />
+            <GradeEmblem level={1} size={24} />
             {done.nick} · Lv.1 · 보유 포인트 0P · @{done.id}
           </p>
           <p className={a.stepDesc}>출석체크와 커뮤니티 활동으로 포인트를 모아 보세요.</p>

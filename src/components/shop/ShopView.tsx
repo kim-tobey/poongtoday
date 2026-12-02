@@ -109,7 +109,7 @@ export default function ShopView({ data }: { data: ShopData }) {
           note="누적 획득 포인트로 Lv.1~Lv.7 활동 등급이 정해져요. 상품 교환에 쓰는 보유 포인트와는 별개입니다."
         >
           <div className={s.gradeNow}>
-            <GradeEmblem level={g.cur.level} size={52} showNumber={false} />
+            <GradeEmblem level={g.cur.level} size={52} />
             <div className={s.gradeNowText}>
               <p>
                 현재 <b>{g.cur.name}</b> · 누적 {fmt(data.total)}P
@@ -125,7 +125,7 @@ export default function ShopView({ data }: { data: ShopData }) {
               const cur = gr.level === g.cur.level;
               return (
                 <li key={gr.level} className={cur ? `${s.grade} ${s.gradeCur}` : s.grade} aria-current={cur ? "true" : undefined}>
-                  <GradeEmblem level={gr.level} size={44} showNumber={false} />
+                  <GradeEmblem level={gr.level} size={44} />
                   <span className={s.gradeName}>
                     Lv <GradeNumber level={gr.level} font={13} />
                   </span>

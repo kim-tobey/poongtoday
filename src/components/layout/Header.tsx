@@ -111,7 +111,7 @@ function AccountMenu() {
       {open && (
         <div className={`${styles.dropdown} ${styles.dropdownEnd}`}>
           <div className={styles.profileSummary}>
-            <GradeEmblem level={DUMMY_USER.level} size={40} showNumber={false} />
+            <GradeEmblem level={DUMMY_USER.level} size={40} />
             <div>
               <strong>Lv.{DUMMY_USER.level}</strong>
               <small>{DUMMY_USER.nickname}님</small>
@@ -205,7 +205,7 @@ export default function Header() {
       {menuOpen && (
         <div id="mobile-menu" className={styles.mobileMenu}>
           <div className={styles.mobileUser}>
-            <GradeEmblem level={DUMMY_USER.level} size={26} showNumber={false} />
+            <GradeEmblem level={DUMMY_USER.level} size={26} />
             <span className={styles.profileTier}>Lv.{DUMMY_USER.level}</span>
             <strong>{DUMMY_USER.nickname}님</strong>
             <Link href="/shop/store" className={styles.points}>
