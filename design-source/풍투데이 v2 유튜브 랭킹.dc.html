@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>
+body{margin:0;background:#e9e7e2;font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+a{color:#0f1012;text-decoration:none}a:hover{color:#3B7CF6}
+.dv-turn{padding:44px 48px 36px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}
+.dv-tid{font:700 10px 'JetBrains Mono',monospace;padding:3px 7px;background:#111;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 'IBM Plex Sans KR',sans-serif;color:#111}
+.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.dv-oid{font:700 10.5px 'JetBrains Mono',monospace;padding:3px 7px;background:rgba(0,0,0,.09);color:#111;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:9px;font:400 11.5px/1.3 'IBM Plex Sans KR',sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{background:#0c0d10;border:1px solid rgba(0,0,0,.1);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);overflow:hidden}
+.dv-opt:target .dv-oid{background:#3B7CF6;color:#fff}
+.dv-pair{display:flex;gap:20px;align-items:flex-start}
+</style></helmet>
+
+<section class="dv-turn" id="t6">
+<div class="dv-thd"><a class="dv-tid" href="#t6">6</a><span class="dv-tname">유튜브 랭킹 — 2a / 2b 디자인 시스템 기반 서브페이지</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="6a">
+<div class="dv-olabel"><a class="dv-oid" href="#6a">6a</a>유튜브 랭킹 · Dark (2a 기준)</div>
+<div class="dv-pair">
+
+<div class="dv-card" style="width:1080px">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid rgba(151,158,170,.24);background:#121417">
+    <div style="flex:1;display:flex;align-items:center"><img src="logo-dark.svg" alt="풍투데이" style="height:24px;width:auto;display:block"></div>
+    <div style="display:flex;gap:22px;font:600 13px 'IBM Plex Sans KR',sans-serif;flex:none">
+      <span style="color:rgba(226,229,234,.61)">홈</span><span style="color:rgba(226,229,234,.61)">플랫폼 통계</span><span style="color:rgba(226,229,234,.61)">숲 방송 랭킹</span><span style="color:rgba(226,229,234,.61)">숲 큰손 랭킹</span><span style="color:#FFFFFF;border-bottom:2px solid #3B7CF6;padding-bottom:3px">유튜브 랭킹</span>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;gap:14px">
+      <span style="font:500 12px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.61)">다크</span>
+      <span style="font:600 12px 'IBM Plex Sans KR',sans-serif;color:rgba(255,255,255,.55)">로그인</span>
+    </div>
+  </div>
+
+  <div style="padding:26px 24px 28px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid rgba(151,158,170,.2);margin-bottom:16px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <img src="plat-youtube.svg" alt="YouTube" style="height:16px;width:auto;display:block">
+          <span style="font:700 22px 'IBM Plex Sans KR',sans-serif;color:#FAFAFB;letter-spacing:-.4px">유튜브 랭킹</span>
+        </div>
+        <div style="display:flex;gap:22px">
+          <sc-for list="{{ subTabs }}" as="t" hint-placeholder-count="3">
+            <span onClick="{{ t.onClick }}" style="font:{{ t.w }} 13px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgD }};padding:0 0 10px;border-bottom:{{ t.bdD }};margin-bottom:-1px;cursor:pointer">{{ t.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px">
+        <span style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.45)">기간</span>
+        <div style="display:flex;gap:4px;background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:7px;padding:3px">
+          <sc-for list="{{ periodTabs }}" as="t" hint-placeholder-count="5">
+            <span onClick="{{ t.onClick }}" style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgD }};background:{{ t.bgD }};border-radius:5px;padding:4px 0;width:64px;text-align:center;cursor:pointer">{{ t.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
+        <div style="background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:10px;padding:14px 16px">
+          <div style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.55)">{{ s.label }}</div>
+          <div style="display:flex;align-items:baseline;gap:4px;margin-top:6px"><span style="font:700 22px 'JetBrains Mono',monospace;color:#FAFAFB;letter-spacing:-.8px">{{ s.value }}</span><span style="font:500 12px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.55)">{{ s.unit }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:10px;padding:10px 12px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font:600 12px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.75)">랭킹 기준</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:#FFFFFF;background:rgba(59,124,246,.22);border:1px solid #3B7CF6;border-radius:14px;padding:5px 11px"><img src="plat-youtube.svg" alt="" style="height:8px;width:auto;display:block">슈퍼챗 합계</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;background:#13151A;border:1px solid rgba(151,158,170,.2);border-radius:8px;padding:7px 11px;width:200px;box-shadow:inset 0 6px 18px rgba(0,0,0,.7),inset 0 2px 5px rgba(0,0,0,.5)">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;flex:none;display:block" fill="none" stroke="rgba(226,229,234,.61)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.4" y1="15.4" x2="20.5" y2="20.5"></line></svg>
+        <span style="font:400 12px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.42)">엑셀 검색</span>
+      </div>
+    </div>
+
+    <div style="background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:10px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:64px 1fr 320px;align-items:center;padding:10px 18px;background:#1A1D22;border-bottom:1px solid rgba(151,158,170,.2)">
+        <span style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.45)">순위</span>
+        <span style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.45)">엑셀</span>
+        <span style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:#5B9AFF;text-align:right">금액<span style="font-size:9px;margin-left:3px">▼</span></span>
+      </div>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+        <div style="display:grid;grid-template-columns:64px 1fr 320px;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(151,158,170,.12)" style-hover="background:#252930">
+          <div style="display:flex;align-items:center">
+            <sc-if value="{{ r.isTop3 }}"><span style="width:26px;text-align:center;font-size:19px;line-height:1">{{ r.medal }}</span></sc-if>
+            <sc-if value="{{ r.notTop3 }}"><span style="width:26px;text-align:center;font:700 13px 'JetBrains Mono',monospace;color:{{ r.rankD }}">{{ r.rank }}</span></sc-if>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <span style="display:block;flex:none;border-radius:50%;padding:2px;background:rgba(151,158,170,.22)"><span style="display:block;border-radius:50%;padding:2px;background:#202329"><span style="width:28px;height:28px;border-radius:50%;background-color:#2A2E35;background-size:cover;background-position:center;background-image:{{ r.img }};display:block"></span></span></span>
+            <span style="font:600 13px 'IBM Plex Sans KR',sans-serif;color:{{ r.nameD }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;justify-content:flex-end">
+            <svg viewBox="0 0 100 4" preserveAspectRatio="none" style="width:120px;height:4px;display:block;flex:none"><rect x="0" y="0" width="100" height="4" rx="2" fill="rgba(151,158,170,.14)"></rect><rect x="0" y="0" width="{{ r.w }}" height="4" rx="2" fill="#FF5A5A"></rect></svg>
+            <span style="font:700 13px 'JetBrains Mono',monospace;color:{{ r.amtD }};min-width:150px;text-align:right">{{ r.amount }}<span style="font:500 11px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.5);margin-left:2px">원</span></span>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 0;font:600 12px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.8);cursor:pointer" style-hover="background:#252930">더보기<span style="font:500 11px 'JetBrains Mono',monospace;color:rgba(226,229,234,.45)">+51위</span></div>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid rgba(151,158,170,.24);background:#121417;padding:22px 24px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font:400 11px/1.6 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.38)">본 사이트의 통계는 각 플랫폼의 공개 데이터를 집계한 것으로 공식 수치와 다를 수 있습니다.<br>© 2026 풍투데이. All rights reserved.</div>
+      <div style="display:flex;gap:14px;font:500 11px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.45)"><span>이용약관</span><span>개인정보처리방침</span><span>광고문의</span></div>
+    </div>
+  </div>
+</div>
+
+<div style="width:360px;height:720px;border-radius:34px;border:8px solid #1c1d21;background:#16181C;overflow-y:auto;overflow-x:hidden;flex:none">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px">
+    <img src="logo-dark.svg" alt="풍투데이" style="height:20px;width:auto;display:block">
+    <div style="display:flex;align-items:center;gap:14px">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block" fill="none" stroke="rgba(226,229,234,.61)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4a7.5 7.5 0 1010.5 10.5z"></path></svg>
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block" fill="none" stroke="rgba(226,229,234,.61)" stroke-width="2.2" stroke-linecap="round"><line x1="3.5" y1="7" x2="20.5" y2="7"></line><line x1="3.5" y1="12" x2="20.5" y2="12"></line><line x1="3.5" y1="17" x2="20.5" y2="17"></line></svg>
+    </div>
+  </div>
+  <div style="padding:0 16px">
+    <div style="display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(151,158,170,.28);width:344px;margin:0 -16px 16px;padding:0 16px;box-sizing:border-box">
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(255,255,255,.55);padding:11px 0;white-space:nowrap;flex:none">홈</span>
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(255,255,255,.55);padding:11px 0;white-space:nowrap;flex:none">플랫폼 통계</span>
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(255,255,255,.55);padding:11px 0;white-space:nowrap;flex:none">숲 방송 랭킹</span>
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(255,255,255,.55);padding:11px 0;white-space:nowrap;flex:none">숲 큰손 랭킹</span>
+      <span style="font:600 13px 'IBM Plex Sans KR',sans-serif;color:#FFFFFF;padding:11px 0;border-bottom:2px solid #3B7CF6;margin-bottom:-1px;white-space:nowrap;flex:none">유튜브 랭킹</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><img src="plat-youtube.svg" alt="YouTube" style="height:12px;width:auto;display:block"><span style="font:700 17px 'IBM Plex Sans KR',sans-serif;color:#FAFAFB">유튜브 랭킹</span></div>
+    <div style="display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(151,158,170,.2);margin-bottom:12px">
+      <sc-for list="{{ subTabs }}" as="t" hint-placeholder-count="3">
+        <span onClick="{{ t.onClick }}" style="font:{{ t.w }} 12.5px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgD }};padding:0 0 9px;border-bottom:{{ t.bdD }};margin-bottom:-1px;cursor:pointer;white-space:nowrap;flex:none">{{ t.label }}</span>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:8px;padding:3px;margin-bottom:12px">
+      <sc-for list="{{ periodTabs }}" as="t" hint-placeholder-count="5">
+        <span onClick="{{ t.onClick }}" style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgD }};background:{{ t.bgD }};border-radius:6px;padding:6px 0;text-align:center;cursor:pointer;white-space:nowrap">{{ t.short }}</span>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
+        <div style="background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:10px;padding:10px 10px">
+          <div style="font:500 10px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.55);white-space:nowrap">{{ s.label }}</div>
+          <div style="font:700 13px 'JetBrains Mono',monospace;color:#FAFAFB;margin-top:4px;white-space:nowrap">{{ s.short }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;background:#13151A;border:1px solid rgba(151,158,170,.18);border-radius:9px;padding:9px 12px;margin-bottom:12px;box-shadow:inset 0 6px 18px rgba(0,0,0,.7),inset 0 2px 5px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.05)">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:none;display:block" fill="none" stroke="rgba(226,229,234,.61)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.4" y1="15.4" x2="20.5" y2="20.5"></line></svg>
+      <span style="font:400 13px 'IBM Plex Sans KR',sans-serif;color:rgba(255,255,255,.42)">엑셀 검색</span>
+    </div>
+    <div style="background:#202329;border:1px solid rgba(151,158,170,.24);border-radius:12px;overflow:hidden;margin-bottom:12px">
+      <sc-for list="{{ rowsM }}" as="r" hint-placeholder-count="10">
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid rgba(151,158,170,.12)">
+          <sc-if value="{{ r.isTop3 }}"><span style="width:22px;text-align:center;font-size:17px;line-height:1;flex:none">{{ r.medal }}</span></sc-if>
+          <sc-if value="{{ r.notTop3 }}"><span style="width:22px;text-align:center;font:700 12px 'JetBrains Mono',monospace;color:{{ r.rankD }};flex:none">{{ r.rank }}</span></sc-if>
+          <span style="display:block;flex:none;border-radius:50%;padding:2px;background:rgba(151,158,170,.22)"><span style="display:block;border-radius:50%;padding:2px;background:#202329"><span style="width:26px;height:26px;border-radius:50%;background-color:#2A2E35;background-size:cover;background-position:center;background-image:{{ r.img }};display:block"></span></span></span>
+          <div style="flex:1;min-width:0">
+            <div style="font:600 12.5px 'IBM Plex Sans KR',sans-serif;color:{{ r.nameD }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</div>
+            <svg viewBox="0 0 100 3" preserveAspectRatio="none" style="width:100%;height:3px;display:block;margin-top:5px"><rect x="0" y="0" width="100" height="3" rx="1.5" fill="rgba(151,158,170,.14)"></rect><rect x="0" y="0" width="{{ r.w }}" height="3" rx="1.5" fill="#FF5A5A"></rect></svg>
+          </div>
+          <div style="text-align:right;flex:none;min-width:86px">
+            <div style="font:700 12.5px 'JetBrains Mono',monospace;color:{{ r.amtD }}">{{ r.amountShort }}</div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 0;font:600 12px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.8)">더보기<span style="font:500 11px 'JetBrains Mono',monospace;color:rgba(226,229,234,.45)">+81위</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:12px 2px 18px;border-top:1px solid rgba(151,158,170,.18)">
+      <span style="font:400 9.5px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.40)">© 2026 풍투데이</span>
+      <div style="display:flex;gap:10px;font:500 9.5px 'IBM Plex Sans KR',sans-serif;color:rgba(226,229,234,.40)"><span>이용약관</span><span>개인정보처리방침</span><span>광고문의</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="6b">
+<div class="dv-olabel"><a class="dv-oid" href="#6b">6b</a>유튜브 랭킹 · Light (2b 기준)</div>
+<div class="dv-pair">
+
+<div class="dv-card" style="width:1080px;background:#FFFFFF">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid rgba(112,119,130,.18);background:#FAFAFB">
+    <div style="flex:1;display:flex;align-items:center"><img src="logo-light.svg" alt="풍투데이" style="height:24px;width:auto;display:block"></div>
+    <div style="display:flex;gap:22px;font:600 13px 'IBM Plex Sans KR',sans-serif;flex:none">
+      <span style="color:rgba(55,56,60,.61)">홈</span><span style="color:rgba(55,56,60,.61)">플랫폼 통계</span><span style="color:rgba(55,56,60,.61)">숲 방송 랭킹</span><span style="color:rgba(55,56,60,.61)">숲 큰손 랭킹</span><span style="color:#1A1C20;border-bottom:2px solid #1B64DA;padding-bottom:3px">유튜브 랭킹</span>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;gap:14px">
+      <span style="font:500 12px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61)">다크</span>
+      <span style="font:600 12px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61)">로그인</span>
+    </div>
+  </div>
+
+  <div style="padding:26px 24px 28px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid rgba(112,119,130,.16);margin-bottom:16px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <img src="plat-youtube-light.svg" alt="YouTube" style="height:16px;width:auto;display:block">
+          <span style="font:700 22px 'IBM Plex Sans KR',sans-serif;color:#1A1C20;letter-spacing:-.4px">유튜브 랭킹</span>
+        </div>
+        <div style="display:flex;gap:22px">
+          <sc-for list="{{ subTabs }}" as="t" hint-placeholder-count="3">
+            <span onClick="{{ t.onClick }}" style="font:{{ t.w }} 13px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgL }};padding:0 0 10px;border-bottom:{{ t.bdL }};margin-bottom:-1px;cursor:pointer">{{ t.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px">
+        <span style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.45)">기간</span>
+        <div style="display:flex;gap:4px;background:#F4F5F6;border:1px solid rgba(112,119,130,.18);border-radius:7px;padding:3px">
+          <sc-for list="{{ periodTabs }}" as="t" hint-placeholder-count="5">
+            <span onClick="{{ t.onClick }}" style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgL }};background:{{ t.bgL }};border-radius:5px;padding:4px 0;width:64px;text-align:center;cursor:pointer">{{ t.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
+        <div style="background:#FFFFFF;border:1px solid rgba(112,119,130,.18);border-radius:10px;padding:14px 16px">
+          <div style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61)">{{ s.label }}</div>
+          <div style="display:flex;align-items:baseline;gap:4px;margin-top:6px"><span style="font:700 22px 'JetBrains Mono',monospace;color:#1A1C20;letter-spacing:-.8px">{{ s.value }}</span><span style="font:500 12px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.55)">{{ s.unit }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#FAFAFB;border:1px solid rgba(112,119,130,.18);border-radius:10px;padding:10px 12px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font:600 12px 'IBM Plex Sans KR',sans-serif;color:#2A2C31">랭킹 기준</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:#1B64DA;background:rgba(27,100,218,.08);border:1px solid #1B64DA;border-radius:14px;padding:5px 11px"><img src="plat-youtube-light.svg" alt="" style="height:8px;width:auto;display:block">슈퍼챗 합계</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;background:#F4F5F6;border:1px solid rgba(112,119,130,.18);border-radius:8px;padding:7px 11px;width:200px">
+        <svg viewBox="0 0 24 24" style="width:16px;height:16px;flex:none;display:block" fill="none" stroke="rgba(55,56,60,.61)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.4" y1="15.4" x2="20.5" y2="20.5"></line></svg>
+        <span style="font:400 12px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.45)">엑셀 검색</span>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid rgba(112,119,130,.18);border-radius:10px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:64px 1fr 320px;align-items:center;padding:10px 18px;background:#F7F8F9;border-bottom:1px solid rgba(112,119,130,.16)">
+        <span style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.5)">순위</span>
+        <span style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.5)">엑셀</span>
+        <span style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:#1B64DA;text-align:right">금액<span style="font-size:9px;margin-left:3px">▼</span></span>
+      </div>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+        <div style="display:grid;grid-template-columns:64px 1fr 320px;align-items:center;padding:8px 18px;border-bottom:1px solid rgba(112,119,130,.1)" style-hover="background:#F7F8F9">
+          <div style="display:flex;align-items:center">
+            <sc-if value="{{ r.isTop3 }}"><span style="width:26px;text-align:center;font-size:19px;line-height:1">{{ r.medal }}</span></sc-if>
+            <sc-if value="{{ r.notTop3 }}"><span style="width:26px;text-align:center;font:700 13px 'JetBrains Mono',monospace;color:{{ r.rankL }}">{{ r.rank }}</span></sc-if>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <span style="display:block;flex:none;border-radius:50%;padding:2px;background:rgba(112,119,130,.2)"><span style="display:block;border-radius:50%;padding:2px;background:#FFFFFF"><span style="width:28px;height:28px;border-radius:50%;background-color:#F1F2F4;background-size:cover;background-position:center;background-image:{{ r.img }};display:block"></span></span></span>
+            <span style="font:600 13px 'IBM Plex Sans KR',sans-serif;color:{{ r.nameL }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;justify-content:flex-end">
+            <svg viewBox="0 0 100 4" preserveAspectRatio="none" style="width:120px;height:4px;display:block;flex:none"><rect x="0" y="0" width="100" height="4" rx="2" fill="rgba(112,119,130,.14)"></rect><rect x="0" y="0" width="{{ r.w }}" height="4" rx="2" fill="#E02D3C"></rect></svg>
+            <span style="font:700 13px 'JetBrains Mono',monospace;color:{{ r.amtL }};min-width:150px;text-align:right">{{ r.amount }}<span style="font:500 11px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.5);margin-left:2px">원</span></span>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 0;font:600 12px 'IBM Plex Sans KR',sans-serif;color:#2A2C31;cursor:pointer" style-hover="background:#F7F8F9">더보기<span style="font:500 11px 'JetBrains Mono',monospace;color:rgba(55,56,60,.45)">+51위</span></div>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid rgba(112,119,130,.18);background:#FAFAFB;padding:22px 24px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font:400 11px/1.6 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.45)">본 사이트의 통계는 각 플랫폼의 공개 데이터를 집계한 것으로 공식 수치와 다를 수 있습니다.<br>© 2026 풍투데이. All rights reserved.</div>
+      <div style="display:flex;gap:14px;font:500 11px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.45)"><span>이용약관</span><span>개인정보처리방침</span><span>광고문의</span></div>
+    </div>
+  </div>
+</div>
+
+<div style="width:360px;height:720px;border-radius:34px;border:8px solid #d8d9dc;background:#FFFFFF;overflow-y:auto;overflow-x:hidden;flex:none">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px">
+    <img src="logo-light.svg" alt="풍투데이" style="height:20px;width:auto;display:block">
+    <div style="display:flex;align-items:center;gap:14px">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block" fill="none" stroke="rgba(55,56,60,.61)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.6" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="21.4"></line><line x1="2.6" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="21.4" y2="12"></line><line x1="5.4" y1="5.4" x2="7.1" y2="7.1"></line><line x1="16.9" y1="16.9" x2="18.6" y2="18.6"></line><line x1="5.4" y1="18.6" x2="7.1" y2="16.9"></line><line x1="16.9" y1="7.1" x2="18.6" y2="5.4"></line></svg>
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;display:block" fill="none" stroke="rgba(55,56,60,.61)" stroke-width="2.2" stroke-linecap="round"><line x1="3.5" y1="7" x2="20.5" y2="7"></line><line x1="3.5" y1="12" x2="20.5" y2="12"></line><line x1="3.5" y1="17" x2="20.5" y2="17"></line></svg>
+    </div>
+  </div>
+  <div style="padding:0 16px">
+    <div style="display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(112,119,130,.18);width:344px;margin:0 -16px 16px;padding:0 16px;box-sizing:border-box">
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61);padding:11px 0;white-space:nowrap;flex:none">홈</span>
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61);padding:11px 0;white-space:nowrap;flex:none">플랫폼 통계</span>
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61);padding:11px 0;white-space:nowrap;flex:none">숲 방송 랭킹</span>
+      <span style="font:500 13px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61);padding:11px 0;white-space:nowrap;flex:none">숲 큰손 랭킹</span>
+      <span style="font:600 13px 'IBM Plex Sans KR',sans-serif;color:#1A1C20;padding:11px 0;border-bottom:2px solid #1B64DA;margin-bottom:-1px;white-space:nowrap;flex:none">유튜브 랭킹</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><img src="plat-youtube-light.svg" alt="YouTube" style="height:12px;width:auto;display:block"><span style="font:700 17px 'IBM Plex Sans KR',sans-serif;color:#1A1C20">유튜브 랭킹</span></div>
+    <div style="display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(112,119,130,.16);margin-bottom:12px">
+      <sc-for list="{{ subTabs }}" as="t" hint-placeholder-count="3">
+        <span onClick="{{ t.onClick }}" style="font:{{ t.w }} 12.5px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgL }};padding:0 0 9px;border-bottom:{{ t.bdL }};margin-bottom:-1px;cursor:pointer;white-space:nowrap;flex:none">{{ t.label }}</span>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#F4F5F6;border:1px solid rgba(112,119,130,.18);border-radius:8px;padding:3px;margin-bottom:12px">
+      <sc-for list="{{ periodTabs }}" as="t" hint-placeholder-count="5">
+        <span onClick="{{ t.onClick }}" style="font:600 11px 'IBM Plex Sans KR',sans-serif;color:{{ t.fgL }};background:{{ t.bgL }};border-radius:6px;padding:6px 0;text-align:center;cursor:pointer;white-space:nowrap">{{ t.short }}</span>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
+        <div style="background:#FFFFFF;border:1px solid rgba(112,119,130,.18);border-radius:10px;padding:10px 10px">
+          <div style="font:500 10px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61);white-space:nowrap">{{ s.label }}</div>
+          <div style="font:700 13px 'JetBrains Mono',monospace;color:#1A1C20;margin-top:4px;white-space:nowrap">{{ s.short }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;background:#F4F5F6;border:1px solid rgba(112,119,130,.18);border-radius:9px;padding:9px 12px;margin-bottom:12px">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:none;display:block" fill="none" stroke="rgba(55,56,60,.61)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.4" y1="15.4" x2="20.5" y2="20.5"></line></svg>
+      <span style="font:400 13px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.61)">엑셀 검색</span>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid rgba(112,119,130,.18);border-radius:12px;overflow:hidden;margin-bottom:12px">
+      <sc-for list="{{ rowsM }}" as="r" hint-placeholder-count="10">
+        <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid rgba(112,119,130,.1)">
+          <sc-if value="{{ r.isTop3 }}"><span style="width:22px;text-align:center;font-size:17px;line-height:1;flex:none">{{ r.medal }}</span></sc-if>
+          <sc-if value="{{ r.notTop3 }}"><span style="width:22px;text-align:center;font:700 12px 'JetBrains Mono',monospace;color:{{ r.rankL }};flex:none">{{ r.rank }}</span></sc-if>
+          <span style="display:block;flex:none;border-radius:50%;padding:2px;background:rgba(112,119,130,.2)"><span style="display:block;border-radius:50%;padding:2px;background:#FFFFFF"><span style="width:26px;height:26px;border-radius:50%;background-color:#F1F2F4;background-size:cover;background-position:center;background-image:{{ r.img }};display:block"></span></span></span>
+          <div style="flex:1;min-width:0">
+            <div style="font:600 12.5px 'IBM Plex Sans KR',sans-serif;color:{{ r.nameL }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</div>
+            <svg viewBox="0 0 100 3" preserveAspectRatio="none" style="width:100%;height:3px;display:block;margin-top:5px"><rect x="0" y="0" width="100" height="3" rx="1.5" fill="rgba(112,119,130,.14)"></rect><rect x="0" y="0" width="{{ r.w }}" height="3" rx="1.5" fill="#E02D3C"></rect></svg>
+          </div>
+          <div style="text-align:right;flex:none;min-width:86px">
+            <div style="font:700 12.5px 'JetBrains Mono',monospace;color:{{ r.amtL }}">{{ r.amountShort }}</div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 0;font:600 12px 'IBM Plex Sans KR',sans-serif;color:#2A2C31">더보기<span style="font:500 11px 'JetBrains Mono',monospace;color:rgba(55,56,60,.45)">+81위</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:12px 2px 18px;border-top:1px solid rgba(112,119,130,.16)">
+      <span style="font:400 9.5px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.45)">© 2026 풍투데이</span>
+      <div style="display:flex;gap:10px;font:500 9.5px 'IBM Plex Sans KR',sans-serif;color:rgba(55,56,60,.45)"><span>이용약관</span><span>개인정보처리방침</span><span>광고문의</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const Y = [
+  ["YM상사", 1940813768], ["라인업컴퍼니", 1467642252], ["홍앤터", 784390665], ["[유엔터] 모험컴퍼니", 776449418], ["콘텐", 767613403],
+  ["지노에이블", 703245580], ["석원하니", 607303239], ["드래곤 에이블", 598161449], ["노블엔스테이블", 507660762], ["로얄골레스 (왕,수,고)", 491093591],
+  ["스타피데이블", 490618223], ["SM상사", 440299431], ["어썸스쿨 AWESOME SCHOOL", 396119810], ["kp컴퍼니", 382773682], ["하나트렌드스 하하", 374416389],
+  ["에스에이블", 352419317], ["아랜엑스테이블", 348158231], ["YC에이블", 336500177], ["NU컴퍼니", 283005800], ["케이에이블", 255015200],
+  ["슬리밍", 237818569], ["HM엔터", 191436145], ["더크의로테이블", 180573218], ["리치에이블", 177214206], ["원투까롱_랜딩", 167072000],
+  ["한성에이블", 166066682], ["엑스에이블_917", 154466822], ["떠나스테이블", 136495700], ["해혼이컴퍼니 라온에이블", 134673992], ["대리그데이블", 112408139],
+  ["CH상사", 97727934], ["엠비크루", 97310800], ["지스본", 95487600], ["메가스테이블", 77688669], ["정화P엔테이블", 65161300],
+  ["윈즈에이블", 62775416], ["하이킨스", 45413100], ["트리오스테이블", 44182994], ["YJ엔터테인먼트", 43199111], ["스타일크루 STYLE CREW", 39077000],
+  ["[SoL]족장크리에이트", 33032200], ["HM크루", 33003300], ["루가상사", 31073300], ["신체케어이블", 27227158], ["온보인컴퍼니", 12711500],
+  ["YS컴퍼니", 10119100], ["퍼퓸스쿨", 8414250], ["러브이크루", 5703800], ["골드에이블", 524000], ["[DE엔터] 은정은", 0]
+];
+const MED = ["👑", "🥈", "🥉"];
+const PERIODS = [["today", "오늘", "오늘", 0.04], ["yesterday", "어제", "어제", 0.045], ["month", "이번 달", "이번달", 1], ["last", "지난 달", "지난달", 1.12], ["custom", "날짜 선택", "날짜", 0.3]];
+function hash(i, s) { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); }
+const f = n => Math.round(n).toLocaleString();
+function short(n) { if (n >= 1e8) { const e = Math.floor(n / 1e8), m = Math.floor((n % 1e8) / 1e4); return e + "억 " + (m ? m.toLocaleString() + "만" : ""); } if (n >= 1e4) return Math.floor(n / 1e4).toLocaleString() + "만"; return f(n) + "원"; }
+
+class Component extends DCLogic {
+  state = { period: "month", sub: 0 };
+  renderVals() {
+    const { period, sub } = this.state;
+    const pi = PERIODS.findIndex(p => p[0] === period), scale = PERIODS[pi][3], month = period === "month";
+    const data = Y.map((y, i) => ({ i, name: y[0], amt: y[1] * scale * (month ? 1 : 0.6 + hash(i, pi + 2) * 0.8) }))
+      .sort((a, b) => b.amt - a.amt);
+    const mx = data[0].amt || 1;
+    const total = data.reduce((s, d) => s + d.amt, 0);
+    const active = data.filter(d => d.amt > 0).length;
+    const rows = data.map((d, r) => {
+      const zero = d.amt <= 0;
+      return { rank: r + 1, medal: MED[r] || "", isTop3: r < 3 && !zero, notTop3: r >= 3 || zero, name: d.name,
+        img: "url(wind-" + ((d.i * 3) % 20 + 1) + ".jpg)", amount: f(d.amt), amountShort: zero ? "0원" : short(d.amt).trim(),
+        w: zero ? 0 : Math.max(2, Math.round(d.amt / mx * 100)),
+        rankD: zero ? "rgba(226,229,234,.35)" : "#5B9AFF", rankL: zero ? "rgba(55,56,60,.35)" : "#1B64DA",
+        nameD: zero ? "rgba(250,250,251,.55)" : "#FAFAFB", nameL: zero ? "rgba(26,28,32,.5)" : "#1A1C20",
+        amtD: zero ? "rgba(226,229,234,.4)" : "#FAFAFB", amtL: zero ? "rgba(55,56,60,.4)" : "#1A1C20" };
+    });
+    return {
+      subTabs: ["엑셀 랭킹", "정화된 랭킹", "Live 유튜브 방송 랭킹"].map((label, i) => ({ label, onClick: () => this.setState({ sub: i }), w: i === sub ? "700" : "500",
+        fgD: i === sub ? "#FFFFFF" : "rgba(226,229,234,.55)", bdD: i === sub ? "2px solid #3B7CF6" : "2px solid transparent",
+        fgL: i === sub ? "#1A1C20" : "rgba(55,56,60,.55)", bdL: i === sub ? "2px solid #1B64DA" : "2px solid transparent" })),
+      periodTabs: PERIODS.map(([k, label, s]) => ({ label, short: s, onClick: () => this.setState({ period: k }),
+        fgD: k === period ? "#FFFFFF" : "rgba(226,229,234,.61)", bgD: k === period ? "#3B7CF6" : "transparent",
+        fgL: k === period ? "#FFFFFF" : "rgba(55,56,60,.61)", bgL: k === period ? "#1B64DA" : "transparent" })),
+      summary: [
+        { label: PERIODS[pi][1] + " 합계", value: f(total), unit: "원", short: short(total).trim() },
+        { label: "1위 · " + data[0].name, value: f(data[0].amt), unit: "원", short: short(data[0].amt).trim() },
+        { label: "후원 발생 엑셀", value: String(active), unit: "곳", short: active + "곳" }
+      ],
+      rows, rowsM: rows.slice(0, 20)
+    };
+  }
+}
+</script>
+</body>
+</html>

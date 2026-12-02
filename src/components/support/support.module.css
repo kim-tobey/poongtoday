@@ -1,0 +1,436 @@
+/* 고객센터 · 문의 · 공지사항 · 업데이트 — 펀네이션 v2.0 역할 토큰만 사용
+   버튼 · 입력 칸 · 빈 상태 · 토스트는 misc/misc.module.css 를 같이 쓴다. */
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.quickCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.quickCard:hover {
+  background: var(--card-hover);
+  border-color: var(--line-strong);
+}
+
+.quickCard b {
+  font: 700 15px/22px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.quickCard span {
+  grid-column: 1;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-3);
+}
+
+.quickCard svg {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--text-3);
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.sectionHead p {
+  margin: 0;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-3);
+}
+
+/* 문의 유형 카드 (고객센터 홈의 링크 · 문의하기의 선택 칸 공용 모양) */
+.types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.type {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  cursor: pointer;
+  min-width: 0;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.type:hover {
+  background: var(--card-hover);
+}
+
+.type input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.typeOn,
+.typeOn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}
+
+.typeIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--r-10);
+  background: var(--elevated);
+  color: var(--accent-text);
+  font: 800 14px/1 var(--font-sans);
+}
+
+.typeOn .typeIcon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.typeText {
+  min-width: 0;
+}
+
+.typeText b {
+  display: block;
+  font: 700 14px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.typeText small {
+  display: block;
+  margin-top: 2px;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+/* 내 문의 내역 */
+.inqRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+li:last-child > .inqRow {
+  border-bottom: 0;
+}
+
+.inqTitle {
+  min-width: 0;
+  font: 600 14px/20px var(--font-sans);
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.inqTitle small {
+  display: block;
+  margin-top: 2px;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-20);
+  font: 600 11px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+.stateReceived {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  color: var(--gold-text);
+}
+
+.stateAnswered {
+  background: color-mix(in srgb, var(--up) 16%, transparent);
+  color: var(--up);
+}
+
+/* 문의하기 폼 */
+.formCard {
+  max-width: 880px;
+}
+
+.done {
+  max-width: 640px;
+}
+
+.doneNo {
+  font: 700 18px/26px var(--font-sans);
+  color: var(--text-strong);
+}
+
+/* 공지사항 */
+.notice {
+  border-bottom: 1px solid var(--line);
+}
+
+.notice:last-child {
+  border-bottom: 0;
+}
+
+.noticeBtn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+}
+
+.noticeBtn:hover {
+  background: var(--card-hover);
+}
+
+.noticeTitle {
+  min-width: 0;
+  font: 600 15px/22px var(--font-sans);
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.noticeDate {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.chev {
+  color: var(--text-3);
+  transition: transform 0.15s;
+}
+
+.noticeBtn[aria-expanded="true"] .chev {
+  transform: rotate(90deg);
+}
+
+.pin {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--r-20);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-text);
+  font: 700 11px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+.pinNone {
+  width: 0;
+  padding: 0;
+}
+
+.noticeBody {
+  padding: 4px 18px 20px;
+}
+
+.noticeBody p {
+  margin: 0 0 10px;
+  font: 400 14px/24px var(--font-sans);
+  color: var(--text);
+}
+
+.noticeMeta {
+  margin: 0 0 12px;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+/* 업데이트 */
+.updates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.update {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px 24px;
+}
+
+.version {
+  font: 800 20px/28px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.version small {
+  display: block;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.update h2 {
+  margin: 0 0 12px;
+  font: 700 16px/22px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.changes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: 500 14px/22px var(--font-sans);
+  color: var(--text);
+}
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-20);
+  font: 700 11px/16px var(--font-sans);
+  white-space: nowrap;
+  flex: none;
+}
+
+.k_new {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-text);
+}
+
+.k_improve {
+  background: color-mix(in srgb, var(--up) 16%, transparent);
+  color: var(--up);
+}
+
+.k_fix {
+  background: var(--elevated);
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .quick,
+  .types {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick {
+    margin-bottom: 24px;
+  }
+
+  .quickCard {
+    padding: 14px 16px;
+  }
+
+  .type {
+    padding: 14px;
+  }
+
+  .inqRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 14px;
+  }
+
+  .inqRow > :first-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .noticeBtn {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 14px;
+  }
+
+  .noticeBtn .pin {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .pinNone {
+    display: none;
+  }
+
+  .noticeTitle,
+  .noticeDate {
+    grid-column: 1;
+  }
+
+  .chev {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  .noticeBody {
+    padding: 0 14px 16px;
+  }
+
+  .update {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .version {
+    font-size: 18px;
+  }
+}

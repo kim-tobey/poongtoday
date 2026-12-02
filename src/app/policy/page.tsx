@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import LegalView from "@/components/misc/LegalView";
+import { Container } from "@/components/ui";
+import { getLegalDoc } from "@/data/legal";
+
+export const metadata: Metadata = { title: "운영정책" };
+
+export default function Page() {
+  return (
+    <Container>
+      <LegalView kind="policy" doc={getLegalDoc("policy")} />
+    </Container>
+  );
+}

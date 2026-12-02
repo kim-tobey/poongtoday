@@ -1,0 +1,277 @@
+/* 미니게임 (/minigame) — 역할 토큰만 사용 */
+
+.eyebrow {
+  margin: 0 0 10px;
+  font: 700 11px/16px var(--font-sans);
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+/* BETA — 헤더 메뉴 배지와 같은 빨강 → 보라 그라데이션 */
+.beta {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #ff4343 0%, #ff3366 22%, #b51fb5 60%, #5a06ff 100%);
+  color: #fff;
+  font: 700 13px/1 var(--font-sans);
+  letter-spacing: 0.02em;
+  vertical-align: 6px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.who {
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+.playCard,
+.rankCard {
+  min-width: 0;
+}
+
+/* ───────── 게임 ───────── */
+
+.game {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.hud b {
+  margin-left: 4px;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.pauseBtn {
+  margin-left: auto;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--r-12);
+  background: var(--ds-bg-200);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.canvas {
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  background: color-mix(in srgb, var(--ds-bg-200) 72%, transparent);
+}
+
+.ovTitle {
+  margin: 0;
+  font: 700 20px/26px var(--font-score);
+  color: var(--text-strong);
+}
+
+.ovText {
+  margin: 0;
+  max-width: 360px;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.ovHint {
+  margin: 0;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.ovScore {
+  margin: 0;
+  font: 700 32px/38px var(--font-sans);
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.ovScore small {
+  margin-left: 2px;
+  font: 600 15px var(--font-sans);
+  color: var(--text-2);
+}
+
+.ovBest {
+  margin: 0;
+  font: 700 13px/20px var(--font-sans);
+  color: var(--gold-text);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 12px/20px var(--font-sans);
+  color: var(--text-3);
+}
+
+.keys kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-4);
+  border: 1px solid var(--line-strong);
+  background: var(--elevated);
+  font: 600 11px/18px var(--font-sans);
+  color: var(--text);
+  text-align: center;
+}
+
+/* ───────── 주간 랭킹 ───────── */
+
+.reset {
+  margin: -6px 0 12px;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+.rankList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rankRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rankRow:last-child {
+  border-bottom: 0;
+}
+
+.rankMe {
+  border-radius: var(--r-8);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.rankNick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 600 14px/20px var(--font-sans);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meTag {
+  flex: none;
+  height: 18px;
+  padding: 1px 6px;
+  border-radius: var(--r-20);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 11px/16px var(--font-sans);
+}
+
+.rankScore {
+  font: 700 14px/20px var(--font-sans);
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.mine {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-10);
+  background: var(--card-hover);
+}
+
+.mineLabel {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.mineValue {
+  font: 700 15px/22px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.mineEmpty {
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.rankNote {
+  margin: 12px 0 0;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .pauseBtn {
+    margin-left: 0;
+  }
+}

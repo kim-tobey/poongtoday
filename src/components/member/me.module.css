@@ -1,0 +1,552 @@
+/* 내 정보 (/me/:tab) — 역할 토큰만 사용 */
+
+.eyebrow {
+  margin: 0 0 10px;
+  font: 700 11px/16px var(--font-sans);
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.nick {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* 왼쪽 탭 메뉴 */
+.menu {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: var(--r-12);
+  background: var(--card);
+  border: 1px solid var(--line);
+  position: sticky;
+  top: 80px;
+}
+
+.menuItem {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--r-8);
+  font: 500 14px/20px var(--font-sans);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.menuItem:hover {
+  background: var(--card-hover);
+  color: var(--text-strong);
+}
+
+.menuOn,
+.menuOn:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.content {
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cardLabel {
+  margin: 0 0 12px;
+  font: 600 13px/20px var(--font-sans);
+  color: var(--text-3);
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.gradeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.big {
+  margin: 0;
+  font: 700 20px/28px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.bigPoint {
+  margin: 0;
+  font: 700 28px/36px var(--font-sans);
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.bigPoint small {
+  margin-left: 2px;
+  font: 600 16px var(--font-sans);
+  color: var(--accent-text);
+}
+
+.sub {
+  margin: 2px 0 0;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.fine {
+  margin: 0;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+.bar {
+  margin: 14px 0 6px;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 10px;
+  font: 600 13px/20px var(--font-sans);
+  color: var(--accent-text);
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* SOOP 연동 */
+.soop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.soopHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.soopHead .cardTitle {
+  margin: 0;
+}
+
+.stateOn,
+.stateOff {
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  font: 600 11px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+.stateOn {
+  background: color-mix(in srgb, var(--up) 18%, transparent);
+  color: var(--up);
+}
+
+.stateOff {
+  background: var(--elevated);
+  color: var(--text-2);
+}
+
+/* 정보 줄 */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child,
+.rowBlock:last-child .row {
+  border-bottom: 0;
+}
+
+.rowBlock {
+  border-bottom: 1px solid var(--line);
+}
+
+.rowBlock .row {
+  border-bottom: 0;
+}
+
+.rowLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 14px/20px var(--font-sans);
+  color: var(--text-strong);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 목록 */
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.favRow,
+.actRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.favRow:last-child,
+.actRow:last-child {
+  border-bottom: 0;
+}
+
+.lockAv {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card-hover);
+  border: 2px solid var(--line-strong);
+  color: var(--text-2);
+}
+
+.lockAv svg {
+  width: 18px;
+  height: 18px;
+}
+
+.starOn {
+  color: var(--gold);
+}
+
+.quote {
+  margin: 4px 0 0;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.time {
+  flex: none;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+  font: 500 14px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.emptyIcon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* 포인트 내역 */
+.pointSum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font: 500 14px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.pointSum b {
+  margin-left: 4px;
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.chips {
+  flex: 0 1 auto;
+}
+
+.ledgerText {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plus {
+  color: var(--up);
+  font-weight: 600;
+}
+
+.minus {
+  color: var(--down);
+  font-weight: 600;
+}
+
+.pending {
+  color: var(--text-3);
+}
+
+/* 교환 내역 */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.exCard {
+  display: grid;
+  gap: 12px;
+}
+
+.exHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.codeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.code {
+  padding: 6px 12px;
+  border-radius: var(--r-8);
+  background: var(--input);
+  border: 1px dashed var(--line-strong);
+  font: 700 14px/20px var(--font-sans);
+  letter-spacing: 0.06em;
+  color: var(--text-strong);
+}
+
+.exFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exFoot .more {
+  margin: 0;
+}
+
+.selfStart {
+  justify-self: start;
+}
+
+/* 폼 */
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.narrow {
+  max-width: 480px;
+}
+
+.narrowForm {
+  max-width: 440px;
+}
+
+.inlineForm {
+  margin: 0 0 16px;
+  padding: 16px;
+  border-radius: var(--r-12);
+  background: var(--card-hover);
+  max-width: 520px;
+}
+
+.inlineForm .btnRow {
+  margin-top: 0;
+}
+
+.timer {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 600 13px/20px var(--font-sans);
+  color: var(--down);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 탈퇴 */
+.warnBox {
+  margin: 8px 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-10);
+  background: color-mix(in srgb, var(--down) 12%, transparent);
+  color: var(--text);
+  font: 500 14px/22px var(--font-sans);
+}
+
+.subTitle {
+  margin: 0 0 8px;
+  font: 700 14px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.wdList {
+  margin: 0;
+  padding: 4px 16px;
+  border-radius: var(--r-10);
+  background: var(--card-hover);
+}
+
+.wdList div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.wdList div:last-child {
+  border-bottom: 0;
+}
+
+.wdList dt {
+  font: 600 13px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.wdList dd {
+  margin: 0;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.doneCard {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* 모바일: 탭 메뉴를 위로, 가로로 넘기기 */
+  .menu {
+    position: static;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menuItem {
+    flex: none;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .soop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .wdList div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .actRow {
+    flex-wrap: wrap;
+  }
+
+  .time {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .inlineForm {
+    padding: 12px;
+  }
+}

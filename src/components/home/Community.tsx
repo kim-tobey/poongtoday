@@ -1,0 +1,89 @@
+import Link from "@/components/ui/AppLink";
+import { fmt } from "@/lib/format";
+import type { LatestPost, PopularPost } from "@/data/home";
+import { postPathByTitle } from "@/data/community";
+import { ChatIcon, ClockIcon } from "@/components/ui/StatIcons";
+import { SectionHead } from "./parts";
+import styles from "./home.module.css";
+
+
+/** 커뮤니티 최신글 · 인기글 (PC 2열) */
+export default function Community({ latest, popular }: { latest: LatestPost[]; popular: PopularPost[] }) {
+  return (
+    <div className={styles.communityGrid}>
+      <section className={`${styles.card} ${styles.postCard}`} aria-labelledby="latest-title">
+        <SectionHead
+          id="latest-title"
+          title="커뮤니티 최신글"
+          desc="토픽 구분 없이 가장 최근에 올라온 글 7개 · 공지 제외"
+          more={{ href: "/community", label: "커뮤니티 가기" }}
+          className={styles.postHead}
+        />
+        <ul className={styles.postList}>
+          {latest.map((p) => (
+            <li key={p.id}>
+              <Link href={postPathByTitle(p.title)} className={styles.postRow}>
+                <span className={styles.topicTag}>{p.topic}</span>
+                <span className={styles.postTitle}>{p.title}</span>
+                <span className={styles.postMeta}>
+                  <span className={styles.metaIcon}>
+                    <ChatIcon />
+                    <span className="sr-only">댓글</span>
+                    {p.comments}
+                  </span>
+                  <span className={styles.metaIcon}>
+                    <ClockIcon />
+                    {p.ago}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${styles.card} ${styles.postCard}`} aria-labelledby="popular-title">
+        <SectionHead
+          id="popular-title"
+          title="커뮤니티 인기글"
+          desc="오늘 함께 나누고 싶은 이야기"
+          more={{ href: "/community", label: "전체 보기" }}
+          className={styles.postHead}
+        />
+        <ol className={styles.postList}>
+          {popular.map((p, i) => (
+            <li key={p.id}>
+              <Link href={postPathByTitle(p.title)} className={`${styles.postRow} ${styles.popularRow}`}>
+                <span className={styles.popularRank} aria-label={`${i + 1}위`}>
+                  {i + 1}
+                </span>
+                <span className={styles.popularMain}>
+                  <span className={styles.popularTitleRow}>
+                    <span className={styles.hotTag}>
+                      <span aria-hidden="true">🔥</span>인기글
+                    </span>
+                    <span className={styles.postTitle}>{p.title}</span>
+                  </span>
+                  <span className={styles.postMeta}>
+                    {/* 토픽은 최신글과 같은 라벨 모양 */}
+                    <span className={styles.topicTag}>{p.topic}</span>
+                    <span className={styles.metaIcon}>
+                      <ClockIcon />
+                      {p.ago}
+                    </span>
+                    <span>조회 {fmt(p.views)}</span>
+                    <span className={styles.metaIcon}>
+                      <ChatIcon />
+                      <span className="sr-only">댓글</span>
+                      {p.comments}
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}

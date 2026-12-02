@@ -1,0 +1,1395 @@
+/*
+ * 홈(/) — 개편 2단계. 내용은 개편 기획서, 모양은 펀네이션 v2.0 디자인 시스템 토큰만 사용.
+ * PC ≥ 768px · 모바일 ≤ 767px (한 줄).
+ */
+
+/* 검색바 테두리 회전 각도 — 각도를 애니메이션하려면 등록이 필요하다 */
+@property --search-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes searchSpin {
+  to {
+    --search-angle: 360deg;
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── 페이지 전용 색 (모두 디자인 시스템 토큰 참조) ── */
+.home {
+  /* 순위 막대 색 (데이터 시리즈) */
+  --home-bar-1: var(--ds-success);
+  --home-bar-2: var(--ds-warning);
+  --home-bar-3: var(--ds-primary);
+  --home-bar-4: var(--chart-don);
+  --home-bar-5: var(--ds-tertial);
+  --home-bar-6: var(--ds-text-400);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.section {
+  min-width: 0;
+}
+
+/* ───────── 공통 ───────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.sectionHeadFlush {
+  margin-bottom: 0;
+}
+
+.sectionHeadMain {
+  min-width: 0;
+  flex: 1;
+}
+
+.sectionTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+/* 글꼴은 전역 ds-h6 */
+.sectionTitle {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.countBadge {
+  height: 20px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--ds-bg-label-100);
+  color: var(--accent-text);
+  font: 700 12px/16px var(--font-sans);
+}
+
+.sectionDesc {
+  margin: 8px 0 0;
+  font: 500 13px/18px var(--font-sans);
+  color: var(--text-2);
+}
+
+.sectionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.more {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.more svg,
+.rankMore svg {
+  width: 12px;
+  height: 12px;
+}
+
+.more:hover {
+  color: var(--accent-text);
+}
+
+.miniTag {
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  font: 500 11px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+.miniTagWrap {
+  height: auto;
+  min-height: 20px;
+  white-space: normal;
+}
+
+.miniTag_neutral {
+  background: var(--tag);
+  color: var(--text-2);
+}
+
+.miniTag_accent {
+  background: var(--tag);
+  color: var(--accent-text);
+}
+
+.miniTag_live {
+  background: color-mix(in srgb, var(--ds-live) 14%, transparent);
+  color: var(--live);
+}
+
+.nameLink:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+
+
+/* ───────── 히어로 + 검색 ───────── */
+.hero {
+  /* 검색 영역만 위 → 아래로 살짝 그라데이션 (산돌구름 메인 검색 섹션 참고).
+     다크: 위쪽에 Primary 를 8% 섞은 옅은 남색 → 아래 BG100 */
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ds-primary) 8%, var(--bg-chrome)) 0%,
+    var(--bg-chrome) 100%
+  );
+  border-bottom: 1px solid var(--line);
+}
+
+/* 라이트: 산돌 검색 섹션처럼 위쪽 옅은 라벤더 블루(#D4DDFF 를 흰색에 약 35%) → 아래 흰색 */
+:global(:root[data-theme="light"]) .hero {
+  background: linear-gradient(180deg, #edf1ff 0%, #ffffff 100%);
+}
+
+.heroInner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  /* 높이 350 고정, 검색창 · 인기 검색어는 세로 가운데 */
+  box-sizing: border-box;
+  min-height: 350px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* 검색바 A안 — 알약 + 파랑 → 보라 그라데이션 테두리 + 동그란 화살표 버튼 (Perplexity · Arc 계열).
+   색은 우리 디자인 시스템: 바탕 BG400(--input), 테두리 Primary → Tertial, 버튼 Primary */
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(760px, 100%);
+  height: 64px;
+  padding: 0 8px 0 24px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-pill);
+  /* 테두리: 파랑 바탕에 바이올렛(Tertial) 빛 한 줄기가 천천히 한 바퀴씩 돈다 */
+  background:
+    linear-gradient(var(--input), var(--input)) padding-box,
+    conic-gradient(
+        from var(--search-angle),
+        var(--ds-primary) 0deg,
+        var(--ds-primary) 200deg,
+        color-mix(in srgb, var(--ds-tertial) 70%, var(--ds-primary)) 260deg,
+        var(--ds-tertial) 300deg,
+        var(--ds-primary) 360deg
+      )
+      border-box;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ds-primary) 10%, transparent);
+  animation: searchSpin 6s linear infinite;
+  transition: box-shadow 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchBox {
+    animation: none;
+  }
+}
+
+.searchBox > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--text-3);
+}
+
+.searchBox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 500 17px/24px var(--font-sans);
+  color: var(--text-strong);
+  padding: 0;
+}
+
+.searchBox input::placeholder {
+  color: var(--text-3);
+}
+
+.searchBox:focus-within {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--ds-primary) 18%, transparent),
+    0 10px 30px color-mix(in srgb, var(--ds-primary) 16%, transparent);
+}
+
+/* 동그란 Primary 버튼 (화살표) */
+.searchSubmit {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--on-accent);
+  background: var(--accent);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.searchSubmit svg {
+  width: 20px;
+  height: 20px;
+}
+
+.searchSubmit:hover {
+  background: var(--accent-hover);
+  transform: translateX(1px);
+}
+
+.searchSubmit:active {
+  background: var(--accent-pressed);
+  transform: scale(0.96);
+}
+
+.hotSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.hotLabel {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+/* 라이트 모드 — 산돌구름(sandollcloud.com) 메인 검색창 무드.
+   검색 띠는 다크와 같이 흰 띠 + 아래 선(원래대로), 검색창 테두리는 산돌 파랑(#91B4FF → #345CC8)에 보라 빛, 버튼은 산돌 보라 → 파랑 원형 그라데이션 */
+:global(:root[data-theme="light"]) .searchBox {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(
+        from var(--search-angle),
+        #91b4ff 0deg,
+        #345cc8 160deg,
+        #91b4ff 220deg,
+        #e190ff 290deg,
+        #91b4ff 360deg
+      )
+      border-box;
+  box-shadow: 0 8px 24px rgba(65, 115, 250, 0.1);
+}
+
+:global(:root[data-theme="light"]) .searchSubmit {
+  background: radial-gradient(177.54% 177.54% at 41.25% -42.5%, #e190ff 0%, #2f63f6 100%);
+}
+
+:global(:root[data-theme="light"]) .searchSubmit:hover,
+:global(:root[data-theme="light"]) .searchSubmit:active {
+  background: radial-gradient(177.54% 177.54% at 41.25% -42.5%, #d47cf7 0%, #2a52c7 100%);
+}
+
+/* FilterChip/S */
+.hotChip {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-2);
+  background: var(--elevated);
+  border-radius: var(--r-24);
+  padding: 0 12px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.hotChip:hover {
+  color: var(--text-strong);
+  background: var(--line-strong);
+}
+
+
+
+
+
+
+
+/* ───────── 오늘의 지표 (한 줄 4칸) ───────── */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* 지표 4칸: 박스 없이 — 칸 사이는 세로 구분선만 */
+.stat {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 16px 4px 20px;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+}
+
+.stat:first-child {
+  padding-left: 4px;
+  border-left: 0;
+}
+
+.stat_don {
+  --stat-color: var(--chart-don);
+}
+
+.stat_cum {
+  --stat-color: var(--chart-cum);
+}
+
+.stat_view {
+  --stat-color: var(--chart-view);
+}
+
+.stat_live {
+  --stat-color: var(--ds-tertial);
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: 600 13px/18px var(--font-sans);
+  color: var(--text-2);
+}
+
+/* 제목 옆 별풍선 아이콘 */
+.statIcon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+}
+
+.statValueRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin: 8px 0 4px;
+  min-width: 0;
+}
+
+.statValue {
+  font: 700 24px/30px var(--font-sans);
+  /* 카드가 좁으면 숫자를 조금 줄여 증감 라벨이 숫자 옆 한 줄에 남게 (가장 긴 숫자 11자 + 단위 + 라벨 기준) */
+  font-size: max(18px, min(24px, calc((100cqi - 92px) / 6.6)));
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+  flex: none; /* 숫자는 줄이거나 자르지 않는다 — 자리가 모자라면 증감 라벨이 다음 줄로 */
+}
+
+.statUnit {
+  font: 600 13px/18px var(--font-sans);
+  color: var(--text-2);
+}
+
+
+
+
+
+/* ───────── 1시간 풍력 TOP 10 — 1~10위 세로 막대를 가로로 ───────── */
+/* 제목까지 카드 안에 — 오른쪽 위에서 퍼지는 옅은 강조색 빛 (풍고 한시간 풍력 카드 참고, 색은 우리 --accent) */
+.windCard {
+  padding: 22px 24px 16px;
+  border-radius: var(--r-20, 20px);
+  background:
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 38%),
+    var(--card);
+}
+
+.windScroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.windScroll:focus-visible {
+  outline: 2px solid var(--focus, var(--accent));
+  outline-offset: 2px;
+}
+
+.windChart {
+  /* 아래 이름 칸 높이 · 막대 최대 높이(Dashboard BAR_MAX) — 눈금선 위치를 맞춘다 */
+  --wind-label: 46px;
+  --wind-bar-max: 180px;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(72px, 1fr));
+  gap: 8px;
+  min-width: 720px;
+}
+
+/* 눈금선: 막대 영역에 45px 마다 점선 — DESIGN.md 의 선 색 Border 300 (기획서 시간 풍력 그래프의 가로 눈금 참고) */
+.windChart::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--wind-label);
+  height: var(--wind-bar-max);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 44px,
+    var(--ds-border-300) 44px 45px
+  );
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 4px, transparent 4px 8px);
+  mask-image: repeating-linear-gradient(to right, #000 0 4px, transparent 4px 8px);
+}
+
+/* 바닥선: 이어진 선 — Border 400 (--line-strong), 점선보다 한 단계 진하게 */
+.windChart::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--wind-label);
+  height: 1px;
+  pointer-events: none;
+  background: var(--line-strong);
+}
+
+.windCol {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.windLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  border-radius: var(--r-8);
+  padding: 4px 2px 0;
+  color: inherit;
+}
+
+.windLink:hover .windBar {
+  filter: brightness(1.15);
+}
+
+.windLink:hover .windName {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+/* 아바타 · 값 · 막대를 바닥에 붙여 막대 높이만큼 위로 쌓는다 */
+.windStack {
+  flex: 1;
+  width: 100%;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* 프사 + 1 · 2 · 3위 왕관 (왕관은 프사 왼쪽 위에 겹친다) */
+.windAvatar {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.windValue {
+  font: 700 13px/18px var(--font-sans);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.windBar {
+  display: block;
+  width: min(44px, 70%);
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--soop-bar-top, var(--ds-primary)), var(--soop-bar-bottom, var(--ds-primary)));
+}
+
+.windChamp .windBar {
+  background: linear-gradient(180deg, var(--ds-warning), var(--chart-don));
+}
+
+.windChamp .windValue {
+  color: var(--gold-text);
+}
+
+/* 2위 은 · 3위 동 (1위 금과 같은 결: 위가 밝고 아래가 진한 그라데이션) */
+.windSilver .windBar {
+  background: linear-gradient(180deg, #eef2f8, #9aa6b8 55%, #6f7b8f);
+}
+
+.windBronze .windBar {
+  background: linear-gradient(180deg, #f3c08f, #c27a43 55%, #8d4e22);
+}
+
+.windLabel {
+  width: 100%;
+  height: var(--wind-label);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 9px;
+  text-align: center;
+}
+
+.windRank {
+  font: 600 11px/14px var(--font-sans);
+  color: var(--text-3);
+}
+
+.windName {
+  max-width: 100%;
+  font: 600 13px/18px var(--font-sans);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.windHint {
+  display: none;
+  margin: 8px 0 0;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* 순위 행 공통 */
+.rowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rowName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rowName .nameLink {
+  font: 600 13px/18px var(--font-sans);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.rowValue {
+  font: 700 13px/18px var(--font-sans);
+  color: var(--text-strong);
+  flex: none;
+}
+
+/* ───────── HOT 라이브 TOP 3 (기획서 내용 그대로: 1 · 2 · 3위 목록, 강조가 차례로 넘어감) ───────── */
+.hotBox {
+  padding: 20px 20px 16px;
+  border-radius: var(--r-20);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotTimer {
+  margin-left: 0.3em;
+  font-weight: 700;
+  color: var(--live);
+}
+
+.hotRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hotRow {
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--card);
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.hotRow[data-active="true"] {
+  border-color: var(--accent);
+  background: var(--card-hover);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* 순위 | 프사 | 이름 · 플랫폼 / 급증 이유 (두 줄) */
+.hotRowLink {
+  display: grid;
+  /* 순위 표시 없음 — 프사 | 이름 · 플랫폼 / 급증 이유 */
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-areas:
+    "av who"
+    "av why";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 10px 12px;
+  color: inherit;
+}
+
+.hotRowLink > span:first-child {
+  grid-area: av;
+}
+
+.hotWho {
+  grid-area: who;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hotWho b {
+  font: 700 14px/20px var(--font-sans);
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.hotRowLink:hover .hotWho b {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.hotPlat {
+  flex: none;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  font: 600 10px/1 var(--font-sans);
+  background: var(--tag);
+  color: var(--text);
+}
+
+.hotPlatSoop {
+  background: color-mix(in srgb, #0a84ff 18%, transparent);
+  color: var(--accent-text);
+}
+
+.hotPlatYt {
+  background: color-mix(in srgb, #ff3b30 16%, transparent);
+  color: var(--down);
+}
+
+.hotPlatCz {
+  background: color-mix(in srgb, #00d690 16%, transparent);
+  color: var(--up);
+}
+
+.hotPlatFn {
+  background: color-mix(in srgb, #7a46dc 18%, transparent);
+  color: #a97cff;
+}
+
+.hotWhy {
+  grid-area: why;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-2);
+}
+
+.hotWhy svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.hotPct {
+  font-weight: 700;
+  color: var(--up);
+}
+
+.hotFoot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+
+.hotPause {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--elevated);
+  color: var(--text-strong);
+}
+
+.hotPause svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ───────── 오늘의 랭킹 ───────── */
+.platformTabs {
+  margin-bottom: 16px;
+}
+
+
+.rankGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rankCard {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 8px;
+  min-width: 0;
+}
+
+.rankHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 16px 8px;
+}
+
+/* 카드 제목 — Pretendard Bold 16/20 */
+.rankTitle {
+  margin: 0;
+  font: 700 16px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.rankList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.rankRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 16px;
+}
+
+.rankLabel {
+  font: 500 11px/14px var(--font-sans);
+  color: var(--text-3);
+}
+
+.rankName {
+  font: 600 13px/18px var(--font-sans);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.rankPrivate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+}
+
+.lock {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--text-3);
+}
+
+
+.rankValueWrap {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+
+.rankValue {
+  font: 700 13px/18px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.rankUnit {
+  margin-left: 1px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.rankMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 8px 16px 4px;
+  height: 36px; /* 32 다음 단계 (버튼 32 · 36 · 40 · 44) */
+  border-radius: var(--r-8);
+  background: var(--elevated);
+  font: 700 13px/1 var(--font-sans); /* 글자는 캐러셀 "전체 보기"와 같은 13 Bold */
+  color: var(--text-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.rankMore:hover {
+  background: var(--line-strong);
+  color: var(--text-strong);
+}
+
+/* ───────── 커뮤니티 ───────── */
+.communityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch; /* 나란히 놓인 두 카드는 높이를 같게 */
+}
+
+.postCard {
+  padding: 20px 0 8px;
+  min-width: 0;
+}
+
+.postHead {
+  padding: 0 20px;
+  margin-bottom: 12px;
+}
+
+.postList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.postList > li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.postRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  min-width: 0;
+  transition: background 0.15s;
+}
+
+.postRow:hover {
+  background: var(--card-hover);
+}
+
+.postRow:hover .postTitle {
+  color: var(--accent-text);
+}
+
+.topicTag,
+.hotTag {
+  flex: none;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  background: var(--tag);
+  color: var(--text);
+  font: 600 11px/16px var(--font-sans);
+}
+
+.hotTag {
+  /* 인기글 표시는 토픽 라벨(회색 알약)과 다르게 — 루리웹 BEST 처럼 상자 없이 굵은 빨간 글씨 + 🔥 */
+  gap: 2px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--live);
+  font: 800 12px/16px var(--font-sans);
+  letter-spacing: -0.2px;
+}
+
+/* 커뮤니티 글 정보(시간 · 댓글) 아이콘 */
+.metaIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.metaIcon svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.postTitle {
+  flex: 1;
+  min-width: 0;
+  font: 500 14px/20px var(--font-sans);
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postMeta {
+  flex: none;
+  display: inline-flex;
+  align-items: center; /* 토픽 라벨(20px)과 글자 줄 맞춤 */
+  gap: 8px; /* 점(·) 대신 아이콘으로 구분 */
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.popularRow {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.popularRank {
+  flex: none;
+  width: 20px;
+  font: 800 15px/20px var(--font-sans);
+  color: var(--accent-text);
+  text-align: center;
+}
+
+.popularMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popularTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.popularMain .postMeta {
+  flex-wrap: wrap;
+}
+
+/* ───────── 선물 알림 토스트 ───────── */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 268px;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ds-bg-400);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-12);
+  padding: 12px 36px 12px 12px;
+  box-shadow: var(--shadow-pop);
+  pointer-events: auto;
+  animation: toastIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.toastAvatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+/* 후원자 사진 — 라이브/순위가 아니므로 링 없이 사진만 */
+.toastPhoto {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ds-bg-cancel);
+}
+
+.toastPhoto img {
+  object-fit: cover;
+}
+
+.toastBadge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--elevated);
+  border: 2px solid var(--ds-bg-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toastBadge img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
+}
+
+.toastText {
+  min-width: 0;
+}
+
+.toastName {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toastAmount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 2px;
+  font: 600 13px var(--font-sans);
+  color: var(--ds-warning);
+}
+
+.toastNum {
+  font: 700 18px var(--font-sans);
+  letter-spacing: 0;
+}
+
+.toastClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--elevated);
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 10px var(--font-sans);
+  transition: background 0.15s, color 0.15s;
+}
+
+.toastClose:hover {
+  background: var(--line-strong);
+  color: var(--text-strong);
+}
+
+
+
+@media (max-width: 960px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  /* 2 × 2: 줄 첫 칸은 구분선 없이 */
+  .stat:nth-child(odd) {
+    padding-left: 4px;
+    border-left: 0;
+  }
+
+  .communityGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ───────── 모바일 ───────── */
+@media (max-width: 767px) {
+  .body {
+    gap: 32px;
+  }
+
+  .heroInner {
+    min-height: 0; /* 휴대폰은 350 고정 대신 여백으로 */
+    padding: 56px 16px 52px;
+  }
+
+  /* 휴대폰: 높이 56 · 버튼 42 */
+  .searchBox {
+    width: 100%;
+    height: 56px;
+    gap: 10px;
+    padding: 0 6px 0 18px;
+  }
+
+  .searchBox > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .searchBox input {
+    font-size: 16px;
+  }
+
+  .searchSubmit {
+    width: 42px;
+    height: 42px;
+  }
+
+
+
+  .sectionHead {
+    margin-bottom: 12px;
+  }
+
+  .sectionDesc {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .statGrid {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 4px 8px 4px 12px;
+  }
+
+  .statLabel {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .statValue {
+    font-size: 19px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .statUnit {
+    font-size: 12px;
+  }
+
+
+
+
+
+  .windCard {
+    padding: 16px 12px 12px;
+  }
+
+  .windStack {
+    min-height: 250px;
+  }
+
+  .windHint {
+    display: block;
+  }
+
+  .rankRow {
+    padding: 4px 12px;
+  }
+
+
+  .hotBox {
+    padding: 16px;
+  }
+
+  .rankGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .rankCard {
+    padding: 12px 0 8px;
+  }
+
+  .rankHead {
+    padding: 0 12px 8px;
+  }
+
+  .rankMore {
+    margin: 8px 12px 4px;
+  }
+
+  .postCard {
+    padding: 16px 0 4px;
+  }
+
+  .postHead {
+    padding: 0 16px;
+  }
+
+  .postRow {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+  }
+
+  .postRow:not(.popularRow) .postMeta {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .toasts {
+    display: none;
+  }
+}
+
+/* 오늘의 랭킹 플랫폼 탭: 아이콘 + 이름 */
+.platOption {
+  /* 칩 높이를 꽉 채우고 가운데 정렬 — inline-flex 는 글자 기준선에 앉아 2px 위로 떠 있었다 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.platIcon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* 1시간 풍력 + HOT 라이브 한 줄 — 위 지표 카드 4칸과 같은 격자: 풍력 3칸, HOT 라이브는 "전체 방송자 수" 카드와 같은 폭 1칸.
+   1100px 이하에서는 위아래로 */
+.windRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.windRow > section:first-child {
+  grid-column: span 3;
+}
+
+.windRow > section {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .windRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .windRow > section:first-child {
+    grid-column: auto;
+  }
+}
+
+/* 지표 숫자 옆 증감률 라벨 */
+.statDeltaTag {
+  flex: none;
+  align-self: center;
+  margin-left: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+}
+
+.statDeltaUp {
+  background: color-mix(in srgb, var(--up) 14%, transparent);
+}
+
+.statDeltaDown {
+  background: color-mix(in srgb, var(--down) 14%, transparent);
+}
+
+/* 홈 섹션 제목 전체 학교안심 알림장 Bold (이모지는 토스페이스 그대로).
+   전역 .ds-h6 가 !important 로 S-Core Dream 을 강제하므로 같은 방식으로 덮는다 */
+.sectionTitle {
+  font-family: "SchoolSafetyNotification", "Tossface", var(--font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}

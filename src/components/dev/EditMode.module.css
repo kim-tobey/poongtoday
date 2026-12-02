@@ -1,0 +1,359 @@
+/* 에디터 모드 — 화면 위에 떠 있는 도구. 모두 position: fixed (화면 기준 좌표) */
+
+.editing,
+.editing * {
+  cursor: crosshair !important;
+}
+
+.root {
+  position: relative;
+  z-index: 2147483000;
+  font-family: var(--font-sans);
+}
+
+.root,
+.root * {
+  cursor: auto;
+}
+
+.root button,
+.root button * {
+  cursor: pointer !important;
+}
+
+.root textarea {
+  cursor: text !important;
+}
+
+.bar {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483004;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-pop);
+}
+
+.bar strong {
+  font-weight: 800;
+}
+
+.hover {
+  position: fixed;
+  z-index: 2147483001;
+  pointer-events: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 2px;
+}
+
+.hoverLabel {
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 4px);
+  max-width: 420px;
+  padding: 3px 8px;
+  border-radius: var(--r-4);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pin {
+  position: fixed;
+  z-index: 2147483002;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--live);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.pop {
+  position: fixed;
+  z-index: 2147483005;
+  width: 328px;
+  max-width: calc(100vw - 16px);
+  padding: 14px;
+  border-radius: var(--r-12);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-pop);
+}
+
+.popHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.popHead strong {
+  color: var(--text-strong);
+  font-size: 14px;
+}
+
+.popTarget {
+  color: var(--text-3);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memo {
+  width: 100%;
+  resize: vertical;
+  min-height: 72px;
+  padding: 10px;
+  border-radius: var(--r-8);
+  border: 1px solid var(--input-border);
+  background: var(--input);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.popActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.popHint {
+  margin-right: auto;
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.btnPrimary,
+.btnGhost,
+.btnDanger {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-8);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed !important;
+}
+
+.btnGhost {
+  background: var(--elevated);
+  color: var(--text);
+}
+
+.btnDanger {
+  background: var(--live);
+  color: #fff;
+}
+
+.panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483003;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  max-height: min(60vh, 520px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-12);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-pop);
+}
+
+.panelClosed {
+  max-height: none;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panelClosed .panelHead {
+  border-bottom: 0;
+}
+
+.panelToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.panelToggle b {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: var(--live);
+  color: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+.list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.item,
+.itemHere {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--r-8);
+}
+
+.itemHere {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.num {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--live);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+
+.itemBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.itemPage {
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.itemMemo {
+  color: var(--text-strong);
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.itemLabel {
+  color: var(--text-3);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.del {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-6);
+  color: var(--text-3);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.del:hover {
+  background: var(--elevated);
+  color: var(--text-strong);
+}
+
+.empty {
+  margin: 0;
+  padding: 16px 14px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.panelFoot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.panelFoot span {
+  margin-right: auto;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2147483006;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: var(--text-strong);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-pop);
+}
+
+@media (max-width: 767px) {
+  .bar span {
+    display: none;
+  }
+}

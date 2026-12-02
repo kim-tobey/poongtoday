@@ -1,0 +1,344 @@
+/*
+ * 풍투데이 디자인 토큰 — 펀네이션 v2.0 디자인 시스템 기준
+ *   규칙: ../funnation/design.md · 근거: ../funnation/design-reference.md
+ *   미리보기: https://kim-tobey.github.io/funnation/design-preview.html
+ *
+ * 1) --ds-* 는 디자인 시스템 Semantic 원본값 (Color Theme · Dark).
+ * 2) 그 아래 역할 토큰(--bg, --card, --text …)은 화면 코드가 쓰는 이름. 값은 반드시 --ds-* 를 가리킨다.
+ * 3) 라이트 테마는 디자인 시스템에 확정본이 없어, 펀네이션 사이트가 쓰는 라이트 제안값을 같은 역할에 1:1로 대응했다.
+ */
+
+/* 서체 — 디자인 시스템 4개 서체 중 풍투데이에서 쓰는 2개 (Pretendard · S-Core Dream) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css");
+/* 이모지 — 토스페이스 (poonggo.com 과 같은 납작한 이모지). 순위 메달 👑🥈🥉 과 --font-sans 에서 쓴다 */
+@import url("https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css");
+
+/* 학교안심 알림장 (눈누, OFL) — 홈 섹션 제목 */
+@font-face {
+  font-family: "SchoolSafetyNotification";
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimAllimjangTTF-R.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SchoolSafetyNotification";
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimAllimjangTTF-B.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "S-Core Dream";
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff") format("woff");
+}
+
+:root {
+  /* ── 디자인 시스템 원본 (Dark) ───────────────────────── */
+  --ds-primary: #4a92ff;
+  --ds-secondary: #4962ff;
+  --ds-tertial: #a72fc5;
+  --ds-gradation: linear-gradient(180deg, #01b1fb 0%, #016bff 100%); /* Brand/Gradation */
+
+  --ds-bg-100: #0e0e14;
+  --ds-bg-200: #12131a;
+  --ds-bg-300: #191b24;
+  --ds-bg-400: #1f212e;
+  --ds-bg-cancel: #2a2d3f;
+  --ds-bg-label-100: #262838;
+  --ds-bg-label-live: #b2071d;
+
+  --ds-border-100: #1f212e;
+  --ds-border-200: #262838;
+  --ds-border-300: #2a2d3f;
+  --ds-border-400: #31354f;
+  --ds-border-strong: #7c8594;
+
+  --ds-text-strong: #ffffff;
+  --ds-text-normal: #dfe5ed;
+  --ds-text-300: #969da8;
+  --ds-text-400: #7c8594;
+  --ds-text-500: #515e71;
+
+  --ds-hovered: #3569d1;
+  --ds-pressed: #2c5dbb;
+  --ds-focus: #81b3ff;
+  --ds-link: #6ca6ff; /* Search / Notification selected · 링크 글자 */
+
+  --ds-error: #cd0c0c;
+  --ds-info: #3363db;
+  --ds-success: #48d481;
+  --ds-warning: #f7df4e;
+  --ds-live: #ff4242; /* Overlay/Live — LIVE 배지 · 라이브 링 */
+
+  /* 아바타 링 — 금·은·동 = 랭킹 1·2·3위, 라이브 = #FF4242 (design.md 42장) */
+  --ds-av-gold: linear-gradient(180deg, #d4a041 -3%, #f7d14e 29%, #fcfbe7 62%, #fbe67b 91%, #8c421d 136%);
+  --ds-av-silver: linear-gradient(180deg, #7a96ac 0%, #eaeff3 18%, #c2d4e1 32%, #ffffff 50%, #d4dee5 63%, #abbdc8 80%, #bccad7 97%);
+  --ds-av-bronze: linear-gradient(180deg, #9e8976 0%, #7a5e50 19.5%, #f6d0ab 41%, #9d774e 61%, #c99b70 85.5%, #795f52 100%);
+  --ds-av-gap: #0e0e14; /* 링과 사진 사이 어두운 띠 — 바탕과 상관없이 고정 */
+
+  /* 서체 */
+  /* 이모지는 토스페이스로 (Pretendard 에 이모지가 없어 그다음 글꼴인 토스페이스가 그린다 — poonggo.com 과 같은 이모지) */
+  --font-sans: "Pretendard", "Tossface", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+  /* 숫자도 Pretendard (디자인 시스템 4개 서체 외 사용 금지) — 자리 맞춤은 tabular-nums 로 */
+  --font-mono: var(--font-sans);
+  --font-score: "S-Core Dream", var(--font-sans); /* 페이지 제목 H5 · 섹션 제목 H6 */
+
+  /* 화면 폭 — XL 콘텐츠 최대 1480 + 좌우 28 = 컨테이너 1536 (design.md 8장) */
+  --container-max: 1536px;
+
+  /* Radius 스케일 (4 · 6 · 8 · 10 · 12 · 16 · 20 · 24 · pill 9999) */
+  --r-4: 4px;
+  --r-6: 6px;
+  --r-8: 8px;
+  --r-10: 10px;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-20: 20px;
+  --r-24: 24px;
+  --r-pill: 9999px;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 배경 */
+  --bg: var(--ds-bg-100);
+  /* 페이지 바탕 — 단색 BG100 (왼쪽 아래 밝아지는 방사형 빛은 사용자 요청으로 뺌, 2026-12-02) */
+  --bg-page: var(--ds-bg-100);
+  --bg-chrome: var(--ds-bg-100); /* GNB · 검색 밴드 · 푸터 */
+  --card: var(--ds-bg-300);
+  --card-hover: var(--ds-bg-400);
+  --elevated: var(--ds-bg-cancel); /* Neutral 버튼 · 칩 */
+  --input: var(--ds-bg-400); /* 검색바 BG400 */
+  --input-border: var(--ds-border-400);
+  --input-shadow: none;
+
+  /* 선 */
+  --line: var(--ds-border-200);
+  --line-soft: var(--ds-border-100);
+  --line-strong: var(--ds-border-400);
+
+  /* 글자 */
+  --text: var(--ds-text-normal);
+  --text-strong: var(--ds-text-strong);
+  --text-2: var(--ds-text-300);
+  --text-3: var(--ds-text-400);
+  --text-4: var(--ds-text-400); /* Depth500 은 바탕 대비가 낮아 본문 글자에는 쓰지 않음 */
+  --text-muted: var(--ds-text-300);
+
+  /* 포인트 */
+  --accent: var(--ds-primary);
+  --accent-hover: var(--ds-hovered);
+  --accent-pressed: var(--ds-pressed);
+  --accent-text: var(--ds-link);
+  --on-accent: #ffffff;
+  --focus: var(--ds-focus);
+  --up: var(--ds-success);
+  --down: var(--ds-live);
+  --live: var(--ds-live);
+  --gold: var(--ds-warning);
+  --gold-text: var(--ds-warning); /* 노란 태그 글자 — 라이트에서는 진하게 */
+  --track: var(--ds-border-200);
+  --tag: var(--ds-border-400); /* Tag 배경 #31354F */
+
+  /* 차트 — 디자인 시스템에 차트 색이 없어 계열별로 가장 가까운 시스템 색 사용 */
+  --chart-don: #ffa940;
+  --chart-don-fill: rgba(255, 169, 64, 0.14);
+  --chart-cum: var(--ds-warning);
+  --chart-cum-fill: rgba(247, 223, 78, 0.12);
+  --chart-view: var(--ds-primary);
+  --chart-live: var(--ds-text-300);
+  --soop-bar-top: #01b1fb; /* Brand/Gradation */
+  --soop-bar-bottom: #016bff;
+
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* 라이트 제안값 (펀네이션 사이트와 동일, v2.0 라이트 Figma 미확정) */
+  --ds-bg-100: #ffffff;
+  --ds-bg-200: #f4f6fa;
+  --ds-bg-300: #ffffff;
+  --ds-bg-400: #f0f3f8;
+  --ds-bg-cancel: #e9edf4;
+  --ds-bg-label-100: #e9edf4;
+  --ds-border-100: #e0e5ed;
+  --ds-border-200: #e0e5ed;
+  --ds-border-300: #d9e0ea;
+  --ds-border-400: #d9e0ea;
+  --ds-text-strong: #202938;
+  --ds-text-normal: #202938;
+  --ds-text-300: #414b5d;
+  --ds-text-400: #687385;
+  --ds-text-500: #8a93a6;
+  --ds-link: #2563eb; /* 흰 바탕에서 #4a92ff 글자는 대비가 낮아 링크 글자만 진한 파랑 */
+  --ds-success: #0f9960;
+  --ds-warning: #d9a400;
+
+  /* 페이지 바탕: 단색 연회색 — 흰 카드(섹션)가 바탕에 묻히지 않게 (그라데이션 없음) */
+  --bg-page: #f3f4f7;
+  --bg: #f3f4f7;
+  --card-hover: #f7f9fc;
+  --gold-text: #8a6100;
+  --chart-don: #e08700;
+  --chart-don-fill: rgba(224, 135, 0, 0.1);
+  --chart-cum-fill: rgba(217, 164, 0, 0.1);
+  --shadow-pop: 0 4px 16px rgba(32, 41, 56, 0.14);
+}
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  background-color: var(--bg);
+  min-height: 100vh;
+  /* 내용이 짧아도 푸터가 화면 맨 아래에 붙도록 */
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 내용이 짧아도 푸터가 화면 맨 아래에 붙도록 본문이 남는 높이를 채운다 */
+body > main {
+  flex: 1;
+}
+
+/* 페이지 제목 H5 · 섹션 제목 H6 (S-Core Dream 7 ExtraBold, 자간 -1%) */
+.ds-h5 {
+  font-family: var(--font-score) !important;
+  font-weight: 700 !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.ds-h6 {
+  font-family: var(--font-score) !important;
+  font-weight: 700 !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+  letter-spacing: -0.01em !important;
+}
+
+@media (max-width: 767px) {
+  .ds-h5 {
+    font-size: 22px !important;
+  }
+
+  .ds-h6 {
+    font-size: 16px !important;
+  }
+}
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 디자인의 애니메이션 */
+@keyframes livePulseCore {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.75;
+  }
+}
+
+@keyframes livePulseHalo {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 메달 등 이모지는 웹폰트(모노)를 거치면 흑백으로 그려지므로 컬러 이모지 폰트를 직접 지정한다 */
+.emoji {
+  font-family: "Tossface", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-weight: 400;
+  /* 반투명 글자색이 이모지에도 적용되어 흐려지므로 불투명하게 고정 */
+  color: #000;
+}

@@ -1,0 +1,836 @@
+/* 커뮤니티 — 펀네이션 v2.0 역할 토큰만 사용
+   버튼 · 입력 칸 · 칩 · 빈 상태 · 토스트는 misc/misc.module.css 를 같이 쓴다. */
+
+/* ───────── 게시판 바로가기 줄 ───────── */
+
+.boardNav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.boardNav::-webkit-scrollbar {
+  display: none;
+}
+
+.boardChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-24);
+  background: var(--elevated);
+  color: var(--text-2);
+  font: 500 13px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+.boardChip:hover {
+  color: var(--text-strong);
+}
+
+.boardChip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.boardChipOn,
+.boardChipOn:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+/* ───────── 홈: 2열 ───────── */
+
+.homeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cardHead h2 {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.moreLink:hover {
+  color: var(--accent-text);
+}
+
+.moreLink svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 게시판 11개 바로가기 카드 */
+.boards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.boardCard {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  min-width: 0;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.boardCard:hover {
+  background: var(--card-hover);
+  border-color: var(--line-strong);
+}
+
+.boardCardTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.boardCardTop b {
+  font: 700 15px/22px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.boardCardTop small {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.boardCardLatest {
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ───────── 짧은 글 목록 (홈 · 인기글) ───────── */
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+li:last-child > .row {
+  border-bottom: 0;
+}
+
+.row:hover .postTitle {
+  color: var(--accent-text);
+}
+
+.rowMain {
+  min-width: 0;
+}
+
+.rank {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-6);
+  background: var(--elevated);
+  font: 800 12px/1 var(--font-sans);
+  color: var(--text-2);
+}
+
+.rankTop {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.postTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 14px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.cmtCount {
+  flex: none;
+  font: 700 12px/16px var(--font-sans);
+  color: var(--accent-text);
+}
+
+.metaLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 2px;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+.topicTag,
+.headTag,
+.hotTag,
+.mediaTag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  font: 500 11px/16px var(--font-sans);
+  white-space: nowrap;
+  flex: none;
+}
+
+.topicTag {
+  background: var(--tag);
+  color: var(--text);
+}
+
+.headTag {
+  background: var(--elevated);
+  color: var(--text-2);
+}
+
+.hotTag {
+  background: color-mix(in srgb, var(--live) 16%, transparent);
+  color: var(--live);
+  font-weight: 700;
+}
+
+.mediaTag {
+  height: 18px;
+  padding: 0 4px;
+  color: var(--text-3);
+}
+
+.mediaTag svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lv {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--r-4);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-text);
+  font: 700 10px/16px var(--font-sans);
+  white-space: nowrap;
+  flex: none;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-2);
+}
+
+.author > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ───────── 게시판 목록 (표 모양) ───────── */
+
+.boardHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.boardHead h1 {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.boardHead p {
+  margin: 10px 0 0;
+  font: 500 14px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.table {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  overflow: hidden;
+}
+
+.tr {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 140px 72px 60px 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+li:last-child > .tr {
+  border-bottom: 0;
+}
+
+a.tr:hover {
+  background: var(--card-hover);
+}
+
+a.tr:hover .postTitle {
+  color: var(--accent-text);
+}
+
+.th {
+  background: var(--ds-bg-200);
+  font: 600 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.center {
+  text-align: center;
+}
+
+.pinRow {
+  background: color-mix(in srgb, var(--accent) 6%, var(--card));
+}
+
+.pinTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 11px/16px var(--font-sans);
+  white-space: nowrap;
+}
+
+.mLabel,
+.mOnly {
+  display: none;
+}
+
+/* PC: 작성자 · 시간 · 조회 · 추천 칸이 표의 열이 된다 */
+.cMeta {
+  display: contents;
+}
+
+/* 페이지 번호 */
+.pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.page {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--r-8);
+  font: 600 13px/20px var(--font-sans);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.page:hover:not(:disabled) {
+  background: var(--card-hover);
+  color: var(--text-strong);
+}
+
+.page:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pageOn,
+.pageOn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ───────── 게시글 ───────── */
+
+.post {
+  padding: 24px 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+}
+
+.postTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.postH1 {
+  margin: 0;
+  font: 700 22px/30px var(--font-sans);
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.postInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-3);
+}
+
+.postBody {
+  padding: 24px 0;
+  font: 400 15px/26px var(--font-sans);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.postBody p {
+  margin: 0 0 12px;
+}
+
+.attach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--r-10);
+  background: var(--card-hover);
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.report {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--r-10);
+  border: 1px solid var(--line-strong);
+  background: var(--card-hover);
+}
+
+.report legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font: 700 14px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.reportOpts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+/* 댓글 */
+.comments {
+  margin-top: 16px;
+  padding: 20px 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+}
+
+.comments h2 {
+  margin: 0 0 12px;
+  color: var(--text-strong);
+}
+
+.commentForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 4px;
+}
+
+.commentForm textarea {
+  min-height: 76px;
+}
+
+.commentForm button {
+  height: 76px;
+}
+
+.cmtList {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.cmt {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmt:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cmtReply {
+  padding-left: 28px;
+  position: relative;
+}
+
+.cmtReply::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-left: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.cmtMine {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius: var(--r-8);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.cmtHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font: 600 13px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.cmtHead time {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.cmtText {
+  margin: 4px 0 0;
+  font: 400 14px/22px var(--font-sans);
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.mineTag {
+  font: 700 11px/16px var(--font-sans);
+  color: var(--accent-text);
+}
+
+/* 이전 · 다음 글 */
+.nearby {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  overflow: hidden;
+}
+
+.nearRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-3);
+}
+
+li:last-child > .nearRow {
+  border-bottom: 0;
+}
+
+a.nearRow:hover .postTitle {
+  color: var(--accent-text);
+}
+
+.listBtnRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* ───────── 글쓰기 ───────── */
+
+.writeCard {
+  max-width: 960px;
+}
+
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 4px 0 12px;
+  border-radius: var(--r-8);
+  background: var(--elevated);
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text);
+}
+
+.file span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.file button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-6);
+  color: var(--text-3);
+  flex: none;
+}
+
+.file button:hover {
+  background: var(--line-strong);
+  color: var(--text-strong);
+}
+
+.file button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fileLabel {
+  cursor: pointer;
+  width: max-content;
+}
+
+.fileLabel:has(+ .fileInput:focus-visible),
+.fileLabel:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ───────── 모바일 (< 768px) ───────── */
+
+@media (max-width: 1023px) {
+  .tr {
+    grid-template-columns: 72px minmax(0, 1fr) 120px 64px 52px 44px;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .boardNav {
+    margin: 0 -16px 16px;
+    padding: 2px 16px;
+  }
+
+  .homeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .boards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .boardCard {
+    padding: 12px 14px;
+  }
+
+  .th {
+    display: none;
+  }
+
+  .tr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px 14px;
+  }
+
+  /* 모바일: 말머리 · 제목 한 줄 + 아래 작은 정보 줄 */
+  .tr > .cHead {
+    display: none;
+  }
+
+  .tr > .cMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--text-3);
+  }
+
+  .num,
+  .center {
+    text-align: left;
+  }
+
+  .mLabel {
+    display: inline;
+    margin-right: 3px;
+  }
+
+  .mOnly {
+    display: inline-flex;
+  }
+
+  .post,
+  .comments {
+    padding: 16px;
+  }
+
+  .postH1 {
+    font-size: 19px;
+    line-height: 27px;
+  }
+
+  .postBody {
+    padding: 18px 0;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .reportOpts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .commentForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .commentForm button {
+    height: 40px;
+  }
+
+  .nearRow {
+    grid-template-columns: 56px minmax(0, 1fr);
+    padding: 12px 14px;
+  }
+
+  .nearRow > :last-child:not(:nth-child(2)) {
+    display: none;
+  }
+}

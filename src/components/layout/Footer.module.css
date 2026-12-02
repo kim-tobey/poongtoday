@@ -1,0 +1,72 @@
+/* Footer — padding 44 · 그룹 간격 24 · 위 선 Border100 · 글자 12/1.6 -1% Depth300 (design.md 17장) */
+.footer {
+  border-top: 1px solid var(--ds-border-100);
+  background: var(--bg-chrome);
+  margin-top: 24px;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 44px 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  margin: 0;
+  font: 700 16px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.tagline {
+  margin: 0;
+  font: 500 13px/1.5 var(--font-sans);
+  color: var(--text);
+}
+
+.notice {
+  margin: 4px 0 0;
+  font: 400 12px/1.6 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--text-2);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 520px;
+  row-gap: 8px;
+  column-gap: 20px;
+  font: 400 12px/1.6 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--text-2);
+  flex: none;
+}
+
+.links a:hover {
+  color: var(--text-strong);
+}
+
+@media (max-width: 767px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 16px;
+    gap: 16px;
+  }
+
+  .links {
+    justify-content: flex-start;
+    column-gap: 16px;
+  }
+}

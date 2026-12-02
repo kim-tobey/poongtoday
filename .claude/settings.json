@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/build-if-changed.mjs --hook",
+            "timeout": 300,
+            "statusMessage": "풍투데이 index.html 최신화 확인 중…"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1655 @@
+/*
+ * 랭킹 화면 공통 스타일 — SOOP · 유튜브 · 치지직 방송 / 큰손 랭킹, SOOP 미션, 펀네이션 데이터, 유튜브 채널
+ * (처음 숲 방송 랭킹 4a/4b · 숲 큰손 랭킹 5a/5b 시안에서 시작)
+ * PC ≥768px, ≤767px 모바일
+ */
+
+.page {
+  /* 페이지 전용 색 — 모두 디자인 시스템 토큰을 가리킨다 (라이트 테마는 --ds-* 가 알아서 바뀜) */
+  --soop-head-bg: var(--ds-bg-200);
+  --soop-divider: var(--line);
+  --soop-row-line: var(--line);
+  --soop-tab: var(--text-2);
+  --soop-strong: var(--text);
+  --soop-unit: var(--text-2);
+  --soop-top-div: var(--line);
+  --soop-bj: var(--text);
+  --soop-bj-m: var(--text-2);
+  --soop-ph: var(--text-2);
+
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 26px 28px 32px;
+}
+
+/* ───────── 제목 · 탭 · 기간 ───────── */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--soop-divider);
+  margin-bottom: 16px;
+}
+
+.headBroadcast {
+  margin-bottom: 18px;
+}
+
+.headLeft {
+  min-width: 0;
+}
+
+/* 글꼴은 전역 .ds-h5 */
+.title {
+  color: var(--text-strong);
+  margin: 0 0 16px;
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+}
+
+.tab {
+  font: 500 14px/20px var(--font-sans), sans-serif;
+  color: var(--soop-tab);
+  padding: 0 0 10px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tabActive {
+  font-weight: 600;
+  color: var(--text-strong);
+  border-bottom-color: var(--accent);
+}
+
+.periodWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  flex: none;
+}
+
+/* 펀네이션: 제목 + 정보 요약을 탭 위에 둔다 */
+.headIntro {
+  margin-bottom: 4px;
+}
+
+/* 기간 칩 + ‹ 2026년 9월 › (월별 보기) */
+.periodPick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.periodLabel {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+}
+
+.head .period > button {
+  min-width: 56px;
+}
+
+/* ───────── 부문별 TOP 카드 (방송 랭킹) ───────── */
+
+.tops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.topCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  padding: 16px;
+  min-width: 0;
+}
+
+.toneDon {
+  --tone: var(--ds-primary);
+}
+
+.toneView {
+  --tone: var(--ds-success);
+}
+
+.toneHour {
+  --tone: var(--ds-warning);
+}
+
+.topHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-4);
+  background: var(--tone);
+  display: block;
+  flex: none;
+}
+
+.topTitle {
+  font: 700 14px/20px var(--font-sans), sans-serif;
+  color: var(--tone);
+}
+
+.topPeriod {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+}
+
+.topBody {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topAvatar {
+  display: flex;
+  flex: none;
+}
+
+.topInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.topTitleM {
+  display: none;
+  font: 600 11px/16px var(--font-sans), sans-serif;
+  color: var(--tone);
+}
+
+.topNameLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.topName {
+  font: 700 14px/20px var(--font-sans), sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topCat {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+  margin-top: 2px;
+  min-height: 1em;
+}
+
+.topValue {
+  text-align: right;
+  flex: none;
+  white-space: nowrap;
+}
+
+.topNum {
+  font: 700 18px var(--font-mono), sans-serif;
+  color: var(--tone);
+  letter-spacing: -0.01em;
+}
+
+.topUnit {
+  font: 500 12px var(--font-sans), sans-serif;
+  color: var(--soop-unit);
+  margin-left: 4px;
+}
+
+.verified {
+  display: block;
+  flex: none;
+}
+
+.verified circle {
+  fill: var(--ds-primary);
+}
+
+.verified path {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ───────── 카테고리 · 검색 ───────── */
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.filterLabel {
+  font: 600 12px/16px var(--font-sans), sans-serif;
+  color: var(--soop-strong);
+  flex: none;
+}
+
+.chips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* FilterChip/S */
+.chip {
+  height: 28px;
+  padding: 0 12px;
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-2);
+  background: var(--elevated);
+  border-radius: var(--r-24);
+  white-space: nowrap;
+  flex: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.chip:hover {
+  color: var(--text-strong);
+}
+
+.chipActive,
+.chipActive:hover {
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+/* 검색바는 공통 SearchInput(높이 36 · pill) 모양 그대로, 폭만 정한다 */
+.filter .search {
+  width: 220px;
+  flex: none;
+}
+
+.filter .search input {
+  font-size: 13px;
+}
+
+/* ───────── PC 표 ───────── */
+
+.tableCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  overflow: hidden;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+  text-align: left;
+  background: var(--soop-head-bg);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--soop-divider);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--soop-row-line);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 18px;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 18px;
+}
+
+.table tbody tr {
+  transition: background 0.12s;
+}
+
+.table tbody tr:hover {
+  background: var(--card-hover);
+}
+
+.table .num {
+  text-align: right;
+}
+
+.f_main {
+  font: 700 14px var(--font-mono), sans-serif;
+}
+
+.f_mono {
+  font: 600 13px var(--font-mono), sans-serif;
+}
+
+.f_sans {
+  font: 500 13px var(--font-sans), sans-serif;
+}
+
+.table .cellOn {
+  color: var(--text);
+}
+
+.sortBtn {
+  font: inherit;
+  color: var(--text-3);
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.sortBtn:hover {
+  color: var(--text-2);
+}
+
+.arrow {
+  font-size: 9px;
+  margin-left: 4px;
+  opacity: 0;
+}
+
+.sortChip {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.sortOn,
+.sortOn:hover {
+  color: var(--accent-text);
+}
+
+.sortOn .arrow {
+  opacity: 1;
+}
+
+.table .trailHead,
+.table .trailCell {
+  padding-left: 28px;
+}
+
+/* 순위 (RankMark 크기를 시안에 맞춘다) */
+.rankCell {
+  display: flex;
+  align-items: center;
+}
+
+/* 순위 아이콘 크기 · 색은 공통 RankMark(28 × 28, poonggo.com 규격)를 그대로 쓴다 */
+
+/* 방송인 / 큰손 */
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.identityText {
+  min-width: 0;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.name {
+  font: 600 14px/20px var(--font-sans), sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.sub {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.livePc.livePc {
+  font-size: 10px;
+}
+
+/* 최다 선물 BJ */
+.bj {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bjName {
+  font: 500 13px var(--font-sans), sans-serif;
+  color: var(--soop-bj);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* 아바타 링 (design.md 42장)
+   1~3위 = 금 · 은 · 동 그라데이션 링 3 → 어두운 띠 3 → 사진
+   LIVE = 사진에 바로 닿는 #FF4242 링 (≤32 → 2 · 40~56 → 3 · 그보다 크면 4)
+   바깥 칸 크기는 줄마다 같게 잡아 이름 줄이 어긋나지 않게 한다 */
+.ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.ringBox {
+  display: flex;
+  border-radius: 50%;
+  flex: none;
+}
+
+.ringLive {
+  background: var(--ds-live);
+}
+
+.ringGold {
+  background: var(--ds-av-gold);
+  padding: 3px;
+}
+
+.ringSilver {
+  background: var(--ds-av-silver);
+  padding: 3px;
+}
+
+.ringBronze {
+  background: var(--ds-av-bronze);
+  padding: 3px;
+}
+
+.ringGap {
+  display: flex;
+  border-radius: 50%;
+  background: var(--ds-av-gap);
+  padding: 3px;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ds-bg-400);
+}
+
+.placeholder svg {
+  width: 57%;
+  height: 57%;
+  display: block;
+  fill: var(--soop-ph);
+}
+
+/* 더보기 · 빈 상태 — Neutral 버튼 */
+.more {
+  display: flex;
+  width: calc(100% - 32px);
+  height: 40px;
+  margin: 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--elevated);
+  border-radius: var(--r-8);
+  font: 600 14px/20px var(--font-sans), sans-serif;
+  color: var(--text-strong);
+  transition: background 0.12s;
+}
+
+.more:hover {
+  background: var(--line-strong);
+}
+
+.moreCount {
+  font: 500 12px var(--font-mono), sans-serif;
+  color: var(--text-2);
+}
+
+.noResult {
+  margin: 0;
+  padding: 36px 16px;
+  text-align: center;
+  font: 500 14px/1.5 var(--font-sans), sans-serif;
+  color: var(--text-3);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 72px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  text-align: center;
+}
+
+.empty svg {
+  width: 30px;
+  height: 30px;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+
+.empty strong {
+  font: 700 16px/20px var(--font-sans), sans-serif;
+  color: var(--text-strong);
+}
+
+.empty span {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+}
+
+/* ───────── 모바일 목록 ───────── */
+
+.mobileOnly {
+  display: none;
+}
+
+.sortBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sortBarLabel {
+  font: 500 12px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+}
+
+.sortBarBtns {
+  display: flex;
+  gap: 12px;
+}
+
+.listCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--soop-row-line);
+}
+
+.listRank {
+  flex: none;
+  width: 22px;
+}
+
+
+
+.listIdentity {
+  flex: 1;
+  min-width: 0;
+}
+
+.listIdentity .identity {
+  gap: 8px;
+}
+
+.listIdentity .nameLine {
+  gap: 4px;
+}
+
+.listIdentity .name {
+  font-size: 13px;
+}
+
+.listIdentity .sub {
+  font-size: 11px;
+}
+
+.listMain {
+  text-align: right;
+  flex: none;
+}
+
+.listMainValue {
+  font: 700 13px var(--font-mono), sans-serif;
+  color: var(--text-strong);
+}
+
+.listMainLabel {
+  font: 500 11px/16px var(--font-sans), sans-serif;
+  color: var(--text-3);
+}
+
+.bjLineM {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.bjLabelM {
+  font: 500 11px var(--font-sans), sans-serif;
+  color: var(--text-3);
+  flex: none;
+}
+
+.bjNameM {
+  font: 500 11px var(--font-sans), sans-serif;
+  color: var(--soop-bj-m);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ───────── 3단계 공통 추가 ───────── */
+
+/* 탭 없는 화면 (유튜브 채널 랭킹) — 제목 아래 바로 선 */
+.headNoTabs .title {
+  margin-bottom: 14px;
+}
+
+.headNoTabs .periodWrap {
+  padding-bottom: 12px;
+}
+
+.head .period3 > button {
+  min-width: 56px;
+}
+
+/* 히스토리: 일별 · 월별 + ‹ 날짜 › */
+.hist {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.histNav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.histBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--elevated);
+  transition: color 0.15s, background 0.15s;
+}
+
+.histBtn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.histBtn:hover:not(:disabled) {
+  color: var(--text-strong);
+  background: var(--line-strong);
+}
+
+.histBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.histLabel {
+  min-width: 96px;
+  text-align: center;
+  font: 600 13px/20px var(--font-sans);
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 필터 카드 안 여러 줄 (정렬 기준 · 미션 종류 · 카테고리) */
+.filterGroups {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filterGroup:last-child {
+  flex: 1;
+}
+
+/* 1·2·3위 카드 (RankMark 를 머리에 둔다) */
+.toneRank {
+  --tone: var(--text-strong);
+}
+
+.toneRank .topHead {
+  gap: 8px;
+}
+
+.toneRank .topNum {
+  color: var(--text-strong);
+}
+
+/* 요약 지표 (KPI) */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(var(--kpi-n, 4), minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.kpiLabel {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpiValue {
+  margin: 6px 0 0;
+  font: 700 20px/28px var(--font-sans);
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.kpiUnit {
+  font: 500 12px var(--font-sans);
+  color: var(--text-2);
+  margin-left: 4px;
+}
+
+.kpiSub {
+  margin: 4px 0 0;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 순위 변동 — ▲ --up · ▼ --down */
+.change {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  font: 700 12px/16px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.change svg {
+  width: 8px;
+  height: 7px;
+  flex: none;
+}
+
+.changeUp {
+  color: var(--up);
+}
+
+.changeDown {
+  color: var(--down);
+}
+
+.changeSame {
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.changeNew {
+  color: var(--up);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+/* 비공개 후원자 — 홈 오늘의 랭킹과 같은 자물쇠 표시 */
+.private {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+}
+
+.lock {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--text-3);
+}
+
+/* 이름 링크 */
+.nameLink {
+  text-decoration: none;
+  transition: color 0.12s;
+}
+
+.nameLink:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 태그: 높이 20 · 2px 8px · 반경 20 · #31354F */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  background: var(--tag);
+  font: 500 11px/16px var(--font-sans);
+  color: var(--text);
+  white-space: nowrap;
+  flex: none;
+}
+
+/* 1위 대비 막대 + 값 */
+.valueBar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+
+.valueBarTrack {
+  flex: 1;
+  max-width: 120px;
+  height: 4px;
+  border-radius: var(--r-4);
+  background: var(--track);
+  overflow: hidden;
+}
+
+.valueBarFill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-4);
+  background: var(--accent);
+}
+
+.valueBarText {
+  flex: none;
+}
+
+/* 표 위 · 아래 안내 */
+.caption {
+  margin: 0 0 12px;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+}
+
+.tableCard + .mobileOnly + .caption,
+.listCard + .caption {
+  margin-top: 12px;
+}
+
+/* 글자 열 정렬 — 앞 숫자 열과 붙지 않게 왼쪽 여백 */
+.table .left {
+  text-align: left;
+  padding-left: 24px;
+}
+
+.table .center {
+  text-align: center;
+}
+
+/* 유튜브 · 치지직 하위 탭 (통계 · 라이브 랭킹 · 후원자 랭킹 · 채널 랭킹) */
+.subNav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subNav::-webkit-scrollbar {
+  display: none;
+}
+
+.subNavItem {
+  height: 28px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-24);
+  background: var(--elevated);
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-2);
+  white-space: nowrap;
+  flex: none;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.subNavItem:hover {
+  color: var(--text-strong);
+}
+
+.subNavOn,
+.subNavOn:hover {
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+/* 이름 옆 보조 줄 (미션 진행 스트리머 등) */
+.subLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.subLinks a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.subLinks a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.mobileChange {
+  margin-top: 2px;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 16px 16px 20px;
+  }
+
+  /* 제목 · 탭 · 기간 */
+  .head,
+  .headBroadcast {
+    display: block;
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .title {
+    margin-bottom: 12px;
+  }
+
+  .tabs {
+    gap: 16px;
+    border-bottom: 1px solid var(--soop-divider);
+    margin-bottom: 12px;
+  }
+
+  .tab {
+    font-size: 13px;
+    padding-bottom: 8px;
+  }
+
+  .periodWrap {
+    display: block;
+    padding: 0;
+    margin-bottom: 12px;
+  }
+
+  .periodLabel {
+    display: none;
+  }
+
+  .head .period {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+
+  .head .period > button {
+    min-width: 0;
+    padding: 0;
+  }
+
+  /* TOP 카드 → 한 장의 목록 카드 */
+  .tops {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px 0;
+    margin-bottom: 12px;
+  }
+
+  .topCard {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--soop-top-div);
+  }
+
+  .topCard:last-child {
+    border-bottom: 0;
+  }
+
+  .topHead,
+  .topCat {
+    display: none;
+  }
+
+  .topTitleM {
+    display: block;
+  }
+
+  .topNameLine {
+    margin-top: 2px;
+  }
+
+  .topName {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .topAvatar > span {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .topNum {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .topUnit {
+    font-size: 11px;
+    margin-left: 2px;
+  }
+
+  /* 검색이 위, 칩은 가로 스크롤 */
+  .filter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 12px;
+  }
+
+  .filterLabel {
+    display: none;
+  }
+
+  .filter .search {
+    order: -1;
+    width: auto;
+    margin-bottom: 12px;
+  }
+
+  .filter .search input {
+    font-size: 14px;
+  }
+
+  .chips {
+    flex: none;
+    margin: 0 -16px;
+    padding: 2px 16px;
+  }
+
+  .tableCard {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: block;
+  }
+
+  .head .period3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hist {
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .filterGroups {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .filterGroup {
+    gap: 8px;
+  }
+
+  .filterGroup .chips {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 0;
+  }
+
+  .filterGroup:last-child .chips {
+    margin: 0 -16px;
+    padding: 2px 16px;
+  }
+
+  .filterGroup .filterLabel {
+    display: block;
+    flex: none;
+  }
+
+  .filterGroup .filterLabelPcOnly {
+    display: none;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .kpi {
+    padding: 12px;
+  }
+
+  .kpiValue {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .subNav {
+    margin: 0 -16px 16px;
+    padding: 0 16px;
+  }
+
+  .headNoTabs .title {
+    margin-bottom: 12px;
+  }
+}
+
+/* 모바일 목록 오른쪽 값에는 막대를 빼고 금액만 */
+.listMain .valueBarTrack {
+  display: none;
+}
+
+/* ───────── 엑셀 랭킹: 맨 위 영상 배너 ───────── */
+.hero {
+  /* 영상 위 글자 받침 — 테마 바탕색을 반투명하게 (라이트에서는 밝은 받침 + 어두운 글자) */
+  --hero-scrim: color-mix(in srgb, var(--ds-bg-100) 90%, transparent);
+  --hero-scrim-soft: color-mix(in srgb, var(--ds-bg-100) 72%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  height: 240px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+}
+
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  animation: heroFade 0.5s ease both;
+}
+
+.heroThumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 16:9 영상을 배너 높이에 맞춰 가운데가 보이게 자른다 (cover) */
+.heroVideo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.heroVideoReady {
+  opacity: 1;
+}
+
+/* 배너 전체 링크 */
+.heroHit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 20px 200px 20px 24px;
+  color: var(--text-strong);
+  text-decoration: none;
+  background: linear-gradient(to top, var(--hero-scrim) 0%, var(--hero-scrim-soft) 38%, transparent 72%);
+  border-radius: inherit;
+}
+
+.heroHit:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.heroChip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: var(--r-pill);
+  background: var(--hero-scrim);
+  font: 600 12px/18px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  animation: heroFade 0.4s ease both;
+}
+
+.heroTitle {
+  font: 700 18px/26px var(--font-sans);
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heroChannel {
+  font: 500 13px/18px var(--font-sans);
+  color: var(--text-2);
+}
+
+.heroCta {
+  font: 600 13px/18px var(--font-sans);
+  color: var(--accent-text);
+}
+
+.heroHit:hover .heroCta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 화살표 · 점 — 링크 밖 (눌러도 이동하지 않음) */
+.heroCtl {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--hero-scrim);
+}
+
+.heroArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--elevated);
+  color: var(--text);
+  transition: background 0.15s;
+}
+
+.heroArrow:hover {
+  background: var(--card-hover);
+}
+
+.heroArrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heroDots {
+  display: flex;
+  align-items: center;
+}
+
+.heroDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 28px;
+}
+
+.heroDot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+  transition: width 0.2s, background 0.2s;
+}
+
+.heroDotOn {
+  width: 28px;
+}
+
+.heroDotOn::before {
+  width: 18px;
+  background: var(--accent);
+}
+
+.heroArrow:focus-visible,
+.heroDot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSlide,
+  .heroText {
+    animation: none;
+  }
+
+  .heroVideo,
+  .heroDot::before {
+    transition: none;
+  }
+}
+
+/* ───────── 엑셀 랭킹: 펀네이션 탭 ───────── */
+.funIntro {
+  margin: 0 0 14px;
+}
+
+.funTitle {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+}
+
+.funDesc {
+  margin: 0;
+  font: 500 13px/18px var(--font-sans);
+  color: var(--text-2);
+}
+
+/* 하위 탭 줄 — 제목 줄(.head)과 같은 모양 */
+.funHead {
+  margin-bottom: 16px;
+}
+
+/* 송출 플랫폼별 후원 비중 */
+.share {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--card);
+}
+
+.shareHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.shareTitle {
+  margin: 0;
+  font: 700 14px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.sharePeriod {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.shareBar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--input);
+  overflow: hidden;
+}
+
+.shareSeg {
+  height: 100%;
+  min-width: 0;
+}
+
+.shareFn {
+  background: var(--accent);
+}
+
+.shareSoop {
+  background: var(--ds-tertial);
+}
+
+.shareYt {
+  background: var(--ds-success);
+}
+
+.shareLegend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.shareItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.shareDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+}
+
+.sharePct {
+  font: 700 13px/16px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.shareWon {
+  color: var(--text-3);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    height: 200px;
+    margin-bottom: 16px;
+  }
+
+  .heroHit {
+    gap: 6px;
+    padding: 16px;
+  }
+
+  .heroChip {
+    top: 12px;
+    left: 12px;
+  }
+
+  /* 모바일: 컨트롤은 오른쪽 위 (아래 글자와 겹치지 않게) */
+  .heroCtl {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+  }
+
+  .heroTitle {
+    font-size: 15px;
+    line-height: 21px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .heroChannel,
+  .heroCta {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .share {
+    padding: 12px;
+  }
+
+  .shareLegend {
+    display: grid;
+    gap: 6px;
+  }
+
+  .shareWon {
+    margin-left: auto;
+  }
+}

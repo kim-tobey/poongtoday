@@ -1,0 +1,268 @@
+/* 공통 UI — 펀네이션 v2.0 디자인 시스템 컴포넌트 규격 */
+
+.block {
+  display: block;
+}
+
+.onlyDark {
+  display: contents;
+}
+
+.onlyLight {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .onlyDark {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .onlyLight {
+  display: contents;
+}
+
+/* 페이지 공통 컨테이너 — Desktop 좌우 28 · Mobile 좌우 16 (design.md 8장) */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 28px 28px 32px;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 20px 16px 24px;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+}
+
+/* 세그먼트 탭 → FilterChip/S: 높이 28 · 좌우 12 · radius 24 · 간격 8
+   기본 Medium 12/16 Depth300 + BG Cancel, 활성 Bold 흰 글자 + Primary (design-reference B-4) */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segment {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-24);
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-2);
+  background: var(--elevated);
+  text-align: center;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.segment:hover {
+  color: var(--text-strong);
+}
+
+.segmentActive,
+.segmentActive:hover {
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* LIVE 배지 — 사이트의 모든 LIVE 배지를 빨간 사각 배지로 통일 (design.md 42장)
+   Live 70 바탕 · 모서리 4 · 흰 Bold */
+/* 컴포넌트 LIVE Badge: 36 × 18 · 안쪽 2/4 · 모서리 4 · 흰 Bold 11/16 */
+.live {
+  font: 700 11px/16px var(--font-sans);
+  letter-spacing: 0;
+  color: #ffffff;
+  background: var(--ds-live);
+  border-radius: var(--r-4);
+  min-width: 36px;
+  height: 18px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* 예전 점 깜빡임은 쓰지 않는다 (배지 모양 통일) */
+.liveDot {
+  display: none;
+}
+
+.liveHalo,
+.liveCore {
+  display: none;
+}
+
+/* 순위 — poonggo.com 규격: 28 × 28, 1~3위 토스페이스 20px, 4위부터 회색 원 숫자 13px */
+.rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
+}
+
+.rankTop {
+  font-size: 20px;
+}
+
+.rankNum {
+  background: var(--ds-bg-label-100);
+  color: var(--text);
+  font: 800 13px/1 var(--font-sans);
+}
+
+/* 프사 — poonggo.com 규격: 지름 --av, 링 2 → 어두운 띠 3 → 사진 (46 → 36) */
+.avatar {
+  --av: 46px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--av);
+  height: var(--av);
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--ds-border-400); /* 그 외: 회색 링 */
+}
+
+.av_live {
+  background: var(--ds-live);
+}
+
+.av_gold {
+  background: var(--ds-av-gold);
+}
+
+.av_silver {
+  background: var(--ds-av-silver);
+}
+
+.av_bronze {
+  background: var(--ds-av-bronze);
+}
+
+.avatarPhoto {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ds-bg-400);
+  border: 3px solid var(--ds-av-gap); /* 링과 사진 사이 어두운 띠 */
+}
+
+.avatarPhoto img {
+  object-fit: cover;
+}
+
+.avatarIcon {
+  position: absolute;
+  inset: 18%;
+  width: 64%;
+  height: 64%;
+  fill: var(--ds-text-300);
+}
+
+/* LIVE 배지 — 링 아래에 걸침 (56 이상) */
+.avatarBadge {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  min-width: 36px;
+  height: 18px;
+  padding: 2px 4px;
+  border-radius: var(--r-4);
+  background: var(--ds-live);
+  font: 700 11px/16px var(--font-sans);
+  color: #ffffff;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 검색바 — 높이 36 · 좌우 16 · radius 99 · BG400 · Border400 · Inputs/I5 (design-reference B-6) */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  background: var(--input);
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-pill);
+  padding: 0 16px;
+  transition: border-color 0.15s;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+}
+
+.search svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--text-3);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 500 14px/22px var(--font-sans);
+  letter-spacing: 0.25px;
+  color: var(--text-strong);
+}
+
+.search input::placeholder {
+  color: var(--text-3);
+}
+
+/* 증감 */
+.delta {
+  font: 700 12px/16px var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deltaArrow {
+  width: 0.62em;
+  height: 0.5em;
+  flex: none;
+  display: block;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+/* 진행 막대 */
+.bar {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--r-pill);
+}

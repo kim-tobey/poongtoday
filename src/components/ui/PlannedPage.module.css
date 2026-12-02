@@ -1,0 +1,87 @@
+/* 준비 중 화면 — 펀네이션 v2.0 토큰만 사용 */
+.crumb {
+  margin: 0 0 12px;
+  font: 500 13px/1 var(--font-sans);
+  color: var(--text-3);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.sub {
+  color: var(--text-2);
+}
+
+.desc {
+  margin: 12px 0 24px;
+  font: 400 14px/1.5 var(--font-sans);
+  color: var(--text-2);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  padding: 24px;
+  max-width: 720px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  margin: 0;
+  font: 700 16px/20px var(--font-sans);
+  color: var(--text-strong);
+}
+
+.phase {
+  font: 600 12px/16px var(--font-sans);
+  color: var(--accent-text);
+  background: var(--ds-bg-400);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+}
+
+.lead {
+  margin: 16px 0 8px;
+  font: 500 13px/1.5 var(--font-sans);
+  color: var(--text-3);
+}
+
+.list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 400 14px/1.5 var(--font-sans);
+  color: var(--text);
+}
+
+.home {
+  display: inline-flex;
+  margin-top: 24px;
+  font: 600 14px/1 var(--font-sans);
+  color: var(--text-strong);
+  background: var(--elevated);
+  border-radius: var(--r-8);
+  padding: 12px 20px;
+}
+
+.home:hover {
+  background: var(--line-strong);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 20px 16px;
+  }
+}
