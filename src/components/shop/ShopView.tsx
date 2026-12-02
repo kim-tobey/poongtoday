@@ -1,6 +1,6 @@
 "use client";
 
-import GradeEmblem, { GradeNumber } from "@/components/ui/GradeEmblem";
+import GradeEmblem from "@/components/ui/GradeEmblem";
 import { useState } from "react";
 import Link from "@/components/ui/AppLink";
 import { ProgressBar } from "@/components/ui";
@@ -125,10 +125,8 @@ export default function ShopView({ data }: { data: ShopData }) {
               const cur = gr.level === g.cur.level;
               return (
                 <li key={gr.level} className={cur ? `${s.grade} ${s.gradeCur}` : s.grade} aria-current={cur ? "true" : undefined}>
-                  <GradeEmblem level={gr.level} size={44} />
-                  <span className={s.gradeName}>
-                    Lv <GradeNumber level={gr.level} font={13} />
-                  </span>
+                  {/* 숫자는 아이콘 안에 있으므로 "Lv N" 글자는 두지 않는다 (화면 읽기용 이름만) */}
+                  <GradeEmblem level={gr.level} size={64} title={`Lv.${gr.level}`} />
                   <span className={s.gradeRange}>
                     {fmt(gr.min)}
                     {gr.max != null ? `~${fmt(gr.max)}P` : "P~"}

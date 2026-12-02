@@ -12,10 +12,8 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css");
 /* 이모지 — 토스페이스 (poonggo.com 과 같은 납작한 이모지). 순위 메달 👑🥈🥉 과 --font-sans 에서 쓴다 */
 @import url("https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css");
-/* 등급 아이콘 숫자 — Bungee (피그마 Level Badge 와 같은 서체, Google Fonts · OFL) */
-@import url("https://fonts.googleapis.com/css2?family=Bungee&display=swap");
 
-/* 학교안심 알림장 (눈누, OFL) — 모든 페이지 제목 · 섹션 제목 */
+/* 학교안심 알림장 (눈누, OFL) — 모든 페이지 제목 · 섹션 제목 · 등급 숫자 */
 @font-face {
   font-family: "SchoolSafetyNotification";
   font-weight: 400;
