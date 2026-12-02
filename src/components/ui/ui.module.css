@@ -161,7 +161,7 @@
   border-radius: 50%;
   overflow: hidden;
   background: var(--ds-bg-400);
-  border: 3px solid var(--ds-av-gap); /* 링과 사진 사이 어두운 띠 */
+  border: 3px solid var(--ds-av-gap); /* 링과 사진 사이 띠 (다크 어두운색 · 라이트 흰색) */
 }
 
 .avatarPhoto img {
