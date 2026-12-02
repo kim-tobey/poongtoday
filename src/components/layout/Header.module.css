@@ -633,3 +633,31 @@
     max-height: calc(100vh - 56px);
   }
 }
+
+/* ───── 글래스 (반투명 + 뒤 흐림) — 흐림을 쓸 수 있는 브라우저에서만. 복구: git tag before-glass ─────
+   GNB 는 ::before 에 유리를 깐다. 헤더 자체에 흐림을 걸면 그 안의 드롭다운이 헤더만 흐리게 비춰서 (backdrop root) */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header {
+    background: transparent;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass-bar);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  .dropdown,
+  .dialog {
+    background: var(--glass-pop);
+    border-color: var(--glass-edge);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  .dialog::backdrop {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}

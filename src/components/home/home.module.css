@@ -1071,6 +1071,16 @@
   animation: toastIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* 글래스 토스트 — 흐림을 쓸 수 있는 브라우저에서만 (복구: git tag before-glass) */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .toast {
+    background: var(--glass-toast);
+    border-color: var(--glass-edge);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
 .toastAvatar {
   position: relative;
   width: 44px;

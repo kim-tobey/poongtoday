@@ -159,6 +159,14 @@
   --soop-bar-bottom: #016bff;
 
   --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45);
+
+  /* 글래스(반투명 + 뒤 흐림) — GNB · 메뉴 드롭다운 · 후원 알림 설정 창 · 후원 토스트 (2026-12-02).
+     흐림을 못 쓰는 브라우저는 각 자리의 원래 꽉 찬 색으로 보인다 */
+  --glass-bar: rgba(14, 14, 20, 0.7); /* GNB — BG100 70% */
+  --glass-pop: rgba(31, 33, 46, 0.72); /* 드롭다운 · 설정 창 — BG400 72% */
+  --glass-toast: rgba(31, 33, 46, 0.82); /* 토스트 — 글씨가 잘 읽히게 더 진하게 */
+  --glass-edge: rgba(255, 255, 255, 0.08); /* 유리 테두리 */
+  --glass-blur: saturate(160%) blur(18px);
 }
 
 :root[data-theme="light"] {
@@ -194,6 +202,12 @@
   --chart-don-fill: rgba(224, 135, 0, 0.1);
   --chart-cum-fill: rgba(217, 164, 0, 0.1);
   --shadow-pop: 0 4px 16px rgba(32, 41, 56, 0.14);
+
+  --glass-bar: rgba(255, 255, 255, 0.72);
+  --glass-pop: rgba(255, 255, 255, 0.74);
+  --glass-toast: rgba(255, 255, 255, 0.86);
+  --glass-edge: rgba(32, 41, 56, 0.1);
+  --glass-blur: saturate(180%) blur(18px);
 }
 
 
