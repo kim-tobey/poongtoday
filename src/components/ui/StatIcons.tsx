@@ -167,17 +167,14 @@ export function PencilIcon() {
   );
 }
 
-/** 스트리머 · 후원자 조회 — 분홍 사람 + 흰 돋보기 */
+/** 스트리머 · 후원자 조회 — 분홍 사람 (머리 + 몸) */
 export function ProfileViewIcon() {
   const id = `mp${useId().replace(/:/g, "")}`;
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <Grad id={id} from="#ff9ec4" to="#e8457f" />
-      <circle cx="10" cy="7" r="4.6" fill={`url(#${id})`} />
-      <path d="M1.5 21.5c.6-5.2 3.9-8.6 8.5-8.6 1.6 0 3 .4 4.2 1.1-1 1-1.6 2.4-1.6 3.9 0 1.4.5 2.7 1.4 3.6z" fill={`url(#${id})`} />
-      <circle cx="17.6" cy="17.9" r="4.3" fill={`url(#${id})`} />
-      <circle cx="17.3" cy="17.6" r="2" fill="none" stroke="#fff" strokeWidth="1.6" />
-      <path d="M18.8 19.1l1.6 1.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="7" r="5" fill={`url(#${id})`} />
+      <path d="M2.8 22c.7-5.4 4.3-9 9.2-9s8.5 3.6 9.2 9z" fill={`url(#${id})`} />
     </svg>
   );
 }
