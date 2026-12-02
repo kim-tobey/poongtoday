@@ -41,11 +41,6 @@ export function PageHead({
   );
 }
 
-/** "예시" 표시 (실제 문서 · 실제 데이터가 아님) */
-export function ExampleBadge({ children = "예시 문서" }: { children?: ReactNode }) {
-  return <span className={styles.example}>{children}</span>;
-}
-
 /** 아래 선 탭 — 주소가 다른 화면 사이를 오가는 링크 탭 */
 export function LinkTabs({ items, current, label }: { items: { href: string; label: string }[]; current: string; label: string }) {
   return (

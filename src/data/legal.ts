@@ -2,7 +2,7 @@
  * 이용약관 · 개인정보처리방침 · 운영정책 본문 (예시 문서)
  *
  * 개편 기획서(프로토타입 v3)의 약관 초안 문구를 그대로 옮겼다. 법무 검토 전 초안이며
- * "[검토 필요 …]" 표시는 원본의 미확정 항목이다 — 화면에서 노란 표시로 보여 준다.
+ * "[검토 필요 …]" 표시는 원본의 미확정 항목(기획용 메모)이다 — 화면에는 보여 주지 않는다 (LegalView 의 Text 가 지움).
  * 블록: ["h", 조항 제목] ["p", 문단] ["li", 항목들] ["tbl", 표] ["box", 제목, 본문]
  */
 
@@ -15,7 +15,6 @@ export type LegalBlock =
 
 export interface LegalDoc {
   doc: string;
-  ver: string;
   sumTitle: string;
   summary: LegalBlock[];
   full: LegalBlock[];
@@ -23,13 +22,12 @@ export interface LegalDoc {
 
 export type LegalKey = "terms" | "privacy" | "policy";
 
-/** 화면 위 안내 (기획서 문구) */
-export const LEGAL_PROTO_NOTE = "법무 검토 전 초안이에요. 노란색 [검토 필요] 표시는 원본의 미확정·검토 항목이며 확정된 문구가 아니에요.";
+/** 시행일 고르기 (최신 먼저) — 화면 시연용 날짜, 고른 날짜의 본문을 보여 주는 기능은 실제 연동 때 붙인다 */
+export const LEGAL_DATES = ["2026년 12월 1일", "2026년 9월 1일", "2026년 6월 1일"];
 
 const DOCS: Record<LegalKey, LegalDoc> = {
   terms: {
  "doc": "풍투데이 서비스 이용약관",
- "ver": "커스텀 초안(검토본 · 기획서 v3.4 기준 개정) · 시행일 [검토 필요: 시행일 확정]",
  "sumTitle": "핵심 조항 요약",
  "summary": [
   [
@@ -350,7 +348,6 @@ const DOCS: Record<LegalKey, LegalDoc> = {
 },
   privacy: {
  "doc": "풍투데이 개인정보처리방침",
- "ver": "커스텀 초안(검토본 · 기획서 v3.4 기준 개정) · 시행일 [검토 필요: 시행일 확정]",
  "sumTitle": "수집 항목·목적·보유기간",
  "summary": [
   [
@@ -554,7 +551,6 @@ const DOCS: Record<LegalKey, LegalDoc> = {
 },
   policy: {
  "doc": "풍투데이 운영정책 (커뮤니티 운영·청소년 보호)",
- "ver": "커스텀 초안(검토본 · 기획서 v3.4 기준 개정) · 시행일 [검토 필요: 시행일 확정]",
  "sumTitle": "가입 기준과 커뮤니티 운영·청소년 보호 핵심",
  "summary": [
   [

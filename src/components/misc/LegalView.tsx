@@ -1,6 +1,6 @@
-import { Fragment, type ReactNode } from "react";
-import { LEGAL_PROTO_NOTE, type LegalBlock, type LegalDoc, type LegalKey } from "@/data/legal";
-import { ExampleBadge, LinkTabs, PageHead } from "./parts";
+import type { ReactNode } from "react";
+import { LEGAL_DATES, type LegalBlock, type LegalDoc, type LegalKey } from "@/data/legal";
+import { LinkTabs, PageHead } from "./parts";
 import styles from "./misc.module.css";
 
 const TABS: { key: LegalKey; href: string; label: string; desc: string }[] = [
@@ -9,22 +9,12 @@ const TABS: { key: LegalKey; href: string; label: string; desc: string }[] = [
   { key: "policy", href: "/policy", label: "운영정책", desc: "커뮤니티 운영과 청소년 보호 기준을 안내해요." },
 ];
 
-/** "[검토 필요 …]" 표시는 노란 글자로 */
+/** 본문 글 — 원본의 "[검토 필요 …]" 표시는 기획용 메모라 화면에 보여 주지 않는다 (2026-12-02 사용자 요청) */
 function Text({ children }: { children: string }) {
-  const parts = children.split(/(\[검토 필요[^\]]*\])/g);
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.startsWith("[검토 필요") ? (
-          <mark key={i} className={styles.review}>
-            {p}
-          </mark>
-        ) : (
-          <Fragment key={i}>{p}</Fragment>
-        ),
-      )}
-    </>
-  );
+  const clean = children
+    .replace(/\s*\[검토 필요[^\]]*\]/g, "")
+    .trim();
+  return <>{clean}</>;
 }
 
 function Block({ block, id }: { block: LegalBlock; id?: string }): ReactNode {
@@ -90,7 +80,7 @@ function Block({ block, id }: { block: LegalBlock; id?: string }): ReactNode {
   }
 }
 
-/** 이용약관 · 개인정보처리방침 · 운영정책 — 목차 + 조항 (예시 문서) */
+/** 이용약관 · 개인정보처리방침 · 운영정책 — 목차 + 조항 */
 export default function LegalView({ kind, doc }: { kind: LegalKey; doc: LegalDoc }) {
   const tab = TABS.find((t) => t.key === kind)!;
   const toc: { id: string; title: string }[] = [];
@@ -102,10 +92,7 @@ export default function LegalView({ kind, doc }: { kind: LegalKey; doc: LegalDoc
   return (
     <>
       <LinkTabs label="약관 · 정책" current={tab.href} items={TABS.map((t) => ({ href: t.href, label: t.label }))} />
-      <PageHead eyebrow="LEGAL" title={tab.label} titleExtra={<ExampleBadge />} desc={tab.desc} />
-      <p className={styles.legalNote}>
-        <b>예시 문서예요.</b> <Text>{LEGAL_PROTO_NOTE}</Text>
-      </p>
+      <PageHead eyebrow="LEGAL" title={tab.label} desc={tab.desc} />
 
       <div className={styles.legalWrap}>
         <nav className={`${styles.card} ${styles.toc}`} aria-label="목차">
@@ -124,9 +111,21 @@ export default function LegalView({ kind, doc }: { kind: LegalKey; doc: LegalDoc
         <article className={`${styles.card} ${styles.doc}`} aria-label={`${tab.label} 본문`}>
           <header className={styles.docHead}>
             <h2 className="ds-h6">{doc.doc}</h2>
-            <p>
-              <Text>{doc.ver}</Text>
-            </p>
+            <label className={styles.docDate}>
+              시행일
+              <span className={styles.docDateBox}>
+                <select defaultValue={LEGAL_DATES[0]}>
+                  {LEGAL_DATES.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </label>
           </header>
           <section className={styles.docSection}>
             <h3>{doc.sumTitle}</h3>

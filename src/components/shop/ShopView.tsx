@@ -50,8 +50,10 @@ export default function ShopView({ data }: { data: ShopData }) {
             <GameIcon />
             미니게임
           </span>
-          <span className={s.beta}>BETA</span>
-          <span className={s.bannerText}>주간 랭킹 1등에게 퀵뷰 · 지금 도전해 보세요</span>
+          <span className={s.bannerText}>
+            주간 랭킹 1등에게 퀵뷰 · 지금 도전해 보세요
+            <span className={s.beta}>BETA</span>
+          </span>
           <svg className={s.bannerArrow} viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />
           </svg>
@@ -134,7 +136,15 @@ export default function ShopView({ data }: { data: ShopData }) {
                     {fmt(gr.min)}
                     {gr.max != null ? `~${fmt(gr.max)}P` : "P~"}
                   </span>
-                  {cur ? <span className={s.gradeMe}>현재 등급</span> : null}
+                  {cur ? (
+                    <span className={s.gradeMe}>
+                      {/* 위 아이콘을 가리키는 화살표 */}
+                      <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M6 10V2.5M2.8 5.5 6 2.3l3.2 3.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      현재 등급
+                    </span>
+                  ) : null}
                 </li>
               );
             })}

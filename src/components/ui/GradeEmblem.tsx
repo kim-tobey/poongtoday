@@ -1,40 +1,59 @@
 "use client";
 
-import Image from "next/image";
+import { useId } from "react";
 
 /**
- * 활동 등급 아이콘 Lv.1 ~ Lv.7 — 피그마 "풍투데이 등급 아이콘" › 등급 아이콘 (Level Badge 7종).
+ * 활동 등급 아이콘 Lv.1 ~ Lv.7.
  *
- * 구성 (피그마 그대로):
- * - 방패: 육각 면 + 베벨 장식 SVG (public/images/grades/badge-{레벨}.svg) — 레벨이 오를수록 날개 · 뿔 · 왕관이 붙는다
- *   1 회색 · 2 빨강 · 3 주황 · 4 금(3레벨 색) · 5 초록 · 6 파랑 · 7 보라
- *   모양은 피그마 그대로, 칠은 사이트 아이콘 스타일(꽉 찬 면 + 위아래 그라데이션 하나)로 다듬었다 —
- *   광택 띠 · 안쪽 그림자 · 밝은 테두리 없음, 베벨 면은 앞판과 같은 색 (2026-12-02)
- *   안쪽 면은 헤더 아이콘처럼 맑은 중간 톤 그라데이션 (어두운 유리 느낌 없음), 안쪽 베벨 고리도 같은 색
- *   날개 하나당 깃털: 2레벨 1개 · 3레벨 2개 (피그마의 맨 아래 깃털을 뺌) · 4~7레벨 3개
- *   4레벨 = 피그마 6레벨 모양(깃털 3개 + 위 별)에 3레벨 금색, 5 · 6레벨 = 피그마 4 · 5레벨
- *   7레벨 = 피그마 6레벨 모양(보라) − 별 + 피그마 7레벨 왕관 (4레벨 별처럼 한 면 + 단색 그림자, 0.8배, 아래 리본 없음)
- * - 숫자: 35px, 레벨마다 다른 밝은 색 + 아래 2px 그림자 (피그마 200 × 240 판에서 가운데 (100, 119)).
- *   서체는 피그마의 Bungee 대신 사이트 제목 서체 학교안심 알림장 Bold (--font-score, 2026-12-02 사용자 요청)
- *
- * 피그마 판(200 × 240)에서 일곱 방패가 모두 들어가는 칸(x 36~164 · y 56~182, 128 × 126)만 잘라 쓴다.
- * → 모든 레벨이 같은 비율로 줄어들어, 레벨이 오를수록 방패가 커지는 차이가 그대로 보인다.
+ * 모양은 프로토타입(포인트 상점 "쌓이는 활동, 높아지는 등급")의 방패를 가져왔고,
+ * 그림체는 사이트 아이콘 스타일(꽉 찬 면 + 위아래 그라데이션 하나, 광택 · 테두리 없음)로 다시 그렸다 (2026-12-02).
+ * - 바깥 방패 + 안쪽 방패(진한 색) 두 겹, 가운데 숫자(학교안심 알림장 Bold, --font-score)
+ * - 색: 기획서 그대로 1 회색 · 2 초록 · 3 청록 · 4 파랑 · 5 보라 · 6 주황 · 7 금
+ * - 장식: 5 · 6레벨 황금별 하나 · 7레벨 왕관 (위 → 아래 그라데이션 한 면 + 그라데이션 테두리 선 + 아래 그림자)
  */
 
-const BOX = { x: 36, y: 56, w: 128, h: 126 };
-
-/** 레벨별 방패 자리 (피그마 판 좌표: 위쪽 · 가로 · 세로, 가운데 x = 100) 와 숫자 색 · 그림자 색 */
-const BADGES: { top: number; w: number; h: number; num: string; shadow: string }[] = [
-  { top: 72.89, w: 89, h: 99.04, num: "#edf0f7", shadow: "10, 6, 26" },
-  { top: 72.89, w: 112.6, h: 99.04, num: "#ffd4d6", shadow: "46, 4, 6" },
-  { top: 72.89, w: 117.76, h: 99.04, num: "#fff0ce", shadow: "10, 6, 26" },
-  { top: 58.68, w: 126.36, h: 113.21, num: "#fff0ce", shadow: "10, 6, 26" },
-  { top: 59.31, w: 122.92, h: 112.58, num: "#d4ffe7", shadow: "10, 6, 26" },
-  { top: 58.68, w: 122.92, h: 113.21, num: "#deeaff", shadow: "6, 13, 26" },
-  { top: 57.93, w: 126.36, h: 113.96, num: "#e8ceff", shadow: "17, 6, 26" },
+/** 레벨별 색 — 기획서(프로토타입 v3) 등급 방패 색을 그대로 가져와 우리 스타일(위 → 아래 그라데이션 하나)로 칠함.
+ *  [바깥 위(기획서 밝은 색과 테두리 색의 중간), 바깥 아래(기획서 테두리 색), 안쪽 위(테두리 → 안쪽 색 중간), 안쪽 아래(기획서 안쪽 색), 숫자 · 별 · 왕관(기획서 글자 색)]
+ *  1 회색 · 2 초록 · 3 청록 · 4 파랑 · 5 보라 · 6 주황 · 7 금 */
+const COLORS: [string, string, string, string, string][] = [
+  ["#cfd4db", "#a5adba", "#6a717d", "#3a404b", "#e4e8ee"],
+  ["#a9d8bd", "#5fb383", "#3b7957", "#1d4a33", "#d3f0df"],
+  ["#9ed2d1", "#4aa7a6", "#2e7373", "#17484a", "#cdeeed"],
+  ["#91b1f6", "#2763ec", "#1e49a7", "#16336f", "#d5e3ff"],
+  ["#bba9ed", "#7b5bd6", "#513c96", "#2f2362", "#e1d7ff"],
+  ["#f1c689", "#e0912b", "#965e18", "#5a3508", "#ffe2ae"],
+  ["#e1be70", "#bc7b19", "#754f16", "#3b2b13", "#ffe6a0"],
 ];
 
-const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+const OUTER = "M32 3 57 14v23c0 13-15 24-25 30C22 61 7 50 7 37V14Z";
+const INNER = "m32 9 19 8.5V37c0 10-12 19-19 23-7-4-19-13-19-23V17.5Z";
+
+/** 별 — 정오각형 비율로 계산한 반듯한 별 (안쪽 반지름 = 바깥 × 0.47) */
+function starPath(cx: number, cy: number, R: number) {
+  const pt = (rad: number, deg: number) => {
+    const a = ((deg - 90) * Math.PI) / 180;
+    return `${(cx + rad * Math.cos(a)).toFixed(2)} ${(cy + rad * Math.sin(a)).toFixed(2)}`;
+  };
+  return "M" + Array.from({ length: 10 }, (_, k) => pt(k % 2 ? R * 0.47 : R, k * 36)).join(" ") + "Z";
+}
+
+/** 레벨별 위 장식 — 5 · 6 별 하나 · 7 왕관 (방패 윗선에 걸치게) */
+const ORNAMENT: Record<number, string> = {
+  5: starPath(32, 10.7, 8.2),
+  6: starPath(32, 10.7, 8.2),
+  7: "M20.5 9 25 13l7-8.5 7 8.5 4.5-4-2.2 10H22.7Z",
+};
+
+/** 별 · 왕관 색 — 모든 레벨 같은 황금색 (면 위 → 아래, 테두리 선 위 → 아래) */
+const ORN_FILL = ["#ffe6a6", "#f6c26e"] as const;
+const ORN_LINE = ["#e3aa52", "#c98d36"] as const;
+
+/** 방패 높이 — 예전 피그마 등급 아이콘(4~7레벨)과 같은 크기, 일곱 레벨 모두 같다 (128 × 126 칸 기준 세로 px, 아래 끝 115.9) */
+const HEIGHT = 113.2;
+const BOTTOM = 115.9;
+
+/** 보이는 칸 (viewBox) — 방패 가로 7~57 · 세로 3~67 에 여유 1 */
+const VB = { x: 6, y: 2, w: 52, h: 66 };
 
 /* ───────── 숫자 상자 ───────── */
 
@@ -71,15 +90,18 @@ export default function GradeEmblem({
   title,
 }: {
   level: number;
-  /** 가로 px (세로는 128 : 126 비율) */
+  /** 세로 px 기준 칸의 가로 (칸은 128 : 126, 방패는 그 안 가운데) */
   size?: number;
   className?: string;
   /** 화면 읽기 프로그램용 이름. 없으면 장식으로 숨긴다 */
   title?: string;
 }) {
-  const lv = Math.min(BADGES.length, Math.max(1, Math.round(level)));
-  const b = BADGES[lv - 1];
-  const k = size / BOX.w;
+  const uid = useId().replace(/:/g, "");
+  const lv = Math.min(COLORS.length, Math.max(1, Math.round(level)));
+  const [oTop, oBot, iTop, iBot, ink] = COLORS[lv - 1];
+  const o = `ge-o${uid}`;
+  const i = `ge-i${uid}`;
+  const d = `ge-d${uid}`;
 
   return (
     <span
@@ -87,38 +109,65 @@ export default function GradeEmblem({
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
-      style={{ position: "relative", display: "inline-block", flex: "none", width: size, height: (size * BOX.h) / BOX.w, verticalAlign: "middle" }}
+      style={{ position: "relative", display: "inline-block", flex: "none", width: size, height: (size * 126) / 128, verticalAlign: "middle" }}
     >
-      <Image
-        src={`/images/grades/badge-${lv}.svg`}
-        alt=""
-        width={Math.round(b.w)}
-        height={Math.round(b.h)}
-        unoptimized
-        style={{
+      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} style={{
           position: "absolute",
-          left: pct(100 - b.w / 2 - BOX.x, BOX.w),
-          top: pct(b.top - BOX.y, BOX.h),
-          width: pct(b.w, BOX.w),
-          height: pct(b.h, BOX.h),
-          maxWidth: "none",
-        }}
-      />
-      <span
-        style={{
-          position: "absolute",
-          left: pct(100 - BOX.x, BOX.w),
-          top: pct(119 - BOX.y, BOX.h),
-          transform: "translate(-50%, -50%)",
-          font: `700 ${35 * k}px/1 var(--font-score)`,
-          letterSpacing: 0,
-          color: b.num,
-          textShadow: `0 ${2 * k}px ${2 * k}px rgba(${b.shadow}, 0.3)`,
-          whiteSpace: "nowrap",
-        }}
-      >
-        {lv}
-      </span>
+          left: "50%",
+          top: `${((BOTTOM - HEIGHT) / 126) * 100}%`,
+          height: `${(HEIGHT / 126) * 100}%`,
+          width: "auto",
+          transform: "translateX(-50%)",
+          overflow: "visible",
+        }}>
+        <defs>
+          <linearGradient id={o} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={oTop} />
+            <stop offset="1" stopColor={oBot} />
+          </linearGradient>
+          <linearGradient id={i} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={iTop} />
+            <stop offset="1" stopColor={iBot} />
+          </linearGradient>
+          {/* 별 · 왕관 면 — 위(밝음) → 아래 그라데이션 하나 (ORN_FILL) */}
+          <linearGradient id={d} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={ORN_FILL[0]} />
+            <stop offset="1" stopColor={ORN_FILL[1]} />
+          </linearGradient>
+          {/* 별 · 왕관 테두리 선 (ORN_LINE) */}
+          <linearGradient id={`${d}s`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={ORN_LINE[0]} />
+            <stop offset="1" stopColor={ORN_LINE[1]} />
+          </linearGradient>
+          {/* 별 · 왕관 아래 그림자 */}
+          <filter id={`${d}f`} x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="1.3" stdDeviation="0.9" floodColor={iBot} floodOpacity="0.7" />
+          </filter>
+        </defs>
+        <path d={OUTER} fill={`url(#${o})`} />
+        <path d={INNER} fill={`url(#${i})`} />
+        {/* 별 · 왕관 = 위아래 그라데이션 한 면 + 그라데이션 테두리 선 + 아래 그림자 */}
+        {ORNAMENT[lv] && (
+          <path
+            d={ORNAMENT[lv]}
+            fill={`url(#${d})`}
+            stroke={`url(#${d}s)`}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+            filter={`url(#${d}f)`}
+          />
+        )}
+        <text
+          x="32"
+          y="34.2"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill={ink}
+          style={{ font: "700 23px/1 var(--font-score)", letterSpacing: 0 }}
+        >
+          {lv}
+        </text>
+      </svg>
     </span>
   );
 }
