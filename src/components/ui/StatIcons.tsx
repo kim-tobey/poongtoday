@@ -125,3 +125,59 @@ export function FlagIcon() {
     </svg>
   );
 }
+
+/* ───── 포인트 미션 아이콘 (출석 · 글 조회 · 글 작성 · 스트리머 조회) — 같은 스타일: 꽉 찬 모양 + 위아래 그라데이션, 흰 디테일.
+ *       댓글 작성은 ChatIcon 을 그대로 쓴다 ───── */
+
+/** 출석체크 — 초록 달력 + 흰 체크 */
+export function AttendIcon() {
+  const id = `ma${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#6ee7a8" to="#14a35c" />
+      <rect x="7" y="1.8" width="2.4" height="5" rx="1.2" fill="#14a35c" />
+      <rect x="14.6" y="1.8" width="2.4" height="5" rx="1.2" fill="#14a35c" />
+      <rect x="2" y="4" width="20" height="18" rx="3.2" fill={`url(#${id})`} />
+      <path d="M7.6 13.6l3 3 5.8-6" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** 게시글 조회 — 파란 문서 + 흰 줄 */
+export function PostViewIcon() {
+  const id = `mv${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#6ab8ff" to="#1f6ff0" />
+      <rect x="3.5" y="1.5" width="17" height="21" rx="3" fill={`url(#${id})`} />
+      <path d="M7.5 7.5h9M7.5 12h9M7.5 16.5h5.5" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** 게시글 작성 — 노란 연필 (알림 종과 같은 색) */
+export function PencilIcon() {
+  const id = `mw${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#ffd84a" to="#f29a0c" />
+      <path d="M15.6 2.9a2.6 2.6 0 0 1 3.7 0l1.8 1.8a2.6 2.6 0 0 1 0 3.7L9.4 20.1 3 21.5a.5.5 0 0 1-.6-.6l1.4-6.4z" fill={`url(#${id})`} />
+      <path d="M13.4 5.1l5.5 5.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** 스트리머 · 후원자 조회 — 분홍 사람 + 흰 돋보기 */
+export function ProfileViewIcon() {
+  const id = `mp${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#ff9ec4" to="#e8457f" />
+      <circle cx="10" cy="7" r="4.6" fill={`url(#${id})`} />
+      <path d="M1.5 21.5c.6-5.2 3.9-8.6 8.5-8.6 1.6 0 3 .4 4.2 1.1-1 1-1.6 2.4-1.6 3.9 0 1.4.5 2.7 1.4 3.6z" fill={`url(#${id})`} />
+      <circle cx="17.6" cy="17.9" r="4.3" fill={`url(#${id})`} />
+      <circle cx="17.3" cy="17.6" r="2" fill="none" stroke="#fff" strokeWidth="1.6" />
+      <path d="M18.8 19.1l1.6 1.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}

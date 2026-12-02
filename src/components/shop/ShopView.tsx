@@ -10,15 +10,16 @@ import f from "@/components/member/form.module.css";
 import { gradeOf, type MissionKey, type ShopData } from "@/data/shop";
 import { fmt } from "@/lib/format";
 import { ShopHead } from "./ShopHead";
+import { AttendIcon, ChatIcon, PencilIcon, PostViewIcon, ProfileViewIcon } from "@/components/ui/StatIcons";
 import s from "./shop.module.css";
 
-/** 미션 아이콘 (선 그림) */
-const ICON: Record<MissionKey, string> = {
-  attend: "M5 12.5l4.5 4.5L19 7.5",
-  view: "M4 5h16v14H4zM8 9h8M8 13h8M8 17h5",
-  write: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4",
-  comment: "M4 5h16v11H9l-5 4z",
-  profile: "M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4 4",
+/** 미션 아이콘 — 사이트 공통 아이콘 스타일 (꽉 찬 모양 + 위아래 그라데이션, 흰 디테일) */
+const ICON: Record<MissionKey, () => React.JSX.Element> = {
+  attend: AttendIcon,
+  view: PostViewIcon,
+  write: PencilIcon,
+  comment: ChatIcon,
+  profile: ProfileViewIcon,
 };
 
 /** /shop — 포인트 얻는 방법 · 활동 등급 */
@@ -66,12 +67,11 @@ export default function ShopView({ data }: { data: ShopData }) {
             {data.missions.map((m) => {
               const n = done[m.key];
               const full = n >= m.cap;
+              const MissionIcon = ICON[m.key];
               return (
                 <li key={m.key} className={s.mission}>
                   <span className={s.missionIcon} aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d={ICON[m.key]} />
-                    </svg>
+                    <MissionIcon />
                   </span>
                   <div className={s.missionText}>
                     <p className={s.missionName}>{m.name}</p>

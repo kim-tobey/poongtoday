@@ -37,7 +37,7 @@ const LIST: Notification[] = [
   { id: "nt3", type: "point", text: "출석 체크로 50P가 적립됐어요", href: "/me/points", minutes: 190, read: true },
   { id: "nt4", type: "hot", text: "내 글 '퀵뷰 교환 후기 공유'이 인기글로 올라갔어요", href: "/community/post/p1", minutes: 420, read: true },
   { id: "nt5", type: "comment", text: "구름빵님이 내 글 '출석 연속 며칠째이신가요'에 댓글을 남겼어요", href: "/community/post/p2", minutes: 1210, read: true },
-  { id: "nt6", type: "grade", text: "활동 등급이 Lv.2로 올랐어요", href: "/me/summary", minutes: 1640, read: true },
+  { id: "nt6", type: "grade", text: "활동 등급이 Lv.4로 올랐어요", href: "/me/summary", minutes: 1640, read: true },
   { id: "nt7", type: "notice", text: "커뮤니티 운영정책 및 포인트 적립 기준 안내", href: "/support/notices", minutes: 2880, read: true },
   { id: "nt8", type: "point", text: "댓글 작성으로 20P가 적립됐어요", href: "/me/points", minutes: 3020, read: true },
   { id: "nt9", type: "like", text: "내 댓글이 추천을 5개 받았어요", href: "/community/post/p3", minutes: 4100, read: true },

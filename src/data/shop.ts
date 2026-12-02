@@ -84,7 +84,7 @@ export interface ShopData {
 }
 
 /** 더미 회원의 누적 획득 포인트 (기획서 memberUser.total) */
-export const DUMMY_TOTAL = 4970;
+export const DUMMY_TOTAL = 14970;
 
 export async function getShopData(): Promise<ShopData> {
   return {

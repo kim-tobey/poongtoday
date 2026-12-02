@@ -287,7 +287,7 @@ export const FOOTER_LINKS = [
 ];
 
 /** 더미 로그인 회원 */
-export const DUMMY_USER = { nickname: "김일주", level: 2, points: 3260, unread: 2 };
+export const DUMMY_USER = { nickname: "김일주", level: 4, points: 3260, unread: 2 };
 
 export function navActive(pathname: string, item: { href: string; match?: string[] }) {
   if (item.href === "/") return pathname === "/";
