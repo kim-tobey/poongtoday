@@ -35,7 +35,7 @@
 | `--line` / `--line-soft` / `--line-strong` | Border 200 / 100 / 400 | `#262838` / `#1F212E` / `#31354F` |
 | `--text-strong` / `--text` | Strong / Normal | `#FFFFFF` / `#DFE5ED` |
 | `--text-2` / `--text-3` | Depth 300 / 400 | `#969DA8` / `#7C8594` |
-| `--accent` / hover / pressed | Primary / Hovered / Pressed | `#4A92FF` / `#3569D1` / `#2C5DBB` |
+| `--accent` / hover / pressed | 버튼 Primary (`--ds-action*`, 2026-12-02 사용자 지정 파랑) | `#2C78FD` / `#1F66E6` / `#1A57C7` — 버튼 · 켜진 칩 · 진행 막대 등. 차트 파랑은 `--ds-primary` `#4A92FF` 그대로 |
 | `--accent-text` (링크) | | `#6CA6FF` |
 | `--focus` | Focus | `#81B3FF` |
 | `--up` | Sys/Success | `#48D481` |
@@ -84,8 +84,9 @@
 | 　· 링 색 | 방송 중 `#FF4242` → 아니면 1·2·3위 금·은·동 그라데이션 → 그 외 회색 Border400. 방송 중이면 라이브 링 우선 |
 | 　· 사진 없음 | BG400 + 사람 아이콘(Depth300) |
 | 순위 아이콘 | 공통 `RankMark`. **poonggo.com 규격**: 28 × 28, 1~3위 👑🥈🥉 **토스페이스(Tossface)** 20px, 4위부터 회색 원(BG Label 100) + 숫자 ExtraBold 13px |
-| 버튼 | Primary `#4A92FF` (hover `#3569D1`) · 보조 BG Cancel · 반경 8 |
+| 버튼 | Primary `#2C78FD` (hover `#1F66E6`) · 보조 BG Cancel · 반경 8 |
 | 　· 높이 | **작은 버튼 32** (섹션 제목 줄의 전체 보기 · 이전/다음 화살표 등) · **카드 안에 들어가는 버튼 36** (카드 아래 "전체 랭킹 보기" 등 카드 폭 버튼) · 글자 13 Bold |
+| 　· 랭킹 더보기 | 표 · 목록 카드 **밖** 아래 가운데, 파란 Primary 버튼 높이 40 · 최소 폭 160 · 좌우 20 · 반경 8 · "더보기" 15 Bold + "+50위" (13, 흰 85%, 두 글씨의 글자 모양 가운데를 버튼 가운데에 맞춤: 줄 높이 41 + "+50위" 0.7px 올림). 위 간격 16. 랭킹 표(`RankingTable`)와 채널 상세 미션 목록이 같이 씀 |
 | 푸터 | 안쪽 여백 44 · 위 선 Border100 · 12 / 1.6 Depth300 |
 | 순위 왕관 | 공통 `RankCrown`. 1 · 2 · 3위 금 · 은 · 동, 프사 지름의 0.54배, 프사 왼쪽 위(235° 방향)에 −35° 기울여 얹음. 동은 보석 없음 |
 | BETA · AI 배지 | 대문자, 바탕 `linear-gradient(120deg, #ff4343, #ff3366 22%, #b51fb5 60%, #5a06ff)` · 흰 글씨 |

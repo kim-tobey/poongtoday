@@ -58,6 +58,9 @@
 
   --ds-hovered: #3569d1;
   --ds-pressed: #2c5dbb;
+  --ds-action: #2c78fd;
+  --ds-action-hover: #1f66e6;
+  --ds-action-pressed: #1a57c7;
   --ds-focus: #81b3ff;
   --ds-link: #6ca6ff; /* Search / Notification selected · 링크 글자 */
 
@@ -130,9 +133,10 @@
   --text-muted: var(--ds-text-300);
 
   /* 포인트 */
-  --accent: var(--ds-primary);
-  --accent-hover: var(--ds-hovered);
-  --accent-pressed: var(--ds-pressed);
+  /* 버튼 · 켜진 칩 등 Primary 동작 색 — 사용자 지정 파랑 #2C78FD (2026-12-02). 차트 파랑(--ds-primary)은 그대로 */
+  --accent: var(--ds-action);
+  --accent-hover: var(--ds-action-hover);
+  --accent-pressed: var(--ds-action-pressed);
   --accent-text: var(--ds-link);
   --on-accent: #ffffff;
   --focus: var(--ds-focus);

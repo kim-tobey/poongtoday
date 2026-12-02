@@ -543,28 +543,39 @@
 }
 
 /* 더보기 · 빈 상태 — Neutral 버튼 */
-.more {
+/* 더보기 — 표 밖 가운데 파란(Primary) 버튼, 높이 36 · 글자 13 Bold · 반경 8 */
+.moreWrap {
   display: flex;
-  width: calc(100% - 32px);
-  height: 40px;
-  margin: 16px;
-  align-items: center;
   justify-content: center;
-  gap: 6px;
-  background: var(--elevated);
+  margin-top: 16px;
+}
+
+/* 한 줄 글처럼 그려 "더보기"와 "+50위"의 글자 바닥선을 맞춘다 (flex 가운데 맞춤이면 작은 글씨가 떠 보임) */
+.more {
+  display: inline-block;
+  min-width: 160px;
+  height: 40px;
+  padding: 0 20px;
+  text-align: center;
+  white-space: nowrap;
   border-radius: var(--r-8);
-  font: 600 14px/20px var(--font-sans), sans-serif;
-  color: var(--text-strong);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 15px/41px var(--font-sans), sans-serif; /* 줄 높이 41 — "더보기" 글자 가운데가 버튼 가운데(20)에 오게 */
   transition: background 0.12s;
 }
 
 .more:hover {
-  background: var(--line-strong);
+  background: var(--accent-hover);
 }
 
+/* 작은 글씨는 바닥선을 맞추면 글자 가운데가 0.7px 낮아 보여 그만큼 올린다 */
 .moreCount {
-  font: 500 12px var(--font-mono), sans-serif;
-  color: var(--text-2);
+  position: relative;
+  top: -0.7px;
+  margin-left: 6px;
+  font: 600 13px/1 var(--font-mono), sans-serif;
+  opacity: 0.85;
 }
 
 .noResult {

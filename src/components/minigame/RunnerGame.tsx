@@ -69,7 +69,7 @@ function readPalette(): Palette {
   const cs = getComputedStyle(document.documentElement);
   const v = (name: string, fb: string) => cs.getPropertyValue(name).trim() || fb;
   return {
-    accent: v("--accent", "#4a92ff"),
+    accent: v("--accent", "#2c78fd"),
     accentText: v("--accent-text", "#6ca6ff"),
     bar: v("--chart-don", "#ffa940"),
     star: v("--gold", "#f7df4e"),

@@ -162,7 +162,6 @@ export function RankingTable<R extends { id: string }>({
           </table>
         </div>
         {empty}
-        {more}
       </div>
 
       {/* 모바일 목록 */}
@@ -206,9 +205,11 @@ export function RankingTable<R extends { id: string }>({
             ))}
           </ol>
           {empty}
-          {more}
         </div>
       </div>
+
+      {/* 더보기 — 표 · 목록 밖 가운데 파란 버튼 (PC · 모바일 공통) */}
+      {more ? <div className={styles.moreWrap}>{more}</div> : null}
     </>
   );
 }

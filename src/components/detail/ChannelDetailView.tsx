@@ -349,9 +349,11 @@ function MissionTab({ data }: { data: ChannelDetail }) {
             ))}
           </ul>
           {list.length > shown ? (
-            <button type="button" className={rs.more} onClick={() => setShown((n) => n + MS_STEP)}>
-              더보기<span className={rs.moreCount}>+{Math.min(MS_STEP, list.length - shown)}개</span>
-            </button>
+            <div className={rs.moreWrap}>
+              <button type="button" className={rs.more} onClick={() => setShown((n) => n + MS_STEP)}>
+                더보기<span className={rs.moreCount}>+{Math.min(MS_STEP, list.length - shown)}개</span>
+              </button>
+            </div>
           ) : null}
         </div>
       ) : (
