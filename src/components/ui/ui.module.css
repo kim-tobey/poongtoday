@@ -40,7 +40,7 @@
 }
 
 /* 세그먼트 탭 → FilterChip/S: 높이 28 · 좌우 12 · radius 24 · 간격 8
-   기본 Medium 12/16 Depth300 + BG Cancel, 활성 Bold 흰 글자 + Primary (design-reference B-4) */
+   기본 Medium 12/16 Normal + Border400, 활성 Bold 흰 글자 + Primary (design-reference B-4 에서 한 단계 진하게) */
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
@@ -52,8 +52,9 @@
   padding: 0 12px;
   border-radius: var(--r-24);
   font: 500 12px/16px var(--font-sans);
-  color: var(--text-2);
-  background: var(--elevated);
+  /* 카드 위에서 잘 안 보여 한 단계 진하게 (2026-12-02): 바탕 BG Cancel → Border400, 글자 Depth300 → Normal */
+  color: var(--text);
+  background: var(--line-strong);
   text-align: center;
   white-space: nowrap;
   transition: background 0.15s, color 0.15s;

@@ -182,8 +182,8 @@
   --ds-warning: #d9a400;
 
   /* 페이지 바탕: 단색 연회색 — 흰 카드(섹션)가 바탕에 묻히지 않게 (그라데이션 없음) */
-  --bg-page: #f3f4f7;
-  --bg: #f3f4f7;
+  --bg-page: #f7f8fa; /* 한 단계 밝게 (2026-12-02): #f3f4f7 → #f7f8fa */
+  --bg: #f7f8fa;
   --card-hover: #f7f9fc;
   --gold-text: #8a6100;
   --chart-don: #e08700;
