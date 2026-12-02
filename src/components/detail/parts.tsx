@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Avatar } from "@/components/ui";
 import { HistoryNavButtons } from "@/components/ranking/RankingHead";
@@ -9,6 +9,8 @@ import { LockIcon, NameLink, PrivateName, Tag, ValueBar } from "@/components/ran
 import { useRanking, type Ranked } from "@/components/ranking/useRanking";
 import rs from "@/components/ranking/ranking.module.css";
 import type { FanRow } from "@/data/detail";
+import { getShopData } from "@/data/shop";
+import { useToast } from "@/components/misc/parts";
 import { fmt } from "@/lib/format";
 import styles from "./detail.module.css";
 
@@ -31,12 +33,36 @@ export function BackLink({ href, label }: { href: string; label: string }) {
   );
 }
 
+/* ───────── 조회 포인트 ───────── */
+
+/** 상세를 5초 넘게 보면 포인트 상점 미션 "스트리머 · 후원자 조회" 적립 알림 (기획서: +10P, 하루 5회). 돌려준 노드를 화면에 둔다 */
+export function useViewPoint() {
+  const { toast, show } = useToast();
+  useEffect(() => {
+    let alive = true;
+    const t = setTimeout(() => {
+      getShopData().then((d) => {
+        const m = d.missions.find((x) => x.key === "profile");
+        if (!alive || !m || m.done >= m.cap) return;
+        show(`+${m.pt}P 스트리머 · 후원자 조회 (${m.done + 1}/${m.cap})`);
+      });
+    }, 5000);
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
+  }, [show]);
+  return toast;
+}
+
 /* ───────── 프로필 머리 ───────── */
 
 export interface Fact {
   label: string;
   value: string;
   unit?: string;
+  /** 이름 앞 아이콘 (16px) */
+  icon?: ReactNode;
 }
 
 /**
@@ -51,6 +77,7 @@ export function ProfileHeader({
   badges,
   facts,
   factsTitle,
+  actions,
   status,
 }: {
   /** 프사 (null 이면 없음 · "lock" 이면 비공개 자물쇠) */
@@ -62,6 +89,8 @@ export function ProfileHeader({
   badges?: ReactNode[];
   facts?: Fact[];
   factsTitle?: string;
+  /** 오른쪽 위 버튼 (즐겨찾기 · 방송국 바로가기) */
+  actions?: ReactNode;
   /** 아래 줄 (현재 방송 상태 등) */
   status?: ReactNode;
 }) {
@@ -90,20 +119,28 @@ export function ProfileHeader({
           ) : null}
         </div>
       </div>
-      {facts && facts.length ? (
-        <div className={styles.facts}>
-          {factsTitle ? <p className={styles.factsTitle}>{factsTitle}</p> : null}
-          <dl className={styles.factsList} style={{ ["--facts-n" as string]: facts.length } as CSSProperties} aria-label={factsTitle}>
-            {facts.map((f) => (
-              <div key={f.label} className={styles.fact}>
-                <dt>{f.label}</dt>
-                <dd>
-                  {f.value}
-                  {f.unit ? <small>{f.unit}</small> : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
+      {actions || (facts && facts.length) ? (
+        <div className={styles.side}>
+          {actions ? <div className={styles.actions}>{actions}</div> : null}
+          {facts && facts.length ? (
+            <div className={styles.facts}>
+              {factsTitle ? <p className={styles.factsTitle}>{factsTitle}</p> : null}
+              <dl className={styles.factsList} style={{ ["--facts-n" as string]: facts.length } as CSSProperties} aria-label={factsTitle}>
+                {facts.map((f) => (
+                  <div key={f.label} className={styles.fact}>
+                    <dt>
+                      {f.icon ? <span className={styles.factIcon}>{f.icon}</span> : null}
+                      {f.label}
+                    </dt>
+                    <dd>
+                      {f.value}
+                      {f.unit ? <small>{f.unit}</small> : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : null}
         </div>
       ) : null}
       {status ? <div className={styles.status}>{status}</div> : null}

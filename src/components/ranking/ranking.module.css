@@ -148,6 +148,21 @@
   flex: none;
 }
 
+/* 부문 머리 아이콘 16px (별풍선 · 시청자 · 시급) — 색 점 자리 */
+.topIcon {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.topIcon img,
+.topIcon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .topTitle {
   font: 700 14px/20px var(--font-sans), sans-serif;
   color: var(--tone-text, var(--tone));

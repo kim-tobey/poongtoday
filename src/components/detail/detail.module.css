@@ -68,6 +68,10 @@
 
 .handle {
   margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   font: 500 13px/20px var(--font-sans);
   color: var(--text-2);
   overflow-wrap: anywhere;
@@ -167,9 +171,38 @@
 }
 
 .fact dt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   font: 500 12px/16px var(--font-sans);
   color: var(--text-3);
   white-space: nowrap;
+}
+
+/* 순위 칸 이름 앞 아이콘 16px (별풍선 · 시청자 · 즐겨찾기) */
+.factIcon {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* 태그(즐겨찾기 수) 앞 하트 12px */
+.tagIcon {
+  display: inline-flex;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
+}
+
+.tagIcon svg,
+.factIcon img,
+.factIcon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .fact dd {
@@ -1018,5 +1051,279 @@ button.bcItem:focus-visible {
 
   .bcGiftAt {
     display: none;
+  }
+}
+
+/* ───────── 프로필 오른쪽: 버튼(즐겨찾기 · 방송국 바로가기) + 순위 칸 ───────── */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 작은 버튼 32 · 13 Bold · BG Cancel (DESIGN 버튼 규칙) */
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-8);
+  background: var(--elevated);
+  color: var(--text-strong);
+  font: 700 13px/1 var(--font-sans), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.actionBtn:hover {
+  background: var(--line-strong);
+}
+
+.actionOn,
+.actionOn:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-text);
+}
+
+.actionIcon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.actionIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 꺼진 즐겨찾기는 하트를 흐리게 */
+.actionBtn:not(.actionOn) .actionIcon {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.extIcon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ───────── 라이브 카드 — 썸네일 + 지금 방송 ───────── */
+
+.liveCard {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+}
+
+.liveThumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-10);
+  overflow: hidden;
+  background: var(--card-hover);
+}
+
+.liveThumb img {
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+
+.liveThumb:hover img {
+  transform: scale(1.03);
+}
+
+.liveThumbBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.liveThumbViewers {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ds-bg-100) 72%, transparent);
+  color: var(--text-strong);
+  font: 600 12px/1 var(--font-sans), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.liveThumbIcon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+.liveThumbIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.liveInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.liveHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.liveTitle {
+  margin: 0;
+  font: 700 18px/26px var(--font-sans), sans-serif;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.liveStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.liveStats .fact {
+  min-width: 0;
+}
+
+.liveGo {
+  margin-top: 2px;
+}
+
+/* ───────── 방송 시간표 (방송 기록) ───────── */
+
+.heatLegend {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+.heatLegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.heatLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--card-hover);
+}
+
+.heatLegend i.heatOn {
+  background: var(--accent);
+}
+
+.heatLegend i.heatPart {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.heatScroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: 56px repeat(24, minmax(16px, 1fr));
+  gap: 2px;
+  min-width: 520px;
+}
+
+.heatRow {
+  display: contents;
+}
+
+.heatHour {
+  font: 500 11px/16px var(--font-sans);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.heatDay {
+  font: 500 11px/14px var(--font-sans);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.heatDay small {
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.heatDay.weekend small {
+  color: inherit;
+}
+
+.heatCell {
+  height: 14px;
+  border-radius: 2px;
+  background: var(--card-hover);
+}
+
+.heatCell.heatOn {
+  background: var(--accent);
+}
+
+.heatCell.heatPart {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+@media (max-width: 767px) {
+  .side {
+    align-items: stretch;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .liveCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
   }
 }

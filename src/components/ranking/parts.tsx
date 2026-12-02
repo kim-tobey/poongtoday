@@ -1,8 +1,10 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import Link from "@/components/ui/AppLink";
 import { Avatar, RankMark } from "@/components/ui";
+import { ClockIcon, UsersIcon } from "@/components/ui/StatIcons";
 import styles from "./ranking.module.css";
 
 /* ───────── 부문별 / 1·2·3위 TOP 카드 ───────── */
@@ -24,6 +26,14 @@ export interface TopCardItem {
 
 const TONE = { don: styles.toneDon, view: styles.toneView, hour: styles.toneHour } as const;
 
+/** 부문 머리 아이콘 — 별풍선(홈 오늘의 후원 별풍선) · 시청자(라이브 랭킹 사람) · 시급(시계). 없는 부문은 색 점 */
+function topIcon(title: string): ReactNode {
+  if (title.startsWith("별풍선")) return <Image src="/images/ic-stat-today.png" alt="" width={16} height={16} />;
+  if (title.startsWith("시청자")) return <UsersIcon />;
+  if (title.startsWith("시급")) return <ClockIcon />;
+  return null;
+}
+
 export function TopCards({ items, label }: { items: TopCardItem[]; label: string }) {
   if (!items.length) return null;
   return (
@@ -31,7 +41,15 @@ export function TopCards({ items, label }: { items: TopCardItem[]; label: string
       {items.map((t) => (
         <div key={t.title} className={`${styles.topCard} ${t.tone ? TONE[t.tone] : styles.toneRank}`}>
           <div className={styles.topHead}>
-            {t.rank ? <RankMark rank={t.rank} /> : <span className={styles.swatch} aria-hidden="true" />}
+            {t.rank ? (
+              <RankMark rank={t.rank} />
+            ) : topIcon(t.title) ? (
+              <span className={styles.topIcon} aria-hidden="true">
+                {topIcon(t.title)}
+              </span>
+            ) : (
+              <span className={styles.swatch} aria-hidden="true" />
+            )}
             <span className={styles.topTitle}>{t.title}</span>
             <span className={styles.topPeriod}>{t.period}</span>
           </div>

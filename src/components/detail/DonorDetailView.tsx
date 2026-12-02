@@ -24,6 +24,7 @@ import {
   Section,
   Toolbar,
   useDetailTabs,
+  useViewPoint,
 } from "./parts";
 import styles from "./detail.module.css";
 
@@ -44,6 +45,7 @@ const GIFTS = ["전체", "구독권", "퀵뷰", "퀵뷰 플러스", "이모티�
 
 export default function DonorDetailView({ data }: { data: DonorDetail }) {
   const t = useDetailTabs<TabKey>(TABS);
+  const pointToast = useViewPoint();
   // 기준월은 후원 기록 · 시간대별 · 후원한 방송국 · AI 분석이 함께 쓴다 (기획서와 같음)
   const [off, setOff] = useState(0);
   const m = data.months[off];
@@ -114,6 +116,7 @@ export default function DonorDetailView({ data }: { data: DonorDetail }) {
         {t.tab === "recv" ? <GiftTab label="받은 선물" /> : null}
         {t.tab === "ai" ? <AiTab m={m} month={month} /> : null}
       </DetailTabs>
+      {pointToast}
     </DetailPage>
   );
 }

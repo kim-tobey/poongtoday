@@ -188,6 +188,8 @@ export interface RecordMonth {
   label: string;
   summary: DetailKpi[];
   rows: BroadcastRecord[];
+  /** 한 달 방송 시간표 — 날마다 2시 ~ 다음 날 1시 24칸, 칸마다 방송한 비율 0 ~ 1 (새벽 2시 넘는 방송은 다음 날 줄로) */
+  heat: { day: number; wd: string; cells: number[] }[];
 }
 
 export type StationMissionStatus = "ok" | "fail" | "live";
@@ -207,6 +209,8 @@ export interface StationMission {
 
 export interface MissionMonth {
   label: string;
+  /** 그래프 축 글자 "26.11" */
+  short: string;
   summary: DetailKpi[];
   rows: StationMission[];
 }
@@ -258,8 +262,13 @@ export interface ChannelDetail {
   updatedAt: string;
   /** 팬 랭킹: 실시간 + 월별(이번 달부터 6개월) */
   fans: { live: FanRow[]; months: FanRow[][] };
+  /** 방송국 통계 — 기간별(최근 7 · 14 · 30 · 90일) */
   stats: StatPeriod[];
+  /** 방송국 통계 — 월별(이번 달부터 6개월) */
+  statMonths: StatPeriod[];
   records: RecordMonth[];
+  /** 플랫폼 방송국 · 채널 주소 (새 창) */
+  url: string;
   /** SOOP 만: 이 방송국의 미션 (월별) */
   missions?: MissionMonth[];
 }
@@ -365,45 +374,64 @@ const giftWord = (p: DetailPlatform) => (p === "soop" ? { gift: "별풍선", uni
 /** 방송국 통계: 최근 7 · 14 · 30 · 90일 (기획서 기간별 프리셋) */
 const STAT_PERIODS = [7, 14, 30, 90];
 
-function statPeriods(b: ChannelBase): StatPeriod[] {
+/** 날짜 목록 하나로 통계 한 묶음 (그래프 2개 · 요약 4칸 · 후원 랭킹) */
+function statOf(b: ChannelBase, key: string, label: string, days: { t: { y: number; m: number; d: number; wd: number }; c: DayCast }[]): StatPeriod {
   const w = giftWord(b.platform);
   const perCount = b.platform === "soop" ? 1900 : 40000;
+  const n = days.length;
+  const gifts = days.map((x) => x.c.gifts);
+  const peaks = days.map((x) => x.c.peak);
+  const sumG = gifts.reduce((a, v) => a + v, 0);
+  const sumMin = days.reduce((a, x) => a + x.c.minutes, 0);
+  const all = days.map((x) => `${x.t.m}/${x.t.d}`);
+  return {
+    key,
+    label,
+    // 기획서 방송국 통계 요약: 후원 · 시급 · 방송 시간 · 최고 시청자
+    summary: [
+      { label: w.gift, value: fmt(sumG), unit: w.unit },
+      { label: "시급", value: fmt(sumMin ? (sumG / sumMin) * 60 : 0), unit: w.unit },
+      { label: "방송 시간", value: sumMin ? fmtHm(sumMin) : "-" },
+      { label: "최고 시청자", value: fmt(Math.max(0, ...peaks)), unit: "명" },
+    ],
+    fans: makeFans(`fs${b.id}${key}`, (sumG / 6.5) * 0.25, perCount),
+    graphs: statGraphs(b, n, gifts, peaks, pickLabels(all, 7), days.map((x) => `${x.t.m}월 ${x.t.d}일 (${WD[x.t.wd]})`), key),
+  };
+}
+
+function statPeriods(b: ChannelBase): StatPeriod[] {
   return STAT_PERIODS.map((n) => {
     const days = Array.from({ length: n }, (_, j) => {
       const back = n - 1 - j;
       const t = dayBack(back);
       return { t, c: dayCast(b, t.y, t.m, t.d, back === 0) };
     });
-    const gifts = days.map((x) => x.c.gifts);
-    const peaks = days.map((x) => x.c.peak);
-    const sumG = gifts.reduce((a, v) => a + v, 0);
-    const sumMin = days.reduce((a, x) => a + x.c.minutes, 0);
-    const onDays = days.filter((x) => x.c.on).length;
-    const all = days.map((x) => `${x.t.m}/${x.t.d}`);
-    return {
-      key: `d${n}`,
-      label: `최근 ${n}일`,
-      summary: [
-        { label: "시급", value: fmt(sumMin ? (sumG / sumMin) * 60 : 0), unit: w.unit },
-        { label: "방송한 날", value: fmt(onDays), unit: "일" },
-        { label: "하루 평균 방송", value: onDays ? fmtHm(sumMin / onDays) : "-" },
-        { label: `${w.gift} 횟수`, value: fmt(Math.round(sumG / perCount) + onDays * 3), unit: "회" },
-      ],
-      fans: makeFans(`fs${b.id}${n}`, (sumG / 6.5) * 0.25, perCount),
-      graphs: statGraphs(b, n, gifts, peaks, pickLabels(all, 7), days.map((x) => `${x.t.m}월 ${x.t.d}일 (${WD[x.t.wd]})`)),
-    };
+    return statOf(b, `d${n}`, `최근 ${n}일`, days);
+  });
+}
+
+/** 월별: 이번 달(기준일까지)부터 6개월 */
+function statMonths(b: ChannelBase): StatPeriod[] {
+  return Array.from({ length: HISTORY_DEPTH.month }, (_, off) => {
+    const mo = monthOf(off);
+    const days = Array.from({ length: mo.last }, (_, j) => {
+      const d = j + 1;
+      const t = { y: mo.y, m: mo.m, d, wd: weekday(mo.y, mo.m, d) };
+      return { t, c: dayCast(b, mo.y, mo.m, d, off === 0 && d === BASE_DATE.d) };
+    });
+    return statOf(b, `m${off}`, mo.label, days);
   });
 }
 
 /** 그래프 2개용 계열 — 같은 채널 · 기간이면 늘 같은 값 */
-function statGraphs(b: ChannelBase, n: number, gifts: number[], peaks: number[], xLabels: string[], slots: string[]): StatGraphs {
+function statGraphs(b: ChannelBase, n: number, gifts: number[], peaks: number[], xLabels: string[], slots: string[], key = `${n}`): StatGraphs {
   const soop = b.platform === "soop";
   const w = giftWord(b.platform);
-  const jit = (salt: string, j: number) => 0.8 + hashKey(`${b.id}${salt}${n}`, j) * 0.4;
+  const jit = (salt: string, j: number) => 0.8 + hashKey(`${b.id}${salt}${key}`, j) * 0.4;
   /** 누적 값(구독자)처럼 기간 끝으로 갈수록 조금씩 늘어난다 */
   const grow = (base: number, salt: string) =>
     Array.from({ length: n }, (_, j) => Math.round(base * (0.94 + (j / Math.max(1, n - 1)) * 0.06) * (0.995 + hashKey(`${b.id}${salt}`, j) * 0.01)));
-  const daily = (base: number, salt: string) => Array.from({ length: n }, (_, j) => Math.max(0, Math.round(base * (0.45 + hashKey(`${b.id}${salt}${n}`, j) * 0.9))));
+  const daily = (base: number, salt: string) => Array.from({ length: n }, (_, j) => Math.max(0, Math.round(base * (0.45 + hashKey(`${b.id}${salt}${key}`, j) * 0.9))));
   const s = (name: string, type: GraphSeries["type"], values: number[], on: boolean, color: string, unit: string): GraphSeries => ({ name, type, values, on, color, unit });
 
   const gift: GraphSeries[] = soop
@@ -449,10 +477,18 @@ function recordMonths(b: ChannelBase): RecordMonth[] {
     const rows: BroadcastRecord[] = [];
     const startHours: number[] = [];
     let total = 0;
+    // 시간표: 칸 = 2시 ~ 다음 날 1시 (24칸). 새벽 2시를 넘긴 방송은 다음 날 줄의 첫 칸부터 이어진다
+    const heatMin = Array.from({ length: mo.last + 1 }, () => new Array<number>(24).fill(0));
     for (let d = mo.last; d >= 1; d--) {
       const isToday = off === 0 && d === BASE_DATE.d;
       const c = dayCast(b, mo.y, mo.m, d, isToday);
       if (!c.on) continue;
+      for (let t = c.start; t < c.start + c.minutes; t++) {
+        const h = Math.floor(t / 60);
+        const row = h >= 26 ? d + 1 : d;
+        const col = h >= 26 ? h - 26 : h - 2;
+        if (row <= mo.last && col >= 0 && col < 24) heatMin[row][col] += 1;
+      }
       total += c.minutes;
       startHours.push(Math.floor(c.start / 60));
       rows.push({
@@ -481,6 +517,11 @@ function recordMonths(b: ChannelBase): RecordMonth[] {
         { label: "주 방송 시간대", value: top === undefined ? "-" : `${pad(top)}~${pad((top + 3) % 24)}시` },
       ],
       rows,
+      heat: Array.from({ length: mo.last }, (_, j) => ({
+        day: j + 1,
+        wd: WD[weekday(mo.y, mo.m, j + 1)],
+        cells: heatMin[j + 1].map((v) => Math.min(1, v / 60)),
+      })),
     };
   });
 }
@@ -531,8 +572,10 @@ function missionMonths(b: ChannelBase): MissionMonth[] {
     const live = cnt("live");
     const n = deltaText(rows.length, prev.length);
     const g = deltaText(sum(rows), sum(prev));
+    const mo = monthOf(off);
     return {
-      label: monthOf(off).label,
+      label: mo.label,
+      short: `${String(mo.y).slice(2)}.${pad(mo.m)}`,
       summary: [
         { label: "미션 수", value: fmt(rows.length), unit: "개", sub: n.sub, tone: n.tone },
         { label: "성공률", value: String(ok + fail ? Math.round((ok / (ok + fail)) * 100) : 0), unit: "%", sub: `성공 ${ok} · 실패 ${fail} · 진행 중 ${live}` },
@@ -613,7 +656,9 @@ export async function getChannelDetail(id: string, platform: DetailPlatform): Pr
       months: Array.from({ length: HISTORY_DEPTH.month }, (_, off) => makeFans(`fl${id}m${off}`, b.today * 1.4 * (1 - off * 0.04), perCount)),
     },
     stats: statPeriods(b),
+    statMonths: statMonths(b),
     records: recordMonths(b),
+    url: soop ? `https://ch.sooplive.co.kr/${b.handle}` : `https://www.youtube.com/channel/${b.handle}`,
     missions: soop ? missionMonths(b) : undefined,
   };
 }

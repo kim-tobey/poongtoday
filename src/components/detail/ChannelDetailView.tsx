@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "@/components/ui/AppLink";
 import { LiveBadge, Segmented } from "@/components/ui";
 import { Chips, FilterBar, FilterGroup } from "@/components/ranking/CategoryFilter";
@@ -9,7 +10,7 @@ import { Kpis, NameLink, Tag } from "@/components/ranking/parts";
 import rs from "@/components/ranking/ranking.module.css";
 import BroadcastListTab from "./BroadcastListTab";
 import SeriesChart from "./SeriesChart";
-import { fmtHm, type BroadcastRecord, type ChannelDetail, type StationMissionStatus } from "@/data/detail";
+import { fmtHm, type BroadcastRecord, type ChannelDetail, type GraphSeries, type RecordMonth, type StationMissionStatus } from "@/data/detail";
 import { fmt } from "@/lib/format";
 import {
   BackLink,
@@ -25,8 +26,11 @@ import {
   Toolbar,
   ToolbarGroup,
   useDetailTabs,
+  useViewPoint,
   type DataColumn,
 } from "./parts";
+import { ClockIcon, HeartIcon, UsersIcon } from "@/components/ui/StatIcons";
+import hs from "@/components/home/home.module.css";
 import styles from "./detail.module.css";
 
 type TabKey = "info" | "stat" | "rec" | "blist" | "mission";
@@ -53,6 +57,13 @@ const MS_LABEL: Record<StationMissionStatus, string> = { ok: "성공", fail: "�
 const MS_STEP = 10;
 
 /** 스트리머(SOOP 방송국) · 유튜브 채널 상세 — 기획서의 같은 화면(channel)을 플랫폼 글자만 바꿔 쓴다 */
+/** 순위 칸 이름 앞 아이콘 — 별풍선(홈 "오늘의 후원"에 있던 별풍선 아이콘) · 시청자(라이브 랭킹 사람) · 즐겨찾기(하트) */
+const FACT_ICON: Record<string, ReactNode> = {
+  별풍선: <Image src="/images/ic-stat-today.png" alt="" width={16} height={16} />,
+  시청자: <UsersIcon />,
+  즐겨찾기: <HeartIcon />,
+};
+
 export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
   const soop = data.platform === "soop";
   const word = soop ? { gift: "별풍선", unit: "개", place: "방송국", platform: "SOOP" } : { gift: "후원", unit: "원", place: "채널", platform: "YouTube" };
@@ -71,24 +82,12 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
         { key: "blist", label: "방송 리스트" },
       ] as const);
   const t = useDetailTabs<TabKey>(tabs);
-  const b = data.broadcast;
 
-  const status = data.live ? (
-    <>
-      <LiveBadge />
-      <span className={styles.statusTitle}>{b.title}</span>
-      <Tag>{b.category}</Tag>
-      <span className={styles.statusItem}>
-        시청자 <b>{fmt(b.viewers)}명</b>
-      </span>
-      <span className={styles.statusItem}>
-        <b>{fmtHm(b.elapsed)}</b> 경과
-      </span>
-      <span className={styles.statusItem}>
-        오늘 {word.gift} <b>{fmt(b.todayGifts)}{word.unit}</b>
-      </span>
-    </>
-  ) : (
+  const [fav, setFav] = useState(false);
+  const pointToast = useViewPoint();
+  const favLabel = soop ? "즐겨찾기" : "구독";
+  // 방송 중이면 아래 라이브 카드가 대신 보여 준다
+  const status = data.live ? null : (
     <>
       <span className={styles.offDot}>OFF</span>
       <span>현재 방송 중이 아니에요.</span>
@@ -104,12 +103,48 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
       <ProfileHeader
         avatar={{ src: data.avatar, live: data.live }}
         name={data.name}
-        handle={`@${data.handle} · ${word.platform} ${word.place}`}
-        badges={data.badges.map((x) => <Tag key={x}>{x}</Tag>)}
+        handle={
+          <>
+            @{data.handle}
+            {/* 플랫폼 표기 — 홈 라이브 랭킹과 같은 알약 라벨 */}
+            <span className={`${hs.hotPlat} ${soop ? hs.hotPlatSoop : hs.hotPlatYt}`}>{word.platform}</span>
+          </>
+        }
+        badges={data.badges.map((x) => (
+          <Tag key={x}>
+            {x.startsWith("즐겨찾기") ? (
+              <span className={styles.tagIcon}>
+                <HeartIcon />
+              </span>
+            ) : null}
+            {x}
+          </Tag>
+        ))}
         factsTitle={`${word.platform} 내 순위`}
-        facts={data.ranks.map((r) => ({ label: r.label, value: fmt(r.rank), unit: "위" }))}
+        facts={data.ranks.map((r) => ({ label: r.label, value: fmt(r.rank), unit: "위", icon: FACT_ICON[r.label] }))}
+        actions={
+          <>
+            <button
+              type="button"
+              className={`${styles.actionBtn} ${fav ? styles.actionOn : ""}`}
+              aria-pressed={fav}
+              onClick={() => setFav((v) => !v)}
+            >
+              <span className={styles.actionIcon}>
+                <HeartIcon />
+              </span>
+              {fav ? `${favLabel} 중` : favLabel}
+            </button>
+            <a className={styles.actionBtn} href={data.url} target="_blank" rel="noopener noreferrer">
+              {word.platform} {word.place}
+              <ExtIcon />
+            </a>
+          </>
+        }
         status={status}
       />
+
+      {data.live ? <LiveCard data={data} word={word} /> : null}
 
       <DetailTabs tabs={tabs} tab={t.tab} onTab={t.setTab} label={`${data.name} 상세 보기`}>
         {t.tab === "info" ? <InfoTab data={data} word={word} /> : null}
@@ -118,11 +153,76 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
         {t.tab === "blist" ? <BroadcastListTab data={data} word={word} /> : null}
         {t.tab === "mission" && data.missions ? <MissionTab data={data} /> : null}
       </DetailTabs>
+      {pointToast}
     </DetailPage>
   );
 }
 
 type Word = { gift: string; unit: string; place: string; platform: string };
+
+/** 새 창 화살표 ↗ */
+function ExtIcon() {
+  return (
+    <svg className={styles.extIcon} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 16 16 8M9.5 8H16v6.5" />
+    </svg>
+  );
+}
+
+/* ───────── 라이브 카드 — 썸네일 + 지금 방송 ───────── */
+
+function LiveCard({ data, word }: { data: ChannelDetail; word: Word }) {
+  const b = data.broadcast;
+  const items = [
+    { label: "시청자", value: fmt(b.viewers), unit: "명", icon: <UsersIcon /> },
+    { label: "방송 시간", value: fmtHm(b.elapsed), unit: "", icon: <ClockIcon /> },
+    {
+      label: `오늘 ${word.gift}`,
+      value: fmt(b.todayGifts),
+      unit: word.unit,
+      icon: word.gift === "별풍선" ? <Image src="/images/ic-stat-today.png" alt="" width={16} height={16} /> : null,
+    },
+  ];
+  return (
+    <section className={styles.liveCard} aria-label="지금 방송">
+      <a className={styles.liveThumb} href={data.url} target="_blank" rel="noopener noreferrer" aria-label={`${b.title} — ${word.platform}에서 보기 (새 창)`}>
+        <Image src={b.thumb} alt="" fill sizes="(max-width: 767px) 100vw, 360px" />
+        <LiveBadge className={styles.liveThumbBadge} />
+        <span className={styles.liveThumbViewers}>
+          <span className={styles.liveThumbIcon}>
+            <UsersIcon />
+          </span>
+          {fmt(b.viewers)}명
+        </span>
+      </a>
+      <div className={styles.liveInfo}>
+        <div className={styles.liveHead}>
+          <LiveBadge />
+          <Tag>{b.category}</Tag>
+        </div>
+        <h2 className={styles.liveTitle}>{b.title}</h2>
+        <dl className={styles.liveStats}>
+          {items.map((x) => (
+            <div key={x.label} className={styles.fact}>
+              <dt>
+                {x.icon ? <span className={styles.factIcon}>{x.icon}</span> : null}
+                {x.label}
+              </dt>
+              <dd>
+                {x.value}
+                {x.unit ? <small>{x.unit}</small> : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <a className={`${styles.actionBtn} ${styles.liveGo}`} href={data.url} target="_blank" rel="noopener noreferrer">
+          {word.platform} {word.place}에서 보기
+          <ExtIcon />
+        </a>
+      </div>
+    </section>
+  );
+}
 
 /* ───────── 방송국 정보 + 팬 랭킹 ───────── */
 
@@ -161,9 +261,16 @@ function InfoTab({ data, word }: { data: ChannelDetail; word: Word }) {
 
 /* ───────── 방송국 통계 ───────── */
 
+const STAT_MODES = [
+  { value: "month", label: "월별" },
+  { value: "range", label: "기간별" },
+] as const;
+
 function StatTab({ data, word }: { data: ChannelDetail; word: Word }) {
+  const [mode, setMode] = useState<(typeof STAT_MODES)[number]["value"]>("month");
+  const [off, setOff] = useState(0);
   const [key, setKey] = useState(data.stats[2]?.key ?? data.stats[0].key);
-  const p = data.stats.find((s) => s.key === key) ?? data.stats[0];
+  const p = mode === "month" ? data.statMonths[off] ?? data.statMonths[0] : data.stats.find((s) => s.key === key) ?? data.stats[0];
   const g = p.graphs;
   const [metricKey, setMetricKey] = useState(g.metrics[0].key);
   const metric = g.metrics.find((m) => m.key === metricKey) ?? g.metrics[0];
@@ -172,10 +279,16 @@ function StatTab({ data, word }: { data: ChannelDetail; word: Word }) {
     <>
       <Toolbar>
         <ToolbarGroup>
-          <PeriodSelect options={data.stats.map((s) => ({ value: s.key, label: s.label }))} value={key} onChange={setKey} />
+          <PeriodSelect options={STAT_MODES} value={mode} onChange={setMode} />
+          {mode === "month" ? (
+            <MonthNav off={off} onOff={setOff} />
+          ) : (
+            <PeriodSelect options={data.stats.map((s) => ({ value: s.key, label: s.label }))} value={key} onChange={setKey} />
+          )}
         </ToolbarGroup>
         <span className={rs.caption}>{data.updatedAt}</span>
       </Toolbar>
+      <Kpis items={p.summary} label={`${p.label} 요약`} />
       <SeriesChart
         key={`gift-${p.key}`}
         title="후원 그래프"
@@ -200,7 +313,6 @@ function StatTab({ data, word }: { data: ChannelDetail; word: Word }) {
           />
         }
       />
-      <Kpis items={p.summary} label={`${p.label} 요약`} />
       <Section title="후원 랭킹" tag={p.label} card={false} note="이 기간에 가장 많은 후원을 한 사람 순이에요. 10위까지 보여 주고 더보기로 최대 50위까지 볼 수 있어요.">
         <FanTable rows={p.fans} gift={word.gift} unit={word.unit} caption={`${data.name} 후원 랭킹 (${p.label})`} />
       </Section>
@@ -261,6 +373,7 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
         <span className={rs.caption}>{data.updatedAt}</span>
       </Toolbar>
       <Kpis items={m.summary} label={`${m.label} 방송 요약`} />
+      <Heatmap month={m} name={data.name} />
       <DataTable
         caption={`${data.name} ${m.label} 방송 기록`}
         columns={columns}
@@ -272,7 +385,75 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
   );
 }
 
+/** 한 달 방송 시간표 — 세로 날짜 · 가로 2시 ~ 다음 날 1시. 칸 색: 방송(45분 이상) · 일부 · 방송 안 함 */
+const HEAT_HOURS = Array.from({ length: 24 }, (_, i) => (i + 2) % 24);
+
+function Heatmap({ month, name }: { month: RecordMonth; name: string }) {
+  const level = (v: number) => (v >= 0.75 ? styles.heatOn : v > 0 ? styles.heatPart : "");
+  return (
+    <Section
+      title="방송 시간표"
+      tag={month.label}
+      note="세로 1일 ~ 말일 · 가로 2시 ~ 다음 날 1시 (새벽 방송은 다음 날 줄에 이어져요)"
+      right={
+        <ul className={styles.heatLegend} aria-label="칸 색 안내">
+          <li>
+            <i className={styles.heatOn} />방송
+          </li>
+          <li>
+            <i className={styles.heatPart} />일부
+          </li>
+          <li>
+            <i />방송 안 함
+          </li>
+        </ul>
+      }
+    >
+      <div className={styles.heatScroll}>
+        <div className={styles.heat} role="img" aria-label={`${name} ${month.label} 방송 시간표`}>
+          <span />
+          {HEAT_HOURS.map((h, i) => (
+            <span key={i} className={styles.heatHour}>
+              {i % 3 === 0 ? `${h}시` : ""}
+            </span>
+          ))}
+          {month.heat.map((row) => (
+            <div key={row.day} className={styles.heatRow}>
+              <span className={`${styles.heatDay} ${row.wd === "토" || row.wd === "일" ? styles.weekend : ""}`}>
+                {row.day}일 <small>{row.wd}</small>
+              </span>
+              {row.cells.map((v, i) => (
+                <span key={i} className={`${styles.heatCell} ${level(v)}`} title={`${row.day}일 ${HEAT_HOURS[i]}시 · ${v >= 0.75 ? "방송" : v > 0 ? "일부" : "방송 안 함"}`} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 /* ───────── 미션 (도전 + 대결) ───────── */
+
+/** 최근 6개월 미션 추이 — 도전 · 대결 수(막대) + 성공 수(선) */
+function MissionTrend({ months, name }: { months: NonNullable<ChannelDetail["missions"]>; name: string }) {
+  const list = [...months].reverse();
+  const count = (f: (x: (typeof list)[number]["rows"][number]) => boolean) => list.map((mo) => mo.rows.filter(f).length);
+  const series: GraphSeries[] = [
+    { name: "도전", type: "bar", values: count((x) => x.kind === "challenge"), on: true, color: "var(--ds-primary)", unit: "개" },
+    { name: "대결", type: "bar", values: count((x) => x.kind === "battle"), on: true, color: "var(--ds-tertial)", unit: "개" },
+    { name: "성공", type: "line", values: count((x) => x.status === "ok"), on: true, color: "var(--ds-success)", unit: "개" },
+  ];
+  return (
+    <SeriesChart
+      title={`최근 ${list.length}개월 미션 추이`}
+      series={series}
+      xLabels={list.map((mo) => mo.short)}
+      slots={list.map((mo) => mo.label)}
+      label={`${name} 최근 ${list.length}개월 미션 추이`}
+    />
+  );
+}
 
 function MissionTab({ data }: { data: ChannelDetail }) {
   const [off, setOff] = useState(0);
@@ -299,6 +480,7 @@ function MissionTab({ data }: { data: ChannelDetail }) {
         <span className={rs.caption}>{data.updatedAt}</span>
       </Toolbar>
       <Kpis items={m.summary} label={`${m.label} 미션 요약`} />
+      <MissionTrend months={months} name={data.name} />
       <FilterBar>
         <FilterGroup id="ms-kind-label" label="미션 종류">
           <Chips

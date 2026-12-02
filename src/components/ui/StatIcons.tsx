@@ -192,3 +192,14 @@ export function GameIcon() {
     </svg>
   );
 }
+
+/** 즐겨찾기 — 분홍빨강 하트 (같은 스타일: 꽉 찬 모양 + 위아래 그라데이션) */
+export function HeartIcon() {
+  const id = `mh${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#ff8fab" to="#ec3d6b" />
+      <path d="M12 21.2c-.4 0-.8-.1-1.1-.4C6.6 17.4 2 13.6 2 8.9 2 5.9 4.3 3.5 7.2 3.5c1.9 0 3.6 1 4.8 2.6 1.2-1.6 2.9-2.6 4.8-2.6 2.9 0 5.2 2.4 5.2 5.4 0 4.7-4.6 8.5-8.9 11.9-.3.3-.7.4-1.1.4z" fill={`url(#${id})`} />
+    </svg>
+  );
+}
