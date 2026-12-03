@@ -174,3 +174,54 @@ export default function GradeEmblem({
     </span>
   );
 }
+
+/* ───────── 작은 등급 표시 (게시판용) ───────── */
+
+/** 방패 한 겹 — 24 칸 기준 가로 3.5~20.5 · 세로 2.8~22.5. 윗변 ^ 는 완만하게(높이 차 1.8) */
+const MARK_SHIELD = "M12 2.8 20.5 4.6v7.6c0 5.1-3.9 8.7-8.5 10.3C7.4 20.9 3.5 17.3 3.5 12.2V4.6Z";
+const MARK_VB = { x: 2.5, y: 2.2, w: 19, h: 20.8 };
+
+/**
+ * 게시판 · 댓글처럼 작게(16px 안팎) 쓰는 등급 표시.
+ * 큰 방패(GradeEmblem)를 작게 줄이면 두 겹 방패 · 별 · 왕관이 뭉개져 숫자가 안 보이므로,
+ * 사이트 아이콘 스타일(꽉 찬 한 면 + 위 → 아래 그라데이션 하나, 테두리 · 광택 없음)로 단순화했다 (2026-12-03).
+ * - 방패 한 겹, 색은 같은 레벨 색(큰 방패의 바깥 아래 → 안쪽 위)이라 진해서 흰 숫자가 또렷하다
+ * - 숫자는 방패 높이의 절반 넘게 크게(학교안심 알림장 Bold) · 장식 없음
+ * - 가로는 방패 폭에 딱 맞춘다(좌우 여백 없음)
+ */
+export function GradeMark({ level, size = 16, title }: { level: number; size?: number; title?: string }) {
+  const uid = useId().replace(/:/g, "");
+  const lv = Math.min(COLORS.length, Math.max(1, Math.round(level)));
+  const [, oBot, iTop] = COLORS[lv - 1];
+  const g = `gm${uid}`;
+  return (
+    <svg
+      viewBox={`${MARK_VB.x} ${MARK_VB.y} ${MARK_VB.w} ${MARK_VB.h}`}
+      width={Math.round(((size * MARK_VB.w) / MARK_VB.h) * 10) / 10}
+      height={size}
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      style={{ flex: "none", display: "block" }}
+    >
+      <defs>
+        <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={oBot} />
+          <stop offset="1" stopColor={iTop} />
+        </linearGradient>
+      </defs>
+      <path d={MARK_SHIELD} fill={`url(#${g})`} stroke={`url(#${g})`} strokeWidth="1" strokeLinejoin="round" />
+      {/* 숫자 세로 가운데 = 닉네임(13px) 글자 가운데 = 방패의 보이는 가운데(12.1).
+          학교안심 알림장 숫자 실제 높이가 기준선 위 0.80em · 아래 0.03em 이라, 기준선을 12.1 + 0.385 × 13 = 17.1 에 둔다 */}
+      <text
+        x="12"
+        y="17.1"
+        textAnchor="middle"
+        fill="#ffffff"
+        style={{ font: "700 13px/1 var(--font-score)", letterSpacing: 0 }}
+      >
+        {lv}
+      </text>
+    </svg>
+  );
+}

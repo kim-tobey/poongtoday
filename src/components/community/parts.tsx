@@ -8,7 +8,7 @@ import { ALL_BOARDS, relTime, type BoardKey, type PinnedNotice, type Post } from
 import { fmt } from "@/lib/format";
 import { ClockIcon } from "@/components/ui/StatIcons";
 import { TopicLabel } from "@/components/ui";
-import GradeEmblem from "@/components/ui/GradeEmblem";
+import { GradeMark } from "@/components/ui/GradeEmblem";
 import styles from "./community.module.css";
 
 /**
@@ -42,9 +42,9 @@ export function BoardNav({ current }: { current?: BoardKey }) {
   );
 }
 
-/** 작성자 등급 — 글자 "Lv.5" 대신 사이트 공통 등급 방패(GradeEmblem, 프로필 · 포인트 상점과 같은 아이콘) 18px */
+/** 작성자 등급 — 게시판용 단순 방패(GradeMark: 한 겹 + 큰 숫자) 16px. 큰 방패는 GNB · 포인트 상점 */
 export function Level({ level }: { level: number }) {
-  return <GradeEmblem level={level} size={18} title={`Lv.${level}`} />;
+  return <GradeMark level={level} size={16} title={`Lv.${level}`} />;
 }
 
 export function Author({ name, level }: { name: string; level: number }) {

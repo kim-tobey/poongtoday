@@ -113,8 +113,9 @@ function AccountMenu() {
           <div className={styles.profileSummary}>
             <GradeEmblem level={DUMMY_USER.level} size={40} />
             <div>
-              <strong>Lv.{DUMMY_USER.level}</strong>
-              <small>{DUMMY_USER.nickname}님</small>
+              {/* 위계: 닉네임(주) → 등급(보조) */}
+              <strong>{DUMMY_USER.nickname}님</strong>
+              <small>Lv.{DUMMY_USER.level} 활동 등급</small>
             </div>
           </div>
           <Link href="/shop/store" className={styles.wallet}>
