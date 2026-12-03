@@ -10,7 +10,7 @@ import { FilterBar } from "./CategoryFilter";
 import ExcelHero from "./ExcelHero";
 import { EmptyState, HistoryNav, RankingHead, TabPanel } from "./RankingHead";
 import { LiveMark, RankingTable, type RankColumn } from "./RankingTable";
-import { Caption, Kpis, Tag, TopCards, ValueBar } from "./parts";
+import { Kpis, Tag, ValueBar } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -136,20 +136,10 @@ function PlatformPanel({
     { label: "후원 발생 팀", value: fmt(source.filter((r) => r.gifts > 0).length), unit: "곳" },
   ];
 
-  const tops = rk.ranked.slice(0, 3).map((r) => ({
-    title: `${r.rank}위`,
-    period: periodText,
-    rank: r.rank,
-    avatar: { src: r.avatar },
-    name: r.name,
-    sub: r.platforms,
-    value: money(r.gifts),
-    unit: won ? "" : "개",
-  }));
-
+  /* 1 · 2 · 3위 줄은 프사를 한 단계 크게 (미션 랭킹 아이콘처럼) */
   const identity = (r: Ranked<ExcelTeamRow>, size: number, mobile: boolean) => (
     <div className={styles.identity}>
-      <Avatar src={r.avatar} alt="" size={size} rank={r.gifts > 0 ? r.rank : undefined} />
+      <Avatar src={r.avatar} alt="" size={r.gifts > 0 && r.rank <= 3 ? size + 10 : size} rank={r.gifts > 0 ? r.rank : undefined} />
       <div className={styles.identityText}>
         <span className={styles.name}>{r.name}</span>
         {mobile ? <div className={styles.sub}>{r.platforms}</div> : null}
@@ -157,15 +147,12 @@ function PlatformPanel({
     </div>
   );
 
-  const caption = tab === "soop" ? "SOOP은 후원을 별풍선 개수로 표기해요." : "유튜브는 슈퍼챗 후원을 원화 억 · 만 단위로 표기해요.";
-
   return (
     <>
       <Kpis items={kpis} label={`${label} 엑셀 요약`} />
-      <TopCards items={tops} label={`${periodText} 팀 1~3위`} />
       <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="팀 검색" />
-      <Caption>{caption} 방송 시간 · 최고 시청자는 펀네이션 탭에서 볼 수 있어요.</Caption>
       <RankingTable<ExcelTeamRow>
+        podium
         caption={`${label} 엑셀 랭킹 (${periodText})`}
         rows={rk.rows}
         columns={columns}
@@ -274,20 +261,9 @@ function FunPanel({ data }: { data: Data["fun"] }) {
     { label: "최고 시청자", value: fmt(Math.max(0, ...source.map((r) => r.maxViewers))), unit: "명" },
   ];
 
-  const tops = rk.ranked.slice(0, 3).map((r) => ({
-    title: `${r.rank}위`,
-    period: pt.periodText,
-    rank: r.rank,
-    avatar: { src: r.avatar, live: live && r.live },
-    name: r.name,
-    sub: live ? r.title : r.platforms,
-    value: rk.sortKey === "viewers" ? fmt(live ? r.viewers : r.maxViewers) : rk.sortKey === "minutes" ? fmtDuration(r.minutes) : fmtWon(r.gifts),
-    unit: rk.sortKey === "viewers" ? "명" : "",
-  }));
-
   const identity = (r: Ranked<ExcelFunRow>, size: number) => (
     <div className={styles.identity}>
-      <Avatar src={r.avatar} alt="" size={size} live={live && r.live} rank={r.gifts > 0 ? r.rank : undefined} />
+      <Avatar src={r.avatar} alt="" size={r.gifts > 0 && r.rank <= 3 ? size + 10 : size} live={live && r.live} rank={r.gifts > 0 ? r.rank : undefined} />
       <div className={styles.identityText}>
         <div className={styles.nameLine}>
           <span className={styles.name}>{r.name}</span>
@@ -298,10 +274,6 @@ function FunPanel({ data }: { data: Data["fun"] }) {
       </div>
     </div>
   );
-
-  const caption = live
-    ? "방송 중인 방송국만 표시해요. 후원은 방송 시작 이후 누적이에요."
-    : "후원은 원화를 억·만 단위로 표기해요. 후원 막대는 1위 대비 비율이에요.";
 
   return (
     <>
@@ -338,10 +310,9 @@ function FunPanel({ data }: { data: Data["fun"] }) {
         ) : (
           <>
             <ShareBar shareKey={`fnshare${stateKey}`} total={total} period={pt.periodText} />
-            <TopCards items={tops} label={`${pt.periodText} 방송국 1~3위`} />
             <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="방송국 검색" />
-            <Caption>{caption}</Caption>
             <RankingTable<ExcelFunRow>
+              podium
               caption={`펀네이션 엑셀 랭킹 (${pt.periodText})`}
               rows={rk.rows}
               columns={columns}

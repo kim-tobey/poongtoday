@@ -437,30 +437,30 @@ function statGraphs(b: ChannelBase, n: number, gifts: number[], peaks: number[],
   const grow = (base: number, salt: string) =>
     Array.from({ length: n }, (_, j) => Math.round(base * (0.94 + (j / Math.max(1, n - 1)) * 0.06) * (0.995 + hashKey(`${b.id}${salt}`, j) * 0.01)));
   const daily = (base: number, salt: string) => Array.from({ length: n }, (_, j) => Math.max(0, Math.round(base * (0.45 + hashKey(`${b.id}${salt}${key}`, j) * 0.9))));
-  const s = (name: string, type: GraphSeries["type"], values: number[], on: boolean, color: string, unit: string): GraphSeries => ({ name, type, values, on, color, unit });
+  const s = (name: string, type: GraphSeries["type"], values: number[], on: boolean, color: string, unit: string, color2?: string): GraphSeries => ({ name, type, values, on, color, unit, color2 });
 
   const gift: GraphSeries[] = soop
     ? [
-        s("라이브 후원", "bar", gifts.map((v, j) => Math.round(v * 0.62 * jit("gl", j))), true, "var(--ds-primary)", w.unit),
+        s("라이브 후원", "bar", gifts.map((v, j) => Math.round(v * 0.62 * jit("gl", j))), true, "var(--soop-bar-top)", w.unit, "var(--soop-bar-bottom)"),
         s("방송국 후원", "line", gifts.map((v, j) => Math.round(v * 0.24 * jit("gs", j))), true, "var(--chart-don)", w.unit),
         s("VOD 후원", "line", gifts.map((v, j) => Math.round(v * 0.08 * jit("gv", j))), false, "var(--ds-tertial)", w.unit),
         s("애드벌룬", "line", gifts.map((v, j) => Math.round(v * 0.06 * jit("ga", j))), false, "var(--ds-warning)", w.unit),
       ]
-    : [s("후원", "bar", gifts, true, "var(--ds-primary)", w.unit)];
+    : [s("후원", "bar", gifts, true, "var(--soop-bar-top)", w.unit, "var(--soop-bar-bottom)")];
 
   const viewers = {
     key: "view",
     label: "시청자",
     series: [
-      s("최고 시청자", "bar", peaks, true, "var(--ds-success)", "명"),
+      s("최고 시청자", "bar", peaks, true, "var(--rate-live-top)", "명", "var(--rate-live-bottom)"),
       s("평균 시청자", "line", peaks.map((v, j) => Math.round(v * 0.5 * jit("va", j))), true, "var(--ds-info)", "명"),
     ],
   };
   const metrics = soop
     ? [
         viewers,
-        { key: "fav", label: "즐겨찾기", series: [s("즐겨찾기", "bar", daily(Math.max(20, b.fav / 900), "fv"), true, "var(--ds-secondary)", "명")] },
-        { key: "up", label: "UP", series: [s("UP", "bar", daily(Math.max(40, b.fav / 450), "up"), true, "var(--ds-live)", "개")] },
+        { key: "fav", label: "즐겨찾기", series: [s("즐겨찾기", "bar", daily(Math.max(20, b.fav / 900), "fv"), true, "var(--chart-fav-top)", "명", "var(--chart-fav-bottom)")] },
+        { key: "up", label: "UP", series: [s("UP", "bar", daily(Math.max(40, b.fav / 450), "up"), true, "var(--rate-fail-top)", "개", "var(--rate-fail-bottom)")] },
         {
           key: "sub",
           label: "구독자",

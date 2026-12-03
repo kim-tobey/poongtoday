@@ -128,7 +128,7 @@ export default function SeriesChart({
             type="button"
             aria-pressed={on[i]}
             className={on[i] ? `${styles.seriesChip} ${styles.seriesChipOn}` : styles.seriesChip}
-            style={{ ["--c" as string]: s.color }}
+            style={{ ["--c" as string]: s.color, ["--c2" as string]: s.color2 ?? s.color }}
             onClick={() => setOn((o) => o.map((v, j) => (j === i ? !v : v)))}
           >
             <span className={s.type === "bar" ? styles.seriesBar : styles.seriesLine} aria-hidden="true" />

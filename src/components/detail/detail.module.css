@@ -872,7 +872,8 @@
 
 .seriesBar {
   height: 10px;
-  border-radius: 2px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, var(--c), var(--c2, var(--c)));
 }
 
 .seriesLine {
