@@ -281,3 +281,49 @@
   color: var(--accent-text);
   font: 700 12px/16px var(--font-sans);
 }
+
+/* 분류 라벨 — 커뮤니티 토픽 · 홈 HOT 라이브 · 스트리머 상세 공용 (높이 20 · 11 SemiBold · 회색 알약).
+   플랫폼이면 앞에 앱 아이콘 12(반경 3) + 브랜드색 옅은 바탕 */
+.topicLabel {
+  flex: none;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--r-20);
+  font: 600 11px/16px var(--font-sans);
+  white-space: nowrap;
+  background: var(--tag);
+  color: var(--text);
+}
+
+.topicLabel img {
+  flex: none;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.topicLabelPlat {
+  padding-left: 4px;
+}
+
+.platSoop {
+  background: var(--plat-soop-bg);
+  color: var(--accent-text);
+}
+
+.platYt {
+  background: var(--plat-yt-bg);
+  color: var(--down);
+}
+
+.platCz {
+  background: var(--plat-cz-bg);
+  color: var(--up);
+}
+
+.platFn {
+  background: var(--plat-fn-bg);
+  color: var(--plat-fn-text);
+}

@@ -3,7 +3,7 @@
 import Link from "@/components/ui/AppLink";
 import { useEffect, useMemo, useState } from "react";
 import { ChatIcon, UsersIcon } from "@/components/ui/StatIcons";
-import { Avatar } from "@/components/ui";
+import { Avatar, TopicLabel } from "@/components/ui";
 import type { HomeData, HotLive as HotItem } from "@/data/home";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { MiniTag, SectionHead } from "./parts";
@@ -28,13 +28,6 @@ function topThree(items: HotItem[], slot: number) {
     .sort((a, b) => b.pct - a.pct)
     .slice(0, 3);
 }
-
-const PLAT_CLASS: Record<HotItem["platform"], string> = {
-  SOOP: "hotPlatSoop",
-  YouTube: "hotPlatYt",
-  치지직: "hotPlatCz",
-  펀네이션: "hotPlatFn",
-};
 
 /**
  * HOT 라이브 랭킹 3 (기획서 내용 그대로) — 시청자나 채팅이 평소보다 급격히 늘어난 채널.
@@ -118,7 +111,7 @@ export default function HotLive({ hot }: { hot: HomeData["hot"] }) {
                 <Avatar src={r.avatar} alt="" size={40} live />
                 <span className={styles.hotWho}>
                   <b>{r.name}</b>
-                  <span className={`${styles.hotPlat} ${styles[PLAT_CLASS[r.platform]]}`}>{r.platform}</span>
+                  <TopicLabel label={r.platform} />
                 </span>
                 <span className={styles.hotWhy}>
                   {r.kind === "v" ? <UsersIcon /> : <ChatIcon />}

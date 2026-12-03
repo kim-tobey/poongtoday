@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/AppLink";
-import { LiveBadge, Segmented } from "@/components/ui";
+import { LiveBadge, Segmented, TopicLabel } from "@/components/ui";
 import {
   Chips,
   FilterBar,
@@ -46,7 +46,6 @@ import {
   HeartIcon,
   UsersIcon,
 } from "@/components/ui/StatIcons";
-import hs from "@/components/home/home.module.css";
 import styles from "./detail.module.css";
 
 type TabKey = "info" | "stat" | "rec" | "blist" | "mission";
@@ -115,12 +114,8 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
         handle={
           <>
             @{data.handle}
-            {/* 플랫폼 표기 — 홈 라이브 랭킹과 같은 알약 라벨 */}
-            <span
-              className={`${hs.hotPlat} ${soop ? hs.hotPlatSoop : hs.hotPlatYt}`}
-            >
-              {word.platform}
-            </span>
+            {/* 플랫폼 표기 — 홈 HOT 라이브 · 커뮤니티와 같은 플랫폼 라벨 */}
+            <TopicLabel label={soop ? "SOOP" : "YouTube"} />
           </>
         }
         badges={data.badges.map((x) => (
@@ -202,17 +197,13 @@ function ExtIcon() {
 /** 플랫폼별 순위 라벨 · 랭킹 주소 */
 const PLAT: Record<
   ChannelDetail["platform"],
-  { icon: string; name: string; board: string; pill: string }
+  { name: string; board: string }
 > = {
   soop: {
-    pill: hs.hotPlatSoop,
-    icon: "/images/platforms/soop.png",
     name: "SOOP",
     board: "SOOP 방송 랭킹",
   },
   youtube: {
-    pill: hs.hotPlatYt,
-    icon: "/images/platforms/youtube.png",
     name: "YouTube",
     board: "유튜브 채널 랭킹",
   },
@@ -237,10 +228,7 @@ function NowCard({ data, word }: { data: ChannelDetail; word: Word }) {
         title={`${plat.board} — ${basis} 기준 ${fmt(r.rank)}위`}
       >
         {/* 커뮤니티 분류 라벨과 같은 알약(높이 18) 안에 앱 아이콘 12 + 플랫폼 이름 */}
-        <span className={`${hs.hotPlat} ${plat.pill} ${styles.rankPlat}`}>
-          <Image src={plat.icon} alt="" width={12} height={12} />
-          {plat.name}
-        </span>
+        <TopicLabel label={plat.name} />
         <span>
           <b>{fmt(r.rank)}</b>위
         </span>

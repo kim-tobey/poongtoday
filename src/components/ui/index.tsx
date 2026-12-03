@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import styles from "./ui.module.css";
 
 export { default as Logo, PlatformLogo } from "./Logo";
+export { default as TopicLabel } from "./TopicLabel";
 
 /**
  * 개수 배지 — 제목 옆 숫자 (홈 "펀네이션 라이브 11", 게시글 "댓글 10" 등).

@@ -7,7 +7,7 @@ import { Icon, useToast } from "@/components/misc/parts";
 import ms from "@/components/misc/misc.module.css";
 import { COMMUNITY_RULES, relTime, type PostComment, type PostData } from "@/data/community";
 import { fmt } from "@/lib/format";
-import { CountBadge } from "@/components/ui";
+import { CountBadge, TopicLabel } from "@/components/ui";
 import { ChatIcon, ClockIcon, FlagIcon, ShareIcon, ThumbDownIcon, ThumbUpIcon } from "@/components/ui/StatIcons";
 import { DUMMY_USER } from "@/lib/sitemap";
 import { Author, BoardNav, HotTag, postHref } from "./parts";
@@ -84,9 +84,7 @@ export default function PostView({ data }: { data: PostData }) {
 
       <article className={styles.post} aria-labelledby="post-title">
         <div className={styles.postTags}>
-          <Link href={`/community/${post.topic}`} className={styles.topicTag}>
-            {post.topicLabel}
-          </Link>
+          <TopicLabel label={post.topicLabel} href={`/community/${post.topic}`} />
           {post.hot ? <HotTag /> : null}
         </div>
         <h1 id="post-title" className={styles.postH1}>

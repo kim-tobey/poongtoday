@@ -4,6 +4,7 @@ import { fmt } from "@/lib/format";
 import type { LatestPost, PopularPost } from "@/data/home";
 import { postPathByTitle } from "@/data/community";
 import { ChatIcon, ClockIcon } from "@/components/ui/StatIcons";
+import { TopicLabel } from "@/components/ui";
 import { SectionHead } from "./parts";
 import styles from "./home.module.css";
 
@@ -24,7 +25,7 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
           {latest.map((p) => (
             <li key={p.id}>
               <Link href={postPathByTitle(p.title)} className={styles.postRow}>
-                <span className={styles.topicTag}>{p.topic}</span>
+                <TopicLabel label={p.topic} />
                 <span className={styles.postTitle}>{p.title}</span>
                 <span className={styles.postMeta}>
                   <span className={styles.metaIcon}>
@@ -67,7 +68,7 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
                   </span>
                   <span className={styles.postMeta}>
                     {/* 토픽은 최신글과 같은 라벨 모양 */}
-                    <span className={styles.topicTag}>{p.topic}</span>
+                    <TopicLabel label={p.topic} />
                     <span className={styles.metaIcon}>
                       <ClockIcon />
                       {p.ago}

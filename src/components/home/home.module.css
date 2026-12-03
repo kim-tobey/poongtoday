@@ -705,38 +705,6 @@
   text-decoration: underline;
 }
 
-.hotPlat {
-  flex: none;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 6px;
-  border-radius: var(--r-pill);
-  font: 600 10px/1 var(--font-sans);
-  background: var(--tag);
-  color: var(--text);
-}
-
-.hotPlatSoop {
-  background: color-mix(in srgb, #0a84ff 18%, transparent);
-  color: var(--accent-text);
-}
-
-.hotPlatYt {
-  background: color-mix(in srgb, #ff3b30 16%, transparent);
-  color: var(--down);
-}
-
-.hotPlatCz {
-  background: color-mix(in srgb, #00d690 16%, transparent);
-  color: var(--up);
-}
-
-.hotPlatFn {
-  background: color-mix(in srgb, #7a46dc 18%, transparent);
-  color: #a97cff;
-}
-
 .hotWhy {
   grid-area: why;
   display: flex;
@@ -949,7 +917,6 @@
   color: var(--accent-text);
 }
 
-.topicTag,
 .hotTag {
   flex: none;
   height: 20px;

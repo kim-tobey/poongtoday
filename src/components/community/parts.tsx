@@ -7,6 +7,8 @@ import { postPath } from "@/data/community";
 import { ALL_BOARDS, relTime, type BoardKey, type PinnedNotice, type Post } from "@/data/community";
 import { fmt } from "@/lib/format";
 import { ClockIcon } from "@/components/ui/StatIcons";
+import { TopicLabel } from "@/components/ui";
+import GradeEmblem from "@/components/ui/GradeEmblem";
 import styles from "./community.module.css";
 
 /**
@@ -40,8 +42,9 @@ export function BoardNav({ current }: { current?: BoardKey }) {
   );
 }
 
+/** 작성자 등급 — 글자 "Lv.5" 대신 사이트 공통 등급 방패(GradeEmblem, 프로필 · 포인트 상점과 같은 아이콘) 18px */
 export function Level({ level }: { level: number }) {
-  return <span className={styles.lv}>Lv.{level}</span>;
+  return <GradeEmblem level={level} size={18} title={`Lv.${level}`} />;
 }
 
 export function Author({ name, level }: { name: string; level: number }) {
@@ -87,7 +90,7 @@ export function PostLine({ post, rank, showTopic = true }: { post: Post; rank?: 
       ) : null}
       <span className={styles.rowMain}>
         <span className={styles.titleLine}>
-          {showTopic ? <span className={styles.topicTag}>{post.topicLabel}</span> : null}
+          {showTopic ? <TopicLabel label={post.topicLabel} /> : null}
           {post.hot && !rank ? <HotTag /> : null}
           <span className={styles.postTitle}>{post.title}</span>
           <MediaMark media={post.media} />
@@ -130,7 +133,7 @@ export function TableRow({ post, showTopic = false }: { post: Post; showTopic?: 
     <li>
       <Link href={postHref(post.id)} className={styles.tr}>
         <span className={styles.titleLine}>
-          {showTopic ? <span className={styles.topicTag}>{post.topicLabel}</span> : null}
+          {showTopic ? <TopicLabel label={post.topicLabel} /> : null}
           {post.hot ? <HotTag /> : null}
           <span className={styles.postTitle}>{post.title}</span>
           <MediaMark media={post.media} />

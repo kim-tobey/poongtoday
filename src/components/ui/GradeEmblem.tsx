@@ -90,7 +90,7 @@ export default function GradeEmblem({
   title,
 }: {
   level: number;
-  /** 세로 px 기준 칸의 가로 (칸은 128 : 126, 방패는 그 안 가운데) */
+  /** 크기 기준 px — 칸 높이 = size × 126/128, 가로는 방패 폭에 맞춘다(여백 없음) */
   size?: number;
   className?: string;
   /** 화면 읽기 프로그램용 이름. 없으면 장식으로 숨긴다 */
@@ -102,6 +102,9 @@ export default function GradeEmblem({
   const o = `ge-o${uid}`;
   const i = `ge-i${uid}`;
   const d = `ge-d${uid}`;
+  // 칸 높이는 예전과 같고(128 : 126 칸 기준), 가로는 방패 폭에 딱 맞춘다 — 닉네임과 사이에 빈 여백이 생기지 않게 (2026-12-03)
+  const boxH = (size * 126) / 128;
+  const boxW = Math.round(((boxH * HEIGHT) / 126) * (VB.w / VB.h) * 10) / 10;
 
   return (
     <span
@@ -109,7 +112,7 @@ export default function GradeEmblem({
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
-      style={{ position: "relative", display: "inline-block", flex: "none", width: size, height: (size * 126) / 128, verticalAlign: "middle" }}
+      style={{ position: "relative", display: "inline-block", flex: "none", width: boxW, height: boxH, verticalAlign: "middle" }}
     >
       <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} style={{
           position: "absolute",

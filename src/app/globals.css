@@ -139,6 +139,16 @@
   --accent-pressed: var(--ds-action-pressed);
   --accent-text: var(--ds-link); /* 글자 파랑 — 다크 #6CA6FF(밝은 파랑, 어두운 바탕 가독성) · 라이트 #2563EB(진한 파랑). 버튼 파랑(--accent #2C78FD)은 글자에 쓰지 않음 */
   --on-accent: #ffffff;
+  /* 영상(썸네일) 위 재생 버튼 — 테마와 상관없이 어두운 원 + 흰 아이콘 (유튜브 · 트위치 방식, 2026-12-03) */
+  --media-scrim: rgba(0, 0, 0, 0.5);
+  --media-scrim-hover: rgba(0, 0, 0, 0.72);
+  --on-media: #ffffff;
+  /* 분류 라벨(TopicLabel)의 플랫폼 색 — 브랜드색을 옅게 깐 바탕 + 글자 (2026-12-03) */
+  --plat-soop-bg: color-mix(in srgb, #0a84ff 18%, transparent);
+  --plat-yt-bg: color-mix(in srgb, #ff3b30 16%, transparent);
+  --plat-cz-bg: color-mix(in srgb, #00d690 16%, transparent);
+  --plat-fn-bg: color-mix(in srgb, #7a46dc 18%, transparent);
+  --plat-fn-text: #a97cff;
   --focus: var(--ds-focus);
   --up: var(--ds-success);
   --down: var(--ds-live);

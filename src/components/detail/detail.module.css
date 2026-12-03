@@ -1167,10 +1167,10 @@ button.bcItem:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--ds-bg-100) 62%, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: var(--text-strong);
+  background: var(--media-scrim);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--on-media);
   transition:
     transform 0.2s,
     background-color 0.2s;
@@ -1179,14 +1179,12 @@ button.bcItem:focus-visible {
 .livePlay svg {
   width: 22px;
   height: 22px;
-  margin-left: 3px;
   fill: currentColor;
 }
 
 .liveThumb:hover .livePlay {
   transform: scale(1.08);
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--media-scrim-hover);
 }
 
 .liveThumbBadge {
@@ -1323,17 +1321,6 @@ button.bcItem:focus-visible {
 }
 
 /* 알약 안 앱 아이콘 12 (반경 3) — 알약 높이는 커뮤니티 분류 라벨과 같은 18 */
-.rankPlat {
-  gap: 4px;
-  padding-left: 3px;
-}
-
-.rankPlat img {
-  flex: none;
-  border-radius: 3px;
-  object-fit: contain;
-}
-
 .rankLine b {
   font: 700 13px/18px var(--font-sans);
   color: var(--accent-text);
