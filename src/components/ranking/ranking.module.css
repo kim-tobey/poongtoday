@@ -1051,6 +1051,73 @@
   text-underline-offset: 3px;
 }
 
+/* 미션 상태 라벨 (상태 칸) — 높이 22 알약 · 앞에 아이콘 · 11 Bold */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px 0 8px;
+  border-radius: var(--r-pill);
+  font: 700 11px/1 var(--font-sans);
+  letter-spacing: var(--tracking);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.status svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+/* 진행 중 — 초록 옅은 바탕 + 초록 점(퍼지는 고리). 빨강은 LIVE · 하락 색이라 "방송 중"으로 읽혀서 초록 */
+.statusLive {
+  background: color-mix(in srgb, var(--up) 14%, transparent);
+  color: var(--up);
+}
+
+.statusDot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--up);
+}
+
+.statusDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--up);
+  animation: statusPulse 1.6s ease-out infinite;
+}
+
+@keyframes statusPulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* 완료 — 회색 알약 + 체크 */
+.statusEnd {
+  background: var(--tag);
+  color: var(--text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot::after {
+    animation: none;
+  }
+}
+
 /* 태그: 높이 20 · 2px 8px · 반경 20 · #31354F */
 .tag {
   display: inline-flex;

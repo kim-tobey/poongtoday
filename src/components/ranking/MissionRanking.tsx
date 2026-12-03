@@ -50,6 +50,26 @@ function KindIcon({ kind }: { kind: MissionKind }) {
   return kind === "battle" ? <BattleIcon /> : <ChallengeIcon />;
 }
 
+/** 상태 라벨 — 진행 중: 초록 점(깜빡임) + 초록 글자 · 완료: 회색 체크 + 회색 글자 */
+function StatusLabel({ status }: { status: MissionRow["status"] }) {
+  if (status === "live") {
+    return (
+      <span className={`${styles.status} ${styles.statusLive}`}>
+        <span className={styles.statusDot} aria-hidden="true" />
+        진행 중
+      </span>
+    );
+  }
+  return (
+    <span className={`${styles.status} ${styles.statusEnd}`}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2.6 6.3 5 8.6l4.4-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      완료
+    </span>
+  );
+}
+
 export default function MissionRanking({ data }: { data: Data }) {
   const [kind, setKind] = useState<MissionKind>("challenge");
   const pt = usePeriodTabs({ modes: MODES, periods: PERIOD_OPTIONS, defaultPeriod: "today" });
@@ -74,7 +94,7 @@ export default function MissionRanking({ data }: { data: Data }) {
       width: 84,
       sortable: false,
       align: "center",
-      display: (r) => (r.status === "live" ? "진행 중" : "완료"),
+      display: (r) => <StatusLabel status={r.status} />,
       font: "sans",
     };
     const start: RankColumn<Row> = { key: "start", label: "시작", short: "시작", width: 104, sortable: false, align: "center", display: (r) => r.start, font: "sans" };
