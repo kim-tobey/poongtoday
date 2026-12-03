@@ -1131,7 +1131,7 @@ button.bcItem:focus-visible {
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
   gap: 24px;
-  align-items: center;
+  align-items: start;
   padding: 20px;
   margin-bottom: 20px;
   background: var(--card);
@@ -1155,6 +1155,38 @@ button.bcItem:focus-visible {
 
 .liveThumb:hover img {
   transform: scale(1.03);
+}
+
+/* 가운데 재생 버튼 — 누르면 플랫폼 방송 새 창 (썸네일 전체가 링크) */
+.livePlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-bg-100) 62%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--text-strong);
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+.livePlay svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.liveThumb:hover .livePlay {
+  transform: scale(1.08);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .liveThumbBadge {
@@ -1213,18 +1245,99 @@ button.bcItem:focus-visible {
 
 .liveStats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
   margin: 4px 0;
 }
 
+/* 숫자 칸 — 통계 KPI 와 같은 모양: 왼쪽 정렬 · 이름 12 · 숫자 20 Bold (카드 안이라 밝은 바탕 · 테두리 없음) */
 .liveStats .fact {
   min-width: 0;
+  padding: 14px 16px;
+  text-align: left;
 }
 
-.liveGo {
-  margin-top: 2px;
+.liveStats .fact dt {
+  justify-content: flex-start;
+}
+
+.liveStats .fact dd {
+  margin-top: 6px;
+  font: 700 20px/28px var(--font-sans);
+  letter-spacing: var(--tracking);
+}
+
+.liveStats .fact dd small {
+  margin-left: 4px;
+}
+
+/* 방송 안 함 — 썸네일 자리 없이 한 줄 */
+.liveCardOff {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.offLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text-2);
+}
+
+/* "지금 방송" 작은 제목 + 오른쪽 기준 시각 */
+.liveSub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0 -4px;
+  font: 600 13px/18px var(--font-sans);
+  color: var(--text-2);
+}
+
+.liveSubNote {
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
+}
+
+/* 값 아래 작은 줄 — 순위 링크 · 시작 시각 */
+.liveStats .fact .factSub {
+  margin-top: 6px;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* 순위 줄 — 플랫폼 앱 아이콘 16(반경 4) + 숫자 (링크 아님) */
+.rankLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-2);
+  cursor: default;
+}
+
+/* 알약 안 앱 아이콘 12 (반경 3) — 알약 높이는 커뮤니티 분류 라벨과 같은 18 */
+.rankPlat {
+  gap: 4px;
+  padding-left: 3px;
+}
+
+.rankPlat img {
+  flex: none;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.rankLine b {
+  font: 700 13px/18px var(--font-sans);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ───────── 방송 시간표 (방송 기록) ───────── */
@@ -1325,5 +1438,20 @@ button.bcItem:focus-visible {
     gap: 16px;
     padding: 16px;
     margin-bottom: 16px;
+  }
+
+  /* 숫자 칸 — 통계 KPI 모바일과 같게 (12 안쪽 · 숫자 16), 좁으면 줄바꿈 */
+  .liveStats .fact {
+    padding: 12px;
+  }
+
+  .liveStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .liveStats .fact dd {
+    font-size: 16px;
+    line-height: 22px;
+    white-space: normal;
   }
 }

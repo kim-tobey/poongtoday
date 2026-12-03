@@ -123,7 +123,10 @@ const SOOP_HAND: [string, string, string][] = [
 /** 기획서: 방송 중이 아닌 스트리머 번호 */
 const SOOP_OFFLINE = new Set([5, 9, 11, 14, 22, 24, 31, 36]);
 const SOOP_TITLES = ["오늘은 새로운 도전! 같이 해요", "밤샘 방송 3일차 (feat. 시청자 참여)", "랭킹전 결승 생중계", "수다 + 신청곡 받아요", "신작 게임 첫 플레이 후기", "먹방 ASMR 라이브", "팬들과 함께하는 월말 정산 방송", "아침 운동 같이 해요", "그림 그리면서 이야기해요", "시즌 최종화 직급전"];
-const SOOP_TIERS = ["후원 1티어 상위 0.1%", "후원 2티어 상위 1%"];
+/** 후원 티어 — 1티어 1~3위 · 2티어 4~12위 (기획서) · 3티어 13~30위 (기획서에 없어 추가) */
+const SOOP_TIERS = ["후원 1티어 상위 0.1%", "후원 2티어 상위 1%", "후원 3티어 상위 5%"];
+/** 기획서에서 파트너 배지가 붙은 스트리머 */
+const SOOP_PARTNERS = new Set(["하치_HACHI", "s시조새s"]);
 
 // 기획서 유튜브 채널 y1 ~ y24
 const YT_NAMES = ["카광", "YM상사 A팀", "도파민레이블", "레전드레이블", "HM크루[혁민]", "SM상사[화토]", "XM상사", "뮤직룸", "서울산책", "주말부엌", "지구한바퀴", "소리정원", "책읽는밤", "데일리랩", "플레이로그", "모닝커피", "별헤는밤", "코딩하는밤", "여행자의노트", "피아노살롱", "요리하는오후", "러닝메이트", "게임창고", "그림일기"];
@@ -255,7 +258,7 @@ export interface ChannelDetail {
   /** 머리 배지 (파트너 · 후원 티어 · 즐겨찾기 / 구독자) */
   badges: string[];
   /** 현재(또는 마지막) 방송 */
-  broadcast: { title: string; category: string; viewers: number; elapsed: number; thumb: string; todayGifts: number };
+  broadcast: { title: string; category: string; viewers: number; elapsed: number; thumb: string; todayGifts: number; /** 방송 시작 "15:28" (방송 중일 때만) */ start: string };
   /** 플랫폼 내 순위 */
   ranks: { label: string; rank: number }[];
   info: { label: string; value: string }[];
@@ -624,7 +627,7 @@ export async function getChannelDetail(id: string, platform: DetailPlatform): Pr
       ];
 
   const badges = soop
-    ? [...(b.idx < 3 ? [SOOP_TIERS[0]] : b.idx < 12 ? [SOOP_TIERS[1]] : []), `즐겨찾기 ${fmt(b.fav)}`]
+    ? [...(SOOP_PARTNERS.has(b.name) ? ["파트너"] : []), ...(b.idx < 3 ? [SOOP_TIERS[0]] : b.idx < 12 ? [SOOP_TIERS[1]] : b.idx < 30 ? [SOOP_TIERS[2]] : []), `즐겨찾기 ${fmt(b.fav)}`]
     : [`구독자 ${fmt(b.fav)}`, b.category];
 
   return {
@@ -641,6 +644,7 @@ export async function getChannelDetail(id: string, platform: DetailPlatform): Pr
       category: b.category,
       viewers: b.live ? b.viewers : 0,
       elapsed: b.live ? b.hours * 60 + 12 : 0,
+      start: b.live ? clock((NOW_MIN - (b.hours * 60 + 12) + 1440 * 2) % 1440) : "",
       thumb: `/images/thumb-${(b.idx % 8) + 1}.jpeg`,
       todayGifts: b.today,
     },
