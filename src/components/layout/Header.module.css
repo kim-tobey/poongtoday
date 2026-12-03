@@ -513,7 +513,7 @@
 /*
  * 하위 메뉴 줄 (2단계) — SOOP · 펀네이션 데이터 화면에서 GNB 아래 늘 보인다.
  * 1단계 GNB(밑줄 탭) · 3단계 화면 탭(실시간 · 랭킹 · 히스토리, 밑줄 탭) 사이라 모양을 칩으로 달리한다.
- * 칩 높이 28 · `--elevated` · 12 Medium `--text-2`, 지금 화면은 `--accent` 바탕 흰 글자. 내용 폭(1536)에 맞춰 왼쪽 정렬
+ * 칩 높이 28 · 선택 안 된 칩은 바탕 없음(올리면 `--elevated`) · 12 Medium `--text-2`, 지금 화면은 `--accent` 바탕 흰 글자. 내용 폭(1536)에 맞춰 왼쪽 정렬
  */
 .subNav {
   display: flex;
@@ -536,7 +536,7 @@
   gap: 4px;
   flex: none;
   border-radius: var(--r-pill);
-  background: var(--elevated);
+  background: transparent;
   font: 500 12px/16px var(--font-sans);
   letter-spacing: var(--tracking);
   color: var(--text-2);
@@ -544,8 +544,10 @@
   transition: color 0.15s, background 0.15s;
 }
 
+/* 선택 안 된 칩은 바탕 없이 글자만, 올리면 옅은 바탕 */
 .subItem:hover {
   color: var(--text-strong);
+  background: var(--elevated);
 }
 
 .subOn,
