@@ -91,17 +91,20 @@ export default function ExcelHero({ slides, url }: { slides: ExcelHeroSlide[]; u
       </div>
 
       <Link href={url} target="_blank" rel="noopener noreferrer" className={styles.heroHit}>
+        {/* 왼쪽 위는 LIVE 배지만 ("엑셀 방송" 글자는 아래 채널명과 겹쳐 뺌) */}
         <span className={styles.heroChip}>
           <LiveBadge />
-          <span>엑셀 방송</span>
         </span>
         <span key={s.vid} className={styles.heroText} aria-live={paused ? "polite" : "off"}>
           <strong className={styles.heroTitle}>{s.title}</strong>
           <span className={styles.heroChannel}>{s.channel}</span>
         </span>
-        <span className={styles.heroCta}>
-          펀네이션 라이브에서 보기 <span aria-hidden="true">↗</span>
-          <span className="sr-only"> (새 탭)</span>
+        {/* 이동 표시 — 마우스를 올렸을 때만 오른쪽 위에 ↗ (글자는 화면 읽기용 · 툴팁) */}
+        <span className={styles.heroGo} title="펀네이션 라이브에서 보기">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 16 16 8M9.5 8H16v6.5" />
+          </svg>
+          <span className="sr-only">펀네이션 라이브에서 보기 (새 탭)</span>
         </span>
       </Link>
 
@@ -121,7 +124,8 @@ export default function ExcelHero({ slides, url }: { slides: ExcelHeroSlide[]; u
                 onClick={() => go(i)}
                 aria-label={`${i + 1}번째 영상`}
                 aria-current={i === cur ? "true" : undefined}
-              />
+              >
+              </button>
             ))}
           </span>
           <button type="button" className={styles.heroArrow} onClick={() => go(cur + 1)} aria-label="다음 영상">

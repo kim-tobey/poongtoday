@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import type { ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Icon } from "@/components/misc/parts";
 import { postPath } from "@/data/community";
 import { ALL_BOARDS, relTime, type BoardKey, type PinnedNotice, type Post } from "@/data/community";
 import { fmt } from "@/lib/format";
-import { ClockIcon } from "@/components/ui/StatIcons";
 import { TopicLabel } from "@/components/ui";
 import { GradeMark } from "@/components/ui/GradeEmblem";
 import styles from "./community.module.css";
@@ -42,9 +42,9 @@ export function BoardNav({ current }: { current?: BoardKey }) {
   );
 }
 
-/** 작성자 등급 — 게시판용 단순 방패(GradeMark: 한 겹 + 큰 숫자) 16px. 큰 방패는 GNB · 포인트 상점 */
+/** 작성자 등급 — 게시판용 단순 방패(GradeMark: 한 겹 + 큰 숫자) 14px 칸(방패 실제 11.0 × 12.2 — 옆 시계 아이콘 13과 비슷하게 보이도록). 큰 방패는 GNB · 포인트 상점 */
 export function Level({ level }: { level: number }) {
-  return <GradeMark level={level} size={16} title={`Lv.${level}`} />;
+  return <GradeMark level={level} size={14} title={`Lv.${level}`} />;
 }
 
 export function Author({ name, level }: { name: string; level: number }) {
@@ -79,37 +79,6 @@ export function MediaMark({ media }: { media: Post["media"] }) {
   );
 }
 
-/** 짧은 글 한 줄 — 커뮤니티 홈 · 실시간 인기글 */
-export function PostLine({ post, rank, showTopic = true }: { post: Post; rank?: number; showTopic?: boolean }) {
-  return (
-    <Link href={postHref(post.id)} className={styles.row} style={rank ? undefined : { gridTemplateColumns: "minmax(0, 1fr)" }}>
-      {rank ? (
-        <span className={rank <= 3 ? `${styles.rank} ${styles.rankTop}` : styles.rank} aria-label={`${rank}위`}>
-          {rank}
-        </span>
-      ) : null}
-      <span className={styles.rowMain}>
-        <span className={styles.titleLine}>
-          {showTopic ? <TopicLabel label={post.topicLabel} /> : null}
-          {post.hot && !rank ? <HotTag /> : null}
-          <span className={styles.postTitle}>{post.title}</span>
-          <MediaMark media={post.media} />
-          {post.comments ? <span className={styles.cmtCount}>[{post.comments}]</span> : null}
-        </span>
-        <span className={styles.metaLine}>
-          <Author name={post.author} level={post.level} />
-          <span className={styles.metaIcon}>
-            <ClockIcon />
-            {relTime(post.minutes)}
-          </span>
-          <span>조회 {fmt(post.views)}</span>
-          <span>추천 {post.up}</span>
-        </span>
-      </span>
-    </Link>
-  );
-}
-
 /** 게시판 목록 머리줄 */
 export function TableHead() {
   return (
@@ -137,6 +106,75 @@ export function TableRow({ post, showTopic = false }: { post: Post; showTopic?: 
           {post.hot ? <HotTag /> : null}
           <span className={styles.postTitle}>{post.title}</span>
           <MediaMark media={post.media} />
+          {post.comments ? (
+            <span className={styles.cmtCount}>
+              [{post.comments}]<span className="sr-only">개 댓글</span>
+            </span>
+          ) : null}
+        </span>
+        <span className={styles.cMeta}>
+          <Author name={post.author} level={post.level} />
+          <span className={styles.num}>{relTime(post.minutes)}</span>
+          <span className={styles.num}>
+            <span className={styles.mLabel}>조회</span>
+            {fmt(post.views)}
+          </span>
+          <span className={styles.num}>
+            <span className={styles.mLabel}>추천</span>
+            {post.up}
+          </span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+/* ───────── 실시간 인기글 — 음원 차트(멜론 · 지니)처럼 썸네일 + 제목 한 줄 + 정보 칸 ───────── */
+
+/** 차트 머리줄 — (썸네일) · 제목 · 작성자 · 시간 · 조회 · 추천 */
+export function ChartHead() {
+  return (
+    <li aria-hidden="true">
+      <div className={`${styles.chartRow} ${styles.th}`}>
+        <span />
+        <span>제목</span>
+        <span className={styles.cMeta}>
+          <span>작성자</span>
+          <span className={styles.num}>시간</span>
+          <span className={styles.num}>조회</span>
+          <span className={styles.num}>추천</span>
+        </span>
+      </div>
+    </li>
+  );
+}
+
+/**
+ * 차트 한 줄: [썸네일] [분류 라벨 · 제목 한 줄 · [댓글]] [작성자 · 시간 · 조회 · 추천]
+ * 정보 칸은 게시판 표 줄(TableRow)과 같은 열. 모바일은 제목 아래 작은 정보 줄.
+ */
+export function ChartRow({ post }: { post: Post }) {
+  const thumb = post.images[0];
+  return (
+    <li>
+      <Link href={postHref(post.id)} className={styles.chartRow}>
+        <span className={styles.chartThumb}>
+          {thumb ? (
+            <Image src={thumb} alt="" width={64} height={40} />
+          ) : (
+            <Icon name="doc" />
+          )}
+          {post.media === "video" ? (
+            <span className={styles.chartPlay} aria-label="영상 첨부">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+              </svg>
+            </span>
+          ) : null}
+        </span>
+        <span className={styles.titleLine}>
+          <TopicLabel label={post.topicLabel} />
+          <span className={styles.postTitle}>{post.title}</span>
           {post.comments ? (
             <span className={styles.cmtCount}>
               [{post.comments}]<span className="sr-only">개 댓글</span>

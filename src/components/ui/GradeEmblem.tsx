@@ -177,9 +177,15 @@ export default function GradeEmblem({
 
 /* ───────── 작은 등급 표시 (게시판용) ───────── */
 
-/** 방패 한 겹 — 24 칸 기준 가로 3.5~20.5 · 세로 2.8~22.5. 윗변 ^ 는 완만하게(높이 차 1.8) */
-const MARK_SHIELD = "M12 2.8 20.5 4.6v7.6c0 5.1-3.9 8.7-8.5 10.3C7.4 20.9 3.5 17.3 3.5 12.2V4.6Z";
-const MARK_VB = { x: 2.5, y: 2.2, w: 19, h: 20.8 };
+/** 방패 한 겹 — 가장 단순한 모양: 평평한 윗변(모서리 반경 2) + 곧은 옆선 + 아래 한 점으로 모이는 곡선.
+ *  24 칸 기준 가로 3.5~20.5 · 세로 3~21.8 */
+const MARK_SHIELD = "M5.5 3h13a2 2 0 0 1 2 2v7c0 5-3.7 8.3-8.5 9.8C7.2 20.3 3.5 17 3.5 12V5a2 2 0 0 1 2-2Z";
+/** 숫자 · 아이콘 칸의 세로 가운데 — 방패의 상자 가운데(12.4)와 무게중심(10.7) 사이, 눈으로 보이는 가운데 */
+const MARK_CY = 11.5;
+/** 보이는 칸 — 세로 가운데를 MARK_CY 에 두어, 줄 가운데에 놓으면 숫자가 옆 글자 가운데와 같은 높이가 된다 */
+const MARK_VB = { x: 2.5, y: MARK_CY - 10.8, w: 19, h: 21.6 };
+/** 숫자 크기 (칸 단위) */
+const MARK_FONT = 12.5;
 
 /**
  * 게시판 · 댓글처럼 작게(16px 안팎) 쓰는 등급 표시.
@@ -211,14 +217,13 @@ export function GradeMark({ level, size = 16, title }: { level: number; size?: n
         </linearGradient>
       </defs>
       <path d={MARK_SHIELD} fill={`url(#${g})`} stroke={`url(#${g})`} strokeWidth="1" strokeLinejoin="round" />
-      {/* 숫자 세로 가운데 = 닉네임(13px) 글자 가운데 = 방패의 보이는 가운데(12.1).
-          학교안심 알림장 숫자 실제 높이가 기준선 위 0.80em · 아래 0.03em 이라, 기준선을 12.1 + 0.385 × 13 = 17.1 에 둔다 */}
+      {/* 숫자 세로 가운데 = MARK_CY. 학교안심 알림장 숫자 실제 높이가 기준선 위 0.80em · 아래 0.03em 이라 기준선 = MARK_CY + 0.385em */}
       <text
         x="12"
-        y="17.1"
+        y={MARK_CY + MARK_FONT * 0.385}
         textAnchor="middle"
         fill="#ffffff"
-        style={{ font: "700 13px/1 var(--font-score)", letterSpacing: 0 }}
+        style={{ font: `700 ${MARK_FONT}px/1 var(--font-score)`, letterSpacing: 0 }}
       >
         {lv}
       </text>

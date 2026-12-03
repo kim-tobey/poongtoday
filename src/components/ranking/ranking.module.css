@@ -1324,23 +1324,33 @@
 .hero {
   /* 영상 위 글자 받침 — 테마 바탕색을 반투명하게 (라이트에서는 밝은 받침 + 어두운 글자) */
   --hero-scrim: color-mix(in srgb, var(--ds-bg-100) 90%, transparent);
-  --hero-scrim-soft: color-mix(in srgb, var(--ds-bg-100) 72%, transparent);
+  --hero-scrim-mid: color-mix(in srgb, var(--ds-bg-100) 42%, transparent);
+  --hero-scrim-top: color-mix(in srgb, var(--ds-bg-100) 14%, transparent);
+  --hero-scrim-base: color-mix(in srgb, var(--ds-bg-100) 78%, transparent);
+  /* 영상 자르는 세로 기준 — 얼굴이 있는 위쪽 (썸네일 · 영상 같은 값) */
+  --hero-focus-y: 0.35;
 
   position: relative;
   isolation: isolate;
   height: 240px;
   margin-bottom: 20px;
-  border: 1px solid var(--line);
+  /* 테두리 없음 — 영상이 꽉 차는 카드라, 테두리 선 + 안쪽 어두운 띠가 두 겹 테두리처럼 보였다 */
   border-radius: var(--r-12);
   background: var(--card);
   overflow: hidden;
+  /* 영상(iframe)은 따로 그려지는 층이라 overflow + border-radius 로는 둥근 모서리가 잘리지 않아
+     모서리에 네모난 영상이 밝게 비쳤다 → clip-path 로 배너 전체(영상 · 어둠 · 글자)를 같은 둥근 모양으로 자른다 */
+  clip-path: inset(0 round var(--r-12));
 }
 
 .heroMedia {
   position: absolute;
-  inset: 0;
+  /* 영상을 가장자리에서 1px 안으로 — 둥근 모서리의 부드러운 경계(안티에일리어싱)에서 영상 층과 어둠 층이 따로 반쯤 칠해지면
+     어둠이 덜 덮인 영상이 곡선을 따라 밝은 실선처럼 비친다. 가장 바깥 1px 은 어두운 바탕 + 어둠만 남긴다 */
+  inset: 1px;
   container-type: size;
   overflow: hidden;
+  clip-path: inset(0 round calc(var(--r-12) - 1px));
 }
 
 .heroSlide {
@@ -1349,21 +1359,29 @@
   animation: heroFade 0.5s ease both;
 }
 
-.heroThumb {
+/* 16:9 썸네일 · 영상을 배너에 꽉 채워 자른다 (cover). 배너가 아주 납작해(약 5.7 : 1) 영상 세로의 1/3 정도만 보이므로,
+   가운데(50%)가 아니라 위쪽(--hero-focus-y 0.35 = 35%)을 기준으로 잘라 얼굴 · 머리가 잘리지 않게 한다.
+   배너 세로 가운데 = 영상 세로 35% 지점 (PC 에서 보이는 범위 ≈ 영상 위 19% ~ 51% — 서 있는 사람 · 앉은 사람 얼굴 모두).
+   단, 영상이 배너를 벗어나지 않게 top 을 [배너 높이 − 영상 높이, 0] 사이로 묶는다 (모바일처럼 자를 여유가 적을 때).
+   썸네일도 object-position 대신 영상과 똑같이 놓아 두 그림이 같은 자리에서 바뀐다 */
+.heroThumb,
+.heroVideo {
+  --hero-vh: max(100cqh, 56.25cqw);
+  position: absolute;
+  left: 50%;
+  top: clamp(calc(100cqh - var(--hero-vh)), calc(50cqh - var(--hero-vh) * var(--hero-focus-y)), 0px);
+  width: max(100cqw, 177.78cqh);
+  height: var(--hero-vh);
+  transform: translateX(-50%);
   display: block;
-  width: 100%;
-  height: 100%;
+}
+
+/* 유튜브 hqdefault 썸네일은 4:3 (위아래 검은 띠) — 16:9 칸에 cover 로 채우면 띠가 정확히 잘린다 */
+.heroThumb {
   object-fit: cover;
 }
 
-/* 16:9 영상을 배너 높이에 맞춰 가운데가 보이게 자른다 (cover) */
 .heroVideo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(100cqw, 177.78cqh);
-  height: max(100cqh, 56.25cqw);
-  transform: translate(-50%, -50%);
   border: 0;
   pointer-events: none;
   opacity: 0;
@@ -1386,8 +1404,13 @@
   padding: 20px 200px 20px 24px;
   color: var(--text-strong);
   text-decoration: none;
-  background: linear-gradient(to top, var(--hero-scrim) 0%, var(--hero-scrim-soft) 38%, transparent 72%);
-  border-radius: inherit;
+  /* 아래(글자) → 위로 부드럽게 옅어지되 끝까지 살짝 어둡게 — 중간에서 뚝 끊기지 않게.
+     왼쪽(글자 쪽)은 한 겹 더. 모서리는 .hero 의 overflow 가 자르므로 반경을 따로 주지 않는다
+     (반경 12 를 그대로 받으면 테두리 1 안쪽 곡선과 어긋나 모서리에 밝은 틈 = 테두리가 두 겹처럼 보였다) */
+  /* 글자 뒤만 진하게, 가장자리 · 모서리는 덜 어둡게: 아래 78% → 위 14% 한 겹 + 글자 쪽(왼쪽 아래)만 타원으로 한 겹 더 */
+  background:
+    radial-gradient(70% 90% at 0% 100%, var(--hero-scrim-mid) 0%, transparent 100%),
+    linear-gradient(to top, var(--hero-scrim-base) 0%, var(--hero-scrim-mid) 40%, var(--hero-scrim-top) 100%);
 }
 
 .heroHit:focus-visible {
@@ -1399,14 +1422,8 @@
   position: absolute;
   top: 16px;
   left: 16px;
+  /* LIVE 배지만 — 다른 썸네일의 왼쪽 위 LIVE 와 같은 모양 (받침 알약 없음) */
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px 3px 3px;
-  border-radius: var(--r-pill);
-  background: var(--hero-scrim);
-  font: 600 12px/18px var(--font-sans);
-  color: var(--text-strong);
 }
 
 .heroText {
@@ -1430,17 +1447,51 @@
   color: var(--text-2);
 }
 
-.heroCta {
-  font: 600 13px/18px var(--font-sans);
-  color: var(--accent-text);
+/* 이동 표시 ↗ — 평소엔 숨기고, 마우스를 올리거나 키보드로 고르면 오른쪽 위에 (상세 재생 버튼과 같은 어두운 원) */
+.heroGo {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--media-scrim);
+  color: var(--on-media);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  pointer-events: none;
 }
 
-.heroHit:hover .heroCta {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.heroGo svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* 화살표 · 점 — 링크 밖 (눌러도 이동하지 않음) */
+.heroHit:hover .heroGo,
+.heroHit:focus-visible .heroGo {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroGo {
+    transition: none;
+  }
+}
+
+/* 화살표 · 점 — 링크 밖 (눌러도 이동하지 않음).
+   영상 플레이어(애플TV · 넷플릭스 · 유튜브)처럼: 큰 받침 알약 없이 화살표는 따로 떠 있는 반투명 어두운 원,
+   점은 작은 반투명 알약 안의 흰 점, 지금 영상은 넘어가기까지 남은 시간이 차오르는 막대 */
 .heroCtl {
   position: absolute;
   right: 16px;
@@ -1448,26 +1499,36 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--r-pill);
-  background: var(--hero-scrim);
+  gap: 6px;
+}
+
+.heroArrow,
+.heroDots {
+  background: var(--media-scrim);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--on-media);
 }
 
 .heroArrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--r-pill);
-  background: var(--elevated);
-  color: var(--text);
-  transition: background 0.15s;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition:
+    background 0.15s,
+    transform 0.15s;
 }
 
 .heroArrow:hover {
-  background: var(--card-hover);
+  background: var(--media-scrim-hover);
+  transform: scale(1.06);
+}
+
+.heroArrow:active {
+  transform: scale(0.96);
 }
 
 .heroArrow svg {
@@ -1483,31 +1544,43 @@
 .heroDots {
   display: flex;
   align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
 }
 
 .heroDot {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 28px;
+  width: 14px;
+  height: 32px;
+  transition: width 0.25s ease;
 }
 
+/* 점(바탕 막대) — 흰색 반투명 */
 .heroDot::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: var(--r-pill);
-  background: var(--text-3);
-  transition: width 0.2s, background 0.2s;
+  background: color-mix(in srgb, var(--on-media) 45%, transparent);
+  transition:
+    width 0.25s ease,
+    background 0.15s;
+}
+
+.heroDot:hover::before {
+  background: color-mix(in srgb, var(--on-media) 80%, transparent);
 }
 
 .heroDotOn {
-  width: 28px;
+  width: 34px;
 }
 
 .heroDotOn::before {
-  width: 18px;
+  width: 26px;
   background: var(--accent);
 }
 
@@ -1533,9 +1606,12 @@
   }
 
   .heroVideo,
-  .heroDot::before {
+  .heroDot,
+  .heroDot::before,
+  .heroArrow {
     transition: none;
   }
+
 }
 
 /* ───────── 엑셀 랭킹: 펀네이션 탭 ───────── */
@@ -1680,9 +1756,9 @@
   }
 
   .heroChannel,
-  .heroCta {
-    font-size: 12px;
-    line-height: 16px;
+  /* 모바일은 오른쪽 위에 컨트롤이 있고 마우스도 없어 이동 표시를 두지 않는다 */
+  .heroGo {
+    display: none;
   }
 
   .share {

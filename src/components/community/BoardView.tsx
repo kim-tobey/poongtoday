@@ -6,7 +6,7 @@ import { Segmented } from "@/components/ui";
 import { EmptyState, Icon } from "@/components/misc/parts";
 import ms from "@/components/misc/misc.module.css";
 import { COMMUNITY_RULES, type BoardData } from "@/data/community";
-import { BoardNav, Pager, PostLine, TableHead, TableRow, NoticeRow } from "./parts";
+import { BoardNav, ChartHead, ChartRow, Pager, TableHead, TableRow, NoticeRow } from "./parts";
 import styles from "./community.module.css";
 
 type Tab = "all" | "hot";
@@ -69,13 +69,12 @@ export default function BoardView({ data }: { data: BoardData }) {
           </Link>
         </EmptyState>
       ) : isLive ? (
-        <ol className={`${ms.card} ${styles.rows}`} style={{ paddingTop: 6, paddingBottom: 6 }}>
-          {view.map((p, i) => (
-            <li key={p.id}>
-              <PostLine post={p} rank={(page - 1) * size + i + 1} />
-            </li>
+        <ul className={styles.table} aria-label="실시간 인기글 목록">
+          <ChartHead />
+          {view.map((p) => (
+            <ChartRow key={p.id} post={p} />
           ))}
-        </ol>
+        </ul>
       ) : (
         <ul className={styles.table} aria-label={`${board.title} ${tab === "hot" ? "인기글" : "전체 글"} 목록`}>
           <TableHead />

@@ -128,7 +128,6 @@ export default function DonorRanking({ data, nav }: { data: Data; nav?: ReactNod
           remaining={rk.remaining}
           onMore={rk.loadMore}
         />
-        <p className={styles.caption}>후원자가 비공개로 전환하면 이름과 상세 링크가 숨겨져요.</p>
       </TabPanel>
     </div>
   );

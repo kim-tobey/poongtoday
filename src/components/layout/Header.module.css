@@ -510,6 +510,10 @@
   display: none;
 }
 
+.mobileSub {
+  display: none;
+}
+
 /*
  * 메뉴 7개 + 오른쪽 아이콘(검색 · 알림 · 설정 · 다크 · 프로필)이 한 줄에 들어가려면 약 1090px 이 필요하다.
  * 그보다 좁으면(태블릿 · 좁은 창) 겹치지 않게 모바일과 같은 구성(햄버거 + 아래 메뉴 띠)으로 바꾼다.
@@ -556,6 +560,47 @@
     font-weight: 600;
     color: var(--text-strong);
     border-bottom-color: var(--accent);
+  }
+
+  /* 하위 메뉴 칩 줄 — 높이 28 칩 · 지금 화면은 파랑 */
+  .mobileSub {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 28px;
+    border-bottom: 1px solid var(--ds-border-100);
+  }
+
+  .mobileSub::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobileSubItem {
+    height: 28px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    border-radius: var(--r-pill);
+    background: var(--elevated);
+    font: 500 12px/16px var(--font-sans);
+    letter-spacing: var(--tracking);
+    color: var(--text-2);
+    white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .mobileSubItem:hover {
+    color: var(--text-strong);
+  }
+
+  .mobileSubOn,
+  .mobileSubOn:hover {
+    font-weight: 700;
+    color: var(--on-accent);
+    background: var(--accent);
   }
 
   .mobileMenu {
@@ -628,6 +673,10 @@
 
   .mobileNav {
     padding: 0 16px;
+  }
+
+  .mobileSub {
+    padding: 10px 16px;
   }
 
   .mobileMenu {

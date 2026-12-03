@@ -150,8 +150,8 @@ export const PAGES: PageInfo[] = [
   {
     path: "/community",
     title: "커뮤니티",
-    desc: "모든 토픽에서 지금 많이 읽히는 글.",
-    sections: ["실시간 인기글", "게시판 11개 (SOOP, 유튜브, 치지직, 펀네이션, 엑셀, 스타, LOL, FC온, 게임, 유머, 스포츠)"],
+    desc: "기획서대로 따로 홈 없이 실시간 인기글 게시판(/community/live)을 보여 준다.",
+    sections: ["실시간 인기글 (= /community/live)"],
   },
   { path: "/community/:board", title: "게시판", desc: "토픽별 게시판.", sections: ["전체 · 인기글", "글 목록"], group: "커뮤니티" },
   { path: "/community/post/:id", title: "게시글", desc: "게시글 보기.", sections: ["본문 · 추천 · 비추천 · 공유 · 신고", "댓글", "이전 · 다음 글"], group: "커뮤니티" },
@@ -259,7 +259,7 @@ export const NAV: NavItem[] = [
     ],
   },
   { label: "엑셀 랭킹", href: "/excel" },
-  { label: "커뮤니티", href: "/community" },
+  { label: "커뮤니티", href: "/community/live", match: ["/community"] },
   { label: "포인트 상점", href: "/shop" },
   { label: "미니게임", href: "/minigame", badge: "BETA" },
 ];

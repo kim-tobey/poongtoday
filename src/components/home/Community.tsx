@@ -18,7 +18,7 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
           id="latest-title"
           title="커뮤니티 최신글"
           desc="토픽 구분 없이 가장 최근에 올라온 글 7개 · 공지 제외"
-          more={{ href: "/community", label: "커뮤니티 가기" }}
+          more={{ href: "/community/live", label: "커뮤니티 가기" }}
           className={styles.postHead}
         />
         <ul className={styles.postList}>
@@ -49,7 +49,7 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
           id="popular-title"
           title="커뮤니티 인기글"
           desc="오늘 함께 나누고 싶은 이야기"
-          more={{ href: "/community", label: "전체 보기" }}
+          more={{ href: "/community/live", label: "전체 보기" }}
           className={styles.postHead}
         />
         <ol className={styles.postList}>

@@ -252,18 +252,30 @@ const TOPIC_BY_LABEL = new Map(TOPIC_BOARDS.map((b) => [b.topic, b]));
 
 /** 기획서 미디어 표식 규칙 (글 id 해시) */
 function mediaOf(id: string): PostMedia {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  const h = idHash(id);
   if (h % 4 === 2) return "";
   return h % 11 === 0 || h % 11 === 5 ? "video" : "image";
+}
+
+/** 이미지 · 영상 표식이 붙은 글의 대표 그림 (목록 썸네일 · 본문 첫 그림) — 글 id 로 고른다 */
+const MEDIA_POOL = [
+  ...Array.from({ length: 5 }, (_, i) => `/images/post-img-${i + 1}.jpg`),
+  ...Array.from({ length: 17 }, (_, i) => `/images/live-${i + 1}.jpg`),
+];
+
+function idHash(id: string) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return h;
 }
 
 function makePost(id: string, head: PostHead, topicLabel: string, title: string, user: { nick: string; level: number }, n: Omit<Post, "id" | "topic" | "topicLabel" | "head" | "title" | "author" | "level" | "media" | "score" | "hot" | "body" | "images">, body: string[]): Post {
   const board = TOPIC_BY_LABEL.get(topicLabel)!;
   const extra = HOME_POST_EXTRA[title];
   if (extra) body = extra.body;
-  const images = extra?.images ?? [];
-  const media: PostMedia = images.length ? "image" : extra ? "" : mediaOf(id);
+  const media: PostMedia = extra ? (extra.images?.length ? "image" : "") : mediaOf(id);
+  // 이미지 · 영상 표식이 있으면 대표 그림이 하나는 있다 (실시간 인기글 썸네일)
+  const images = extra?.images ?? (media ? [MEDIA_POOL[idHash(id) % MEDIA_POOL.length]] : []);
   const score = n.up * 5 + n.comments * 3 + n.views / 20 + (media === "video" ? 20 : media === "image" ? 10 : 0);
   return { id, topic: board.key, topicLabel, head, title, author: user.nick, level: user.level, media, body, images, score, hot: score >= COMMUNITY_RULES.hotMin, ...n };
 }
@@ -341,23 +353,6 @@ export function getHotPosts(limit = COMMUNITY_RULES.hotTop): Post[] {
   return [...POSTS].sort(byScore).slice(0, limit);
 }
 
-export interface CommunityHome {
-  hot: Post[];
-  latest: Post[];
-  boards: { board: BoardInfo & { key: TopicKey }; count: number; latest: Post | undefined }[];
-}
-
-export async function getCommunityHome(): Promise<CommunityHome> {
-  return {
-    hot: getHotPosts(10),
-    latest: getLatestPosts(10),
-    boards: TOPIC_BOARDS.map((board) => {
-      const list = POSTS.filter((p) => p.topic === board.key);
-      return { board, count: list.length, latest: list[0] };
-    }),
-  };
-}
-
 export interface BoardData {
   board: BoardInfo;
   /** 전체 (최신순) — live 게시판은 비어 있다 */
@@ -419,5 +414,5 @@ export function postPath(id: string) {
 /** 제목으로 글 주소 찾기 (홈 최신글 · 인기글 링크용) */
 export function postPathByTitle(title: string) {
   const post = POSTS.find((x) => x.title === title);
-  return post ? postPath(post.id) : "/community";
+  return post ? postPath(post.id) : "/community/live";
 }

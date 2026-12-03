@@ -218,7 +218,7 @@ export default function WriteForm() {
           <button type="submit" className={`${ms.btn} ${ms.btnPrimary} ${ms.btnLg}`}>
             등록
           </button>
-          <Link href={board ? `/community/${board}` : "/community"} className={`${ms.btn} ${ms.btnLg}`}>
+          <Link href={board ? `/community/${board}` : "/community/live"} className={`${ms.btn} ${ms.btnLg}`}>
             취소
           </Link>
         </div>

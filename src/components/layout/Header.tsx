@@ -263,6 +263,29 @@ export default function Header() {
           );
         })}
       </nav>
+      {/* 좁은 화면: 지금 메뉴에 하위 화면이 있으면 (SOOP · 펀네이션 데이터) 아래 한 줄에 칩으로 보여 준다 */}
+      {(() => {
+        const group = NAV.find((item) => item.children && navActive(pathname, item));
+        if (!group) return null;
+        return (
+          <nav className={styles.mobileSub} aria-label={`${group.label} 하위 메뉴`}>
+            {group.children!.map((c) => {
+              const on = pathname === c.href;
+              return (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  className={on ? `${styles.mobileSubItem} ${styles.mobileSubOn}` : styles.mobileSubItem}
+                  aria-current={on ? "page" : undefined}
+                >
+                  {c.label}
+                  {c.badge ? <NavBadge text={c.badge} /> : null}
+                </Link>
+              );
+            })}
+          </nav>
+        );
+      })()}
     </header>
   );
 }
