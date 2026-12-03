@@ -55,6 +55,7 @@ export function RankingTable<R extends { id: string }>({
   remaining,
   onMore,
   renderMobileExtra,
+  podium = false,
 }: {
   caption: string;
   rows: Ranked<R>[];
@@ -71,7 +72,10 @@ export function RankingTable<R extends { id: string }>({
   onMore: () => void;
   /** 모바일 목록 오른쪽 값 아래 덧붙임 (변동 등) */
   renderMobileExtra?: (row: Ranked<R>) => ReactNode;
+  /** 1 · 2 · 3위 줄을 크게 (금 · 은 · 동 띠 + 왼쪽 선 + 큰 글자) — 미션 랭킹 */
+  podium?: boolean;
 }) {
+  const top = (rank: number) => (podium && rank <= 3 ? `${styles.podium} ${styles[`podium${rank}`]}` : undefined);
   const sortable = columns.filter((c) => c.sortable !== false);
   const active = sortable.find((c) => c.key === sortKey) ?? sortable[0] ?? columns[0];
   const minWidth = 64 + (identityWidthMin ?? 180) + columns.reduce((s, c) => s + c.width, 0) + (trailing?.width ?? 0) + 36;
@@ -140,7 +144,7 @@ export function RankingTable<R extends { id: string }>({
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} className={top(r.rank)}>
                   <td>
                     <Rank rank={r.rank} />
                   </td>
@@ -191,7 +195,7 @@ export function RankingTable<R extends { id: string }>({
         <div className={styles.listCard}>
           <ol className={styles.list} aria-label={caption}>
             {rows.map((r) => (
-              <li key={r.id} className={styles.listRow}>
+              <li key={r.id} className={top(r.rank) ? `${styles.listRow} ${top(r.rank)}` : styles.listRow}>
                 <span className={styles.listRank}>
                   <Rank rank={r.rank} />
                 </span>

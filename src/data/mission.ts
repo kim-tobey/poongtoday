@@ -54,6 +54,7 @@ const EXTRA_CHALLENGE = ["노래 50곡 릴레이", "밤샘 방송 3일차", "게
 const EXTRA_BATTLE = ["1:1 피지컬 대결", "크루 퀴즈 대결", "먹방 스피드 대결", "댄스 배틀 결승", "랜덤 게임 맞대결", "엑셀 팀 대항전", "노래방 점수 대결", "스타 3판 2선승"];
 const POOL = Object.values(S);
 
+
 const pad = (n: number) => String(n).padStart(2, "0");
 const when = (i: number, salt: number) => `10.${pad(10 + Math.floor(hash(i, salt) * 12))} ${pad(Math.floor(hash(i, salt + 1) * 24))}:${pad(Math.floor(hash(i, salt + 2) * 6) * 10)}`;
 

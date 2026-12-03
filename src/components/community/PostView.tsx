@@ -250,7 +250,7 @@ export default function PostView({ data }: { data: PostData }) {
         ))}
       </ul>
       <div className={styles.listBtnRow}>
-        <Link href={`/community/${post.topic}`} className={ms.btn}>
+        <Link href={`/community/${post.topic}`} className={styles.listBtn}>
           목록으로
         </Link>
       </div>

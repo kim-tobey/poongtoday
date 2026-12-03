@@ -2,6 +2,7 @@
 
 import { Fragment, useMemo, useState } from "react";
 import Link from "@/components/ui/AppLink";
+import { BattleIcon, ChallengeIcon } from "@/components/ui/StatIcons";
 import type { MissionKind, MissionRanking as Data, MissionRow } from "@/data/mission";
 import { hashKey, historyFactor } from "@/data/rand";
 import type { Period } from "@/data/types";
@@ -9,7 +10,7 @@ import { fmt } from "@/lib/format";
 import { Chips, FilterBar, FilterGroup } from "./CategoryFilter";
 import { RankingHead, TabPanel } from "./RankingHead";
 import { RankingTable, type RankColumn } from "./RankingTable";
-import { Caption, NameLink, Tag, TopCards } from "./parts";
+import { Caption, NameLink } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { PERIOD_OPTIONS, useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -44,6 +45,11 @@ function Streamers({ row }: { row: MissionRow }) {
   );
 }
 
+/** 미션 종류 아이콘 (비크레핑 미션 목록 참고: 도전 = 깃발 · 대결 = 칼) */
+function KindIcon({ kind }: { kind: MissionKind }) {
+  return kind === "battle" ? <BattleIcon /> : <ChallengeIcon />;
+}
+
 export default function MissionRanking({ data }: { data: Data }) {
   const [kind, setKind] = useState<MissionKind>("challenge");
   const pt = usePeriodTabs({ modes: MODES, periods: PERIOD_OPTIONS, defaultPeriod: "today" });
@@ -76,24 +82,18 @@ export default function MissionRanking({ data }: { data: Data }) {
     return live ? [gift, start] : [gift, status, start, end];
   }, [live]);
 
-  const tops = rk.ranked.slice(0, 3).map((m) => ({
-    title: `${m.rank}위`,
-    period: pt.periodText,
-    rank: m.rank,
-    avatar: null,
-    name: m.name,
-    sub: m.streamers.join(" vs "),
-    value: fmt(m.value),
-    unit: "개",
-  }));
-
+  /* 목록: 프로필 사진 대신 미션 종류 아이콘(도전 = 깃발 · 대결 = 엇갈린 칼) + 미션 이름 + 진행 방송인. 상태는 표의 "상태" 칸에만 */
   const identity = (r: Ranked<Row>) => (
-    <div className={styles.identityText}>
-      <div className={styles.nameLine}>
-        <NameLink href="/mission/m1">{r.name}</NameLink>
-        <Tag>{r.status === "live" ? "진행 중" : "완료"}</Tag>
+    <div className={styles.identity}>
+      <span className={styles.kindIcon} title={r.kind === "battle" ? "대결 미션" : "도전 미션"}>
+        <KindIcon kind={r.kind} />
+      </span>
+      <div className={styles.identityText}>
+        <div className={styles.nameLine}>
+          <NameLink href="/mission/m1">{r.name}</NameLink>
+        </div>
+        <Streamers row={r} />
       </div>
-      <Streamers row={r} />
     </div>
   );
 
@@ -111,8 +111,6 @@ export default function MissionRanking({ data }: { data: Data }) {
           </FilterGroup>
         </FilterBar>
 
-        <TopCards items={tops} label={`${pt.periodText} ${kindLabel} 1~3위`} />
-
         {live ? <Caption>실시간 · {data.updatedAt} · 진행 중인 미션만 보여 줘요.</Caption> : null}
 
         <RankingTable<Row>
@@ -126,6 +124,7 @@ export default function MissionRanking({ data }: { data: Data }) {
           identityWidthMin={260}
           renderIdentity={identity}
           renderMobileIdentity={identity}
+          podium
           remaining={rk.remaining}
           onMore={rk.loadMore}
         />

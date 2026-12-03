@@ -155,6 +155,10 @@
   --live: var(--ds-live);
   --gold: var(--ds-warning);
   --gold-text: var(--ds-warning); /* 노란 태그 글자 — 라이트에서는 진하게 */
+  /* 순위 1 · 2 · 3위 금 · 은 · 동 (표 상위 3줄 강조 띠 · 선) */
+  --medal-1: #f2b630;
+  --medal-2: #a4b4c6;
+  --medal-3: #cf8550;
   --track: var(--ds-border-200);
   --tag: var(--ds-border-400); /* Tag 배경 #31354F */
 

@@ -316,3 +316,37 @@ export function CrownIcon() {
     </svg>
   );
 }
+
+/* ───── SOOP 미션 종류 아이콘 — 같은 스타일: 꽉 찬 모양 + 위아래 그라데이션 하나 ───── */
+
+/** 도전 미션 — 보라 깃발 (깃대 + 휘날리는 깃발) */
+export function ChallengeIcon() {
+  const id = `hf${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#c79bff" to="#7a46dc" />
+      <rect x="3.6" y="2" width="2.6" height="20" rx="1.3" fill={`url(#${id})`} />
+      <path
+        d="M7.6 3.6c2.9-1.5 5.5 1.3 8.5.3 1.7-.6 3.3-.5 4.9.4v9.8c-1.6-.9-3.2-1-4.9-.4-3 1-5.6-1.8-8.5-.3z"
+        fill={`url(#${id})`}
+      />
+    </svg>
+  );
+}
+
+/** 대결 미션 — 빨간 권투 장갑(옆모습). 깃발처럼 꽉 찬 모양 + 위아래 그라데이션 하나.
+ *  엄지는 주먹 앞 아래로 이어진 한 덩어리 실루엣, 짧은 주름 선(한 단계 진한 빨강)만 그어 나눈다. 아래 손목 띠 */
+export function BattleIcon() {
+  const id = `hg${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#ff8f7e" to="#e23d3d" />
+      <path
+        d="M11.2 2.2h4.2c3.1 0 5.6 2.5 5.6 5.6v3.8c0 2.6-2.1 4.6-4.6 4.6H9.9C6.1 16.2 3 13.5 3 10.4c0-1.8 1.4-3.2 3.2-3.2h1.2V6c0-2.1 1.7-3.8 3.8-3.8z"
+        fill={`url(#${id})`}
+      />
+      <path d="M7.5 7.4c-.1 2.5 1.5 4.3 4 4.6" fill="none" stroke="#b92b2e" strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="8.4" y="17.6" width="11" height="4.4" rx="1.4" fill={`url(#${id})`} />
+    </svg>
+  );
+}

@@ -184,6 +184,23 @@
   flex: none;
 }
 
+/* 미션 랭킹 목록의 미션 종류 아이콘 칸 — 상점 포인트 미션 아이콘과 같은 상자 (40 · 반경 10 · 아이콘 22) */
+.kindIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-10);
+  background: var(--card-hover);
+}
+
+.kindIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+
 .topInfo {
   flex: 1;
   min-width: 0;
@@ -374,6 +391,65 @@
 
 .table tbody tr:hover {
   background: var(--card-hover);
+}
+
+/*
+ * 1 · 2 · 3위 줄 크게 (podium) — 리더보드 표에서 흔히 쓰는 방식: 금 · 은 · 동 옅은 띠(왼쪽 → 오른쪽으로 사라짐)
+ * + 왼쪽 3px 선 + 줄 높이 · 아이콘 · 이름 · 숫자 한 단계 크게. 4위부터는 그대로
+ */
+.podium1 {
+  --medal: var(--medal-1);
+}
+
+.podium2 {
+  --medal: var(--medal-2);
+}
+
+.podium3 {
+  --medal: var(--medal-3);
+}
+
+.table tbody tr.podium,
+.listRow.podium {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--medal) 16%, transparent), transparent 60%);
+}
+
+.table tbody tr.podium:hover {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--medal) 22%, transparent), transparent 60%),
+    var(--card-hover);
+}
+
+.table .podium td {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.table .podium td:first-child,
+.listRow.podium {
+  box-shadow: inset 3px 0 0 var(--medal);
+}
+
+.podium .kindIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-12);
+}
+
+.podium .kindIcon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.podium .name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.table .podium .f_main {
+  font-size: 17px;
+  color: var(--text-strong);
 }
 
 .table .num {
@@ -569,15 +645,15 @@
 /* 한 줄 글처럼 그려 "더보기"와 "+50위"의 글자 바닥선을 맞춘다 (flex 가운데 맞춤이면 작은 글씨가 떠 보임) */
 .more {
   display: inline-block;
-  min-width: 160px;
-  height: 40px;
-  padding: 0 20px;
+  min-width: 112px;
+  height: 44px;
+  padding: 0 24px;
   text-align: center;
   white-space: nowrap;
   border-radius: var(--r-8);
   background: var(--accent);
   color: var(--on-accent);
-  font: 700 15px/41px var(--font-sans), sans-serif; /* 줄 높이 41 — "더보기" 글자 가운데가 버튼 가운데(20)에 오게 */
+  font: 700 15px/45px var(--font-sans), sans-serif; /* 줄 높이 45 — "더보기" 글자 가운데가 버튼 가운데(22)에 오게 (높이 + 1) */
   transition: background 0.12s;
 }
 

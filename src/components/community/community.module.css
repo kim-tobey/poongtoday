@@ -647,6 +647,25 @@ a.nearRow:hover .postTitle {
   margin-top: 16px;
 }
 
+/* 글 아래 "목록으로" — 랭킹 표 아래 "더보기"(.more)와 같은 버튼: 높이 44 · 좌우 24 · 최소 폭 112 · 반경 8 · 파랑 · 15 Bold */
+.listBtn {
+  display: inline-block;
+  min-width: 112px;
+  height: 44px;
+  padding: 0 24px;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: var(--r-8);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 15px/45px var(--font-sans), sans-serif;
+  transition: background 0.12s;
+}
+
+.listBtn:hover {
+  background: var(--accent-hover);
+}
+
 /* ───────── 글쓰기 ───────── */
 
 .writeCard {
