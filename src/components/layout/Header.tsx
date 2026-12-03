@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/ui/AppLink";
-import { usePathname } from "next/navigation";
+import { useRoutePath } from "@/lib/useRoutePath";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/ui/Logo";
 import { ACCOUNT_MENU, DUMMY_USER, NAV, navActive, type NavItem } from "@/lib/sitemap";
@@ -19,7 +19,7 @@ function NavBadge({ text }: { text: string }) {
 /** 하위 메뉴가 있는 상단 메뉴 — 마우스를 올리거나 누르면 펼쳐진다 */
 function NavGroup({ item, active }: { item: NavItem; active: boolean }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useRoutePath();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -79,7 +79,7 @@ function NavGroup({ item, active }: { item: NavItem; active: boolean }) {
 /** 오른쪽 위 계정 메뉴 (더미 로그인 상태): 칭호 아이콘 + 등급 · 닉네임 */
 function AccountMenu() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useRoutePath();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -140,7 +140,7 @@ function AccountMenu() {
 
 
 export default function Header() {
-  const pathname = usePathname();
+  const pathname = useRoutePath();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => setMenuOpen(false), [pathname]);
