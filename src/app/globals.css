@@ -169,6 +169,12 @@
   --chart-cum-fill: rgba(247, 223, 78, 0.12);
   --chart-view: var(--ds-primary);
   --chart-live: var(--ds-text-300);
+  --chart-battle-top: #c86ae0; /* 대결 미션 막대 (Tertial 보라 그라데이션) */
+  --chart-battle-bottom: #8a22b0;
+  --rate-fail-top: #ff8a7a; /* 성공률 원 그래프 실패 (--down 계열 그라데이션) */
+  --rate-fail-bottom: #e8323a;
+  --rate-live-top: #7fe8a8; /* 성공률 원 그래프 진행 중 (--up 계열 그라데이션) */
+  --rate-live-bottom: #22b866;
   --soop-bar-top: #01b1fb; /* Brand/Gradation */
   --soop-bar-bottom: #016bff;
 

@@ -225,8 +225,10 @@ export interface GraphSeries {
   values: number[];
   /** 처음에 켜져 있는지 */
   on: boolean;
-  /** CSS 색 (토큰) */
+  /** CSS 색 (토큰) — 막대는 그라데이션 위쪽 색 */
   color: string;
+  /** 막대 그라데이션 아래쪽 색 (없으면 한 색) */
+  color2?: string;
   unit: string;
 }
 

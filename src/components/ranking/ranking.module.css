@@ -327,6 +327,18 @@
   background: var(--accent);
 }
 
+/* 칩 이름 뒤 건수 — 같은 글자색을 옅게 (선택된 칩은 흰 글자의 옅은 색) */
+.chipCount {
+  margin-left: 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.chipActive .chipCount {
+  opacity: 0.8;
+}
+
 /* 검색바는 공통 SearchInput(높이 36 · pill) 모양 그대로, 폭만 정한다 */
 .filter .search {
   width: 220px;
@@ -878,10 +890,11 @@
   cursor: default;
 }
 
+/* 좌우 화살표(28) 높이에 맞춰 15 · 줄 높이 28 */
 .histLabel {
-  min-width: 96px;
+  min-width: 108px;
   text-align: center;
-  font: 600 13px/20px var(--font-sans);
+  font: 700 15px/28px var(--font-sans);
   color: var(--text-strong);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

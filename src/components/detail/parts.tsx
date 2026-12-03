@@ -153,9 +153,24 @@ export function NoticeBadge({ children }: { children: ReactNode }) {
   return <span className={`${rs.tag} ${styles.badgeNotice}`}>{children}</span>;
 }
 
-/** 상태 태그: 성공 · 실패 · 진행 중 · 완료 */
+/** 상태 라벨: 성공(파랑 체크) · 실패(빨강 X) · 진행 중(초록 점) · 완료(회색 체크) — 미션 랭킹 상태 칸과 같은 모양 */
 export function StatusTag({ status, children }: { status: "ok" | "fail" | "live" | "end"; children: ReactNode }) {
-  return <span className={`${rs.tag} ${styles[`status_${status}`]}`}>{children}</span>;
+  return (
+    <span className={`${styles.statusTag} ${styles[`status_${status}`]}`}>
+      {status === "live" ? (
+        <span className={styles.statusDot} aria-hidden="true" />
+      ) : status === "fail" ? (
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3.4 3.4l5.2 5.2M8.6 3.4 3.4 8.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.6 6.3 5 8.6l4.4-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+      {children}
+    </span>
+  );
 }
 
 /* ───────── 탭 (주소는 그대로, 화면 안 상태) ───────── */

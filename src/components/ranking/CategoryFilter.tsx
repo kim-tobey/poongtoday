@@ -61,10 +61,13 @@ export function Chips<T extends string>({
   options,
   value,
   onChange,
+  counts,
 }: {
   options: readonly (T | { value: T; label: string })[];
   value: T;
   onChange: (v: T) => void;
+  /** 칩 이름 뒤에 붙는 건수 (있는 칩만) */
+  counts?: Partial<Record<T, number>>;
 }) {
   return (
     <>
@@ -80,6 +83,7 @@ export function Chips<T extends string>({
             onClick={() => onChange(v)}
           >
             {label}
+            {counts && counts[v] != null ? <span className={styles.chipCount}>{counts[v]}</span> : null}
           </button>
         );
       })}

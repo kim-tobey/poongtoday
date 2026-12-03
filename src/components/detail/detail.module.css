@@ -189,6 +189,19 @@
 }
 
 /* 태그(즐겨찾기 수) 앞 하트 12px */
+/* 머리 알약 "라벨 값" — 라벨은 연한 보통 굵기, 값은 진한 굵은 글자 (인스타그램 "게시물 120" 방식) */
+.tagLabel {
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.tagValue {
+  margin-left: 5px;
+  color: var(--text-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .tagIcon {
   display: inline-flex;
   flex: none;
@@ -397,7 +410,29 @@
   color: var(--accent-text);
 }
 
-/* ───────── 상태 태그 (성공 · 실패 · 진행 중 / 진행 중 · 완료) ───────── */
+/* ───────── 상태 라벨 (성공 · 실패 · 진행 중 · 완료) ─────────
+   미션 랭킹 상태 칸과 같은 규칙: 높이 22 알약 · 앞에 아이콘 · 11 Bold
+   진행 중 = 초록 점(퍼지는 고리) · 성공 = 파랑 체크 · 실패 = 빨강 X · 완료 = 회색 체크 */
+
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px 0 8px;
+  border-radius: var(--r-pill);
+  font: 700 11px/1 var(--font-sans), sans-serif;
+  letter-spacing: var(--tracking);
+  white-space: nowrap;
+  vertical-align: middle;
+  flex: none;
+}
+
+.statusTag svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
 
 .status_ok {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -410,13 +445,48 @@
 }
 
 .status_live {
-  background: color-mix(in srgb, var(--gold) 18%, transparent);
-  color: var(--gold-text);
+  background: color-mix(in srgb, var(--up) 14%, transparent);
+  color: var(--up);
 }
 
 .status_end {
-  background: var(--elevated);
+  background: var(--tag);
   color: var(--text-2);
+}
+
+.statusDot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--up);
+}
+
+.statusDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--up);
+  animation: statusPulse 1.6s ease-out infinite;
+}
+
+@keyframes statusPulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot::after {
+    animation: none;
+  }
 }
 
 /* ───────── 미션 목록 (방송국 미션 탭) ───────── */
@@ -438,6 +508,11 @@
   gap: 12px;
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
+}
+
+/* 상태 라벨은 칸(64)을 채우지 않고 글자만큼 — 미션 랭킹 상태 칸처럼 가운데 */
+.missionItem > .statusTag {
+  justify-self: center;
 }
 
 .missionItem:last-child {
@@ -488,10 +563,32 @@
   font-variant-numeric: tabular-nums;
 }
 
-.count {
-  font: 500 12px/16px var(--font-sans);
-  color: var(--text-3);
-  white-space: nowrap;
+/* 미션 목록 금액 — 라벨 · 아이콘 · 숫자를 한 줄로 */
+.amountRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 정산 · 모금 — 상태 라벨과 같은 알약(높이 22 · 11 Bold), 색은 상태와 겹치지 않게 회색 */
+.amountRow small {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin-right: 4px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--tag);
+  color: var(--text-2);
+  font: 700 11px/1 var(--font-sans), sans-serif;
+  letter-spacing: var(--tracking);
+}
+
+.amountIcon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  object-fit: contain;
 }
 
 /* ───────── 참여 방송국 (미션 상세) ───────── */
@@ -1092,6 +1189,20 @@ button.bcItem:focus-visible {
   background: var(--line-strong);
 }
 
+/* 바깥 방송국 가기 — 머리의 주 동작이라 파란 버튼 */
+.actionPrimary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.actionPrimary:hover {
+  background: var(--accent-hover);
+}
+
+.actionPrimary:active {
+  background: var(--accent-pressed);
+}
+
 .actionOn,
 .actionOn:hover {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -1440,5 +1551,111 @@ button.bcItem:focus-visible {
     font-size: 16px;
     line-height: 22px;
     white-space: normal;
+  }
+}
+
+/* ───────── 성공률 원 그래프 (방송국 미션 탭 요약 칸) ─────────
+   도넛 64(칸 오른쪽 세로 가운데) · 두께 7 · 조각 사이 2(끝은 곧게) · 12시부터 시계 방향 · 조각마다 위 밝음 → 아래 진함 그라데이션(미션 추이 막대와 같은 결) · 바탕 고리 `--card-hover`
+   색은 상태 라벨과 같은 뜻(성공 파랑 · 실패 빨강 · 진행 중 초록), 숫자 아래에 색 점 범례 한 줄 */
+/* 도넛은 칸 오른쪽 세로 가운데, 범례는 숫자 아래 한 줄 — 다른 요약 칸과 높이가 같다 */
+dl > div:has(.rate) {
+  position: relative;
+  padding-right: 92px;
+}
+
+.rate {
+  display: block;
+}
+
+.donut {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 64px;
+  height: 64px;
+  margin-top: -32px;
+}
+
+.donutTrack,
+.donutArc {
+  fill: none;
+  stroke-width: 7;
+}
+
+.donutTrack {
+  stroke: var(--card-hover);
+}
+
+.donutArc {
+  stroke-linecap: butt;
+}
+
+.rateItem i.rateOk {
+  background: linear-gradient(180deg, var(--soop-bar-top), var(--soop-bar-bottom));
+}
+
+.rateItem i.rateFail {
+  background: linear-gradient(180deg, var(--rate-fail-top), var(--rate-fail-bottom));
+}
+
+.rateItem i.rateLive {
+  background: linear-gradient(180deg, var(--rate-live-top), var(--rate-live-bottom));
+}
+
+.rateLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.rateItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.rateItem i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.rateItem b {
+  color: var(--text-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 계열 그래프 선의 값 점 — 카드 바탕 테두리로 막대 위에서도 보이게 */
+.linePoint {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--card);
+  pointer-events: none;
+}
+
+/* 그래프 아래 라벨 — 칸마다 하나일 때 칸 가운데 (막대 · 선 점과 맞춤) */
+.xLabelsSlots {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  text-align: center;
+}
+
+.xLabelsSlots > span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* 좁은 화면에서 건너뛰는 라벨은 자리를 비워 둔다 (칸 위치가 밀리지 않게) */
+@media (max-width: 767px) {
+  .xLabelsSlots > span:nth-child(even) {
+    visibility: hidden;
   }
 }

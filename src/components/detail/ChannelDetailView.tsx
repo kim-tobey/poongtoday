@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/AppLink";
 import { LiveBadge, Segmented, TopicLabel } from "@/components/ui";
@@ -24,7 +24,6 @@ import {
 } from "@/data/detail";
 import { fmt } from "@/lib/format";
 import {
-  BackLink,
   DataTable,
   DetailPage,
   DetailTabs,
@@ -76,6 +75,18 @@ const MS_LABEL: Record<StationMissionStatus, string> = {
 const MS_STEP = 10;
 
 /** 스트리머(SOOP 방송국) · 유튜브 채널 상세 — 기획서의 같은 화면(channel)을 플랫폼 글자만 바꿔 쓴다 */
+/** 머리 알약 글자 — "라벨 값" 을 위계로 나눈다: 라벨(후원 · 즐겨찾기 · 구독자)은 연하게, 값은 진하고 굵게 */
+function BadgeText({ text }: { text: string }) {
+  const m = /^(후원|즐겨찾기|구독자) (.+)$/.exec(text);
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      <span className={styles.tagLabel}>{m[1]}</span>
+      <span className={styles.tagValue}>{m[2]}</span>
+    </>
+  );
+}
+
 export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
   const soop = data.platform === "soop";
   const word = soop
@@ -103,21 +114,12 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
 
   return (
     <DetailPage>
-      {soop ? (
-        <BackLink href="/soop/broadcast" label="SOOP 방송 랭킹" />
-      ) : (
-        <BackLink href="/youtube/channel" label="유튜브 채널 랭킹" />
-      )}
       <ProfileHeader
         avatar={{ src: data.avatar, live: data.live }}
         name={data.name}
-        handle={
-          <>
-            @{data.handle}
-            {/* 플랫폼 표기 — 홈 HOT 라이브 · 커뮤니티와 같은 플랫폼 라벨 */}
-            <TopicLabel label={soop ? "SOOP" : "YouTube"} />
-          </>
-        }
+        /* 플랫폼 표기 — 홈 HOT 라이브처럼 이름 바로 옆 (이름 → 플랫폼) */
+        nameExtra={<TopicLabel label={soop ? "SOOP" : "YouTube"} />}
+        handle={<>@{data.handle}</>}
         badges={data.badges.map((x) => (
           <Tag key={x}>
             {x.startsWith("즐겨찾기") ? (
@@ -129,7 +131,7 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
                 <CrownIcon />
               </span>
             ) : null}
-            {x}
+            <BadgeText text={x} />
           </Tag>
         ))}
         actions={
@@ -146,7 +148,7 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
               {fav ? `${favLabel} 중` : favLabel}
             </button>
             <a
-              className={styles.actionBtn}
+              className={`${styles.actionBtn} ${styles.actionPrimary}`}
               href={data.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -673,6 +675,66 @@ function Heatmap({ month, name }: { month: RecordMonth; name: string }) {
 /* ───────── 미션 (도전 + 대결) ───────── */
 
 /** 최근 6개월 미션 추이 — 도전 · 대결 수(막대) + 성공 수(선) */
+/** 성공률 칸 — 성공 · 실패 · 진행 중 원 그래프(도넛) + 색 점 범례 */
+function RateBar({ rows }: { rows: { status: StationMissionStatus }[] }) {
+  const n = (st: StationMissionStatus) => rows.filter((x) => x.status === st).length;
+  const uid = useId().replace(/:/g, "");
+  // 미션 추이 막대처럼 위(밝음) → 아래(진함) 그라데이션
+  const parts = [
+    { key: "ok", label: "성공", v: n("ok"), cls: styles.rateOk, top: "var(--soop-bar-top)", bottom: "var(--soop-bar-bottom)" },
+    { key: "fail", label: "실패", v: n("fail"), cls: styles.rateFail, top: "var(--rate-fail-top)", bottom: "var(--rate-fail-bottom)" },
+    { key: "live", label: "진행 중", v: n("live"), cls: styles.rateLive, top: "var(--rate-live-top)", bottom: "var(--rate-live-bottom)" },
+  ];
+  const total = parts.reduce((a, p) => a + p.v, 0);
+  // 둘레 100 으로 맞춘 원 — 조각 사이 2 를 비우고(끝은 곧게) 12시부터 시계 방향
+  const R = 15.915;
+  const shown = parts.filter((p) => p.v > 0);
+  const gap = shown.length > 1 ? 2 : 0;
+  let at = 0;
+  const arcs = shown.map((p) => {
+    const len = (p.v / Math.max(1, total)) * 100;
+    const arc = { ...p, dash: `${Math.max(0.5, len - gap)} ${100 - Math.max(0.5, len - gap)}`, offset: 25 - at };
+    at += len;
+    return arc;
+  });
+  return (
+    <span className={styles.rate}>
+      <svg className={styles.donut} viewBox="0 0 40 40" role="img" aria-label={parts.map((p) => `${p.label} ${p.v}`).join(" ")}>
+        <defs>
+          {parts.map((p) => (
+            <linearGradient key={p.key} id={`${uid}${p.key}`} x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" style={{ stopColor: p.top }} />
+              <stop offset="100%" style={{ stopColor: p.bottom }} />
+            </linearGradient>
+          ))}
+        </defs>
+        <circle cx="20" cy="20" r={R} className={styles.donutTrack} />
+        {arcs.map((a) => (
+          <circle
+            key={a.key}
+            cx="20"
+            cy="20"
+            r={R}
+            className={styles.donutArc}
+            stroke={`url(#${uid}${a.key})`}
+            strokeDasharray={a.dash}
+            strokeDashoffset={a.offset}
+          />
+        ))}
+      </svg>
+      <span className={styles.rateLegend}>
+        {parts.map((p) => (
+          <span key={p.key} className={styles.rateItem}>
+            <i className={p.cls} aria-hidden="true" />
+            {p.label}
+            <b>{p.v}</b>
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 function MissionTrend({
   months,
   name,
@@ -689,7 +751,8 @@ function MissionTrend({
       type: "bar",
       values: count((x) => x.kind === "challenge"),
       on: true,
-      color: "var(--ds-primary)",
+      color: "var(--soop-bar-top)",
+      color2: "var(--soop-bar-bottom)",
       unit: "개",
     },
     {
@@ -697,7 +760,8 @@ function MissionTrend({
       type: "bar",
       values: count((x) => x.kind === "battle"),
       on: true,
-      color: "var(--ds-tertial)",
+      color: "var(--chart-battle-top)",
+      color2: "var(--chart-battle-bottom)",
       unit: "개",
     },
     {
@@ -734,6 +798,14 @@ function MissionTab({ data }: { data: ChannelDetail }) {
       (kind === "all" || x.kind === kind) &&
       (result === "all" || x.status === result),
   );
+  // 결과 칩마다 건수 — 지금 미션 종류 안에서 센다
+  const byKind = m.rows.filter((x) => kind === "all" || x.kind === kind);
+  const resultCounts = {
+    all: byKind.length,
+    ok: byKind.filter((x) => x.status === "ok").length,
+    fail: byKind.filter((x) => x.status === "fail").length,
+    live: byKind.filter((x) => x.status === "live").length,
+  };
   const rows = list.slice(0, shown);
   const reset = () => setShown(MS_STEP);
 
@@ -749,7 +821,12 @@ function MissionTab({ data }: { data: ChannelDetail }) {
         />
         <span className={rs.caption}>{data.updatedAt}</span>
       </Toolbar>
-      <Kpis items={m.summary} label={`${m.label} 미션 요약`} />
+      <Kpis
+        items={m.summary.map((k) =>
+          k.label === "성공률" ? { ...k, sub: <RateBar rows={m.rows} /> } : k,
+        )}
+        label={`${m.label} 미션 요약`}
+      />
       <MissionTrend months={months} name={data.name} />
       <FilterBar>
         <FilterGroup id="ms-kind-label" label="미션 종류">
@@ -765,6 +842,7 @@ function MissionTab({ data }: { data: ChannelDetail }) {
         <FilterGroup id="ms-result-label" label="결과">
           <Chips
             options={MS_RESULT}
+            counts={resultCounts}
             value={result}
             onChange={(v) => {
               setResult(v);
@@ -772,7 +850,6 @@ function MissionTab({ data }: { data: ChannelDetail }) {
             }}
           />
         </FilterGroup>
-        <span className={styles.count}>{list.length}건</span>
       </FilterBar>
       {list.length ? (
         <div>
@@ -798,8 +875,10 @@ function MissionTab({ data }: { data: ChannelDetail }) {
                     <span>· {x.date}</span>
                   </div>
                 </div>
-                <div className={styles.amount}>
+                {/* 한 줄: 정산/모금 라벨 · 별풍선 아이콘 · 개수 */}
+                <div className={`${styles.amount} ${styles.amountRow}`}>
                   <small>{x.status === "ok" ? "정산" : "모금"}</small>
+                  <Image className={styles.amountIcon} src="/images/ic-star-balloon.png" alt="" width={16} height={16} />
                   <b>{fmt(x.gifts)}개</b>
                 </div>
               </li>
