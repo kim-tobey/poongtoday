@@ -18,6 +18,8 @@ const nextConfig: NextConfig = fileBuild
       env: { NEXT_PUBLIC_FILE_BUILD: "1" },
     }
   : {
+      // 개발 서버 왼쪽 아래 Next.js 표시 버튼(N) 숨김 — 에디터 버튼과 겹쳐서
+      devIndicators: false,
       // 예전 주소로 들어와도 개편된 주소로 보낸다
       async redirects() {
         return [

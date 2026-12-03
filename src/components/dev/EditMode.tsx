@@ -338,12 +338,12 @@ export default function EditMode() {
     showToast(ok ? "수정 목록을 복사했어요. Claude 에게 붙여 넣으세요." : "복사하지 못했어요. 목록을 직접 선택해 복사해 주세요.");
   };
 
-  /* 화면 왼쪽 아래 켜기 / 끄기 버튼 — 늘 보인다 (개발 서버에서는 Next.js 표시 버튼 위로 비켜 선다) */
+  /* 화면 왼쪽 아래 켜기 / 끄기 버튼 — 늘 보인다 */
   const toggle = (
     <button
       {...{ [UI_ATTR]: "" }}
       type="button"
-      className={`${styles.toggle} ${on ? styles.toggleOn : ""} ${process.env.NODE_ENV === "development" ? styles.toggleDev : ""}`}
+      className={`${styles.toggle} ${on ? styles.toggleOn : ""}`}
       aria-pressed={on}
       title="에디터 모드 켜기 / 끄기 (Shift 두 번)"
       onClick={() => {
