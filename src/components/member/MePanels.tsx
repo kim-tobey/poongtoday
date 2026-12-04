@@ -161,6 +161,7 @@ export function PointsPanel({ data }: { data: MemberData }) {
       key: "amount",
       label: "포인트",
       width: 90,
+      font: "main",
       render: (r) => (
         <span className={r.type === "보류" ? m.pending : r.amount >= 0 ? m.plus : m.minus}>
           {r.amount >= 0 ? "+" : ""}

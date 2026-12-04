@@ -376,6 +376,7 @@
   padding: 10px 0;
   border-bottom: 1px solid var(--soop-divider);
   white-space: nowrap;
+  height: 38px; /* 머리 줄 38 고정 — 정렬 버튼이 없는 상세 표는 37 로 1px 낮았다 */
 }
 
 .table td {

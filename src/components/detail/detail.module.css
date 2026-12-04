@@ -60,10 +60,13 @@
   gap: 8px;
 }
 
+/* 상세 머리 이름 — 페이지 제목(H5 28)은 옆 라벨(11) · 아래 메타(13)와 차이가 너무 커서(28 → 11) 머리에서만 24(모바일 20).
+   이름 24 · 메타 14 · 라벨 11(높이 20) 로 단계를 줄인다 (트위치 · 치지직 채널 머리 비율) */
 .name {
   margin: 0;
   color: var(--text-strong);
   overflow-wrap: anywhere;
+  font-size: 24px !important; /* ds-h5 의 !important 를 이 자리에서만 덮는다 */
 }
 
 .handle {
@@ -72,7 +75,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font: 500 13px/20px var(--font-sans);
+  font: 500 14px/20px var(--font-sans);
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
@@ -306,12 +309,13 @@
   align-items: start;
 }
 
-.twoEven {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .section {
   min-width: 0;
+}
+
+/* 제목이 카드 밖에 있는 섹션(card=false)은 위 덩어리와 40 — 28 이면 위 카드에 붙어 보였다 */
+* + .section {
+  margin-top: 12px;
 }
 
 .sectionCard {
@@ -406,6 +410,11 @@
   overflow: hidden;
 }
 
+/* 카드 다음에 오는 표는 요약 칸 아래와 같은 28 간격 (패널 16 + 12) — 16 이면 두 덩어리가 붙어 보였다 */
+.sectionCard + .tableWrap {
+  margin-top: 12px;
+}
+
 /* 표 안 보조 글자 */
 .cellSub {
   display: block;
@@ -413,6 +422,11 @@
   color: var(--text-3);
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* 칸 안 "방송 중" — 진행 중 초록(상태 라벨과 같은 뜻) */
+.cellLive {
+  color: var(--up);
 }
 
 .cellMain {
@@ -427,6 +441,13 @@
 .cellMain > span {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* 표 날짜 칸 옆 요일 — 12 · Depth300 (주말은 .weekend 파랑) */
+.cellWd {
+  margin-left: 4px;
+  font: 500 12px var(--font-sans);
+  color: var(--text-3);
 }
 
 .weekend {
@@ -640,7 +661,7 @@
   min-width: 0;
 }
 
-/* ───────── AI 분석 (예시) ───────── */
+/* ───────── AI 요약 카드 (후원 기록 맨 위) ───────── */
 
 .aiSummary {
   padding: 20px 24px;
@@ -671,43 +692,6 @@
   color: var(--text-strong);
 }
 
-.band {
-  margin: 0;
-  font: 700 22px/30px var(--font-sans);
-  color: var(--text-strong);
-  font-variant-numeric: tabular-nums;
-}
-
-.topics {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.topic {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(120px, 200px);
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.topic:last-child {
-  border-bottom: 0;
-}
-
-.topic b {
-  font: 600 14px/20px var(--font-sans);
-  color: var(--text-strong);
-}
-
-.topic p {
-  margin: 2px 0 0;
-  font: 500 12px/18px var(--font-sans);
-  color: var(--text-3);
-}
-
 .giftCtl {
   display: flex;
   align-items: center;
@@ -722,25 +706,13 @@
   max-width: 100%;
 }
 
-.button {
-  height: 32px;
-  padding: 0 16px;
-  border-radius: var(--r-8);
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 600 13px/20px var(--font-sans);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-.button:hover {
-  background: var(--accent-hover);
-}
-
 /* ───────── 모바일 (< 768px) ───────── */
 
 @media (max-width: 767px) {
+  .name {
+    font-size: 20px !important;
+  }
+
   .profile {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -978,7 +950,7 @@ button.bcItem:focus-visible {
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font: 700 14px/20px var(--font-sans);
+  font: 600 14px/20px var(--font-sans); /* 제목 — 랭킹 표 이름 칸과 같은 600 14 */
   color: var(--text-strong);
 }
 
@@ -995,6 +967,23 @@ button.bcItem:focus-visible {
   color: var(--text-3);
 }
 
+/* 제목 아래 줄 — [카테고리 라벨] 19:00 ~ 03:20 (카테고리는 따로 분류 라벨, 방송 길이는 오른쪽 칸) */
+.bcMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.bcMain .bcMeta small {
+  display: inline;
+  margin-top: 0;
+  font: 500 12px/16px var(--font-mono), sans-serif;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
 .bcStat {
   flex: none;
   min-width: 84px;
@@ -1007,10 +996,15 @@ button.bcItem:focus-visible {
   color: var(--text-3);
 }
 
+/* 숫자 — 랭킹 표 규격: 보조 숫자 600 13 mono, 기준 숫자(별풍선 · 후원)만 700 14 mono */
 .bcStat b {
-  font: 700 14px/20px var(--font-sans);
+  font: 600 13px/20px var(--font-mono), sans-serif;
   color: var(--text-strong);
   font-variant-numeric: tabular-nums;
+}
+
+.bcStat.bcStatMain b {
+  font: 700 14px/20px var(--font-mono), sans-serif;
 }
 
 .bcGo {
@@ -1028,24 +1022,8 @@ button.bcItem:focus-visible {
   border-radius: var(--r-8);
   background: var(--accent);
   color: var(--on-accent);
-  font: 700 12px/1 var(--font-sans);
+  font: 700 13px/1 var(--font-sans); /* 작은 버튼 32 · 13 Bold (홈 규칙) */
   white-space: nowrap;
-}
-
-.bcMore {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  height: 40px;
-  border-radius: var(--r-8);
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--text);
-  font: 600 13px/1 var(--font-sans);
-}
-
-.bcMore:hover {
-  border-color: var(--line-strong);
 }
 
 /* 방송 상세 창 */
@@ -1465,9 +1443,9 @@ button.bcItem:focus-visible {
 }
 
 .heatLegend i {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
+  width: 16px;
+  height: 8px;
+  border-radius: 4px;
   background: var(--card-hover);
 }
 
@@ -1479,55 +1457,113 @@ button.bcItem:focus-visible {
   background: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
+/* 제목 · 설명과 시간표 사이 — 16 띄우고 구분선, 선 아래 16 (붙어 있으면 설명과 시간 눈금이 한 덩어리로 읽혔다) */
 .heatScroll {
   overflow-x: auto;
   scrollbar-width: thin;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
+/* 한 줄 = 날짜 56 + 트랙(둥근 옅은 띠). 방송 시간은 트랙 위 이어진 막대 */
 .heat {
-  display: grid;
-  grid-template-columns: 56px repeat(24, minmax(16px, 1fr));
-  gap: 2px;
-  min-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 560px;
 }
 
+.heatAxis,
 .heatRow {
-  display: contents;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+}
+
+.heatAxisTrack {
+  position: relative;
+  height: 16px;
 }
 
 .heatHour {
-  font: 500 11px/16px var(--font-sans);
+  position: absolute;
+  top: 0;
+  font: 500 11px/16px var(--font-mono);
   color: var(--text-3);
   white-space: nowrap;
 }
 
 .heatDay {
-  font: 500 11px/14px var(--font-sans);
+  font: 600 12px/16px var(--font-sans);
   color: var(--text-2);
   white-space: nowrap;
 }
 
 .heatDay small {
-  font-size: 10px;
+  margin-left: 2px;
+  font: 500 11px/16px var(--font-sans);
   color: var(--text-3);
 }
 
+.heatDay.weekend,
 .heatDay.weekend small {
-  color: inherit;
+  color: var(--accent-text);
 }
 
-.heatCell {
-  height: 14px;
-  border-radius: 2px;
-  background: var(--card-hover);
+.heatTrack {
+  position: relative;
+  height: 22px;
+  border-radius: 6px;
+  background:
+    /* 3시간 눈금선 */
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(12.5% - 1px),
+      var(--line) calc(12.5% - 1px),
+      var(--line) 12.5%
+    ),
+    var(--card-hover);
 }
 
-.heatCell.heatOn {
+/* 알약 막대(캘린더 결) — 트랙 안 위아래 2, 높이 18, 방송이 시작 · 끝나는 쪽만 반원(반경 9) */
+.heatBar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+}
+
+.heatBar.heatS {
+  border-top-left-radius: 9px;
+  border-bottom-left-radius: 9px;
+}
+
+.heatBar.heatE {
+  border-top-right-radius: 9px;
+  border-bottom-right-radius: 9px;
+}
+
+/* 막대 안 시각 — 첫 "방송" 칸부터. 600 11 모노 흰 글자 */
+.heatTime {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  font: 600 11px/18px var(--font-mono), sans-serif;
+  color: var(--on-accent);
+  pointer-events: none;
+}
+
+.heatBar.heatOn {
   background: var(--accent);
 }
 
-.heatCell.heatPart {
-  background: color-mix(in srgb, var(--accent) 40%, transparent);
+.heatBar.heatPart {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 @media (max-width: 767px) {

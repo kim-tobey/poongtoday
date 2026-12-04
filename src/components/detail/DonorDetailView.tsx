@@ -3,34 +3,33 @@
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Avatar } from "@/components/ui";
-import { CrownIcon, HandIcon } from "@/components/ui/StatIcons";
+import { CrownIcon, HandIcon, HeartIcon } from "@/components/ui/StatIcons";
 import { Chips } from "@/components/ranking/CategoryFilter";
 import { EmptyState } from "@/components/ranking/RankingHead";
 import { EmptyState as MiscEmptyState } from "@/components/misc/parts";
 import { LiveMark, RankingTable, type RankColumn } from "@/components/ranking/RankingTable";
-import { Caption, Kpis, LockIcon, NameLink, Tag, ValueBar } from "@/components/ranking/parts";
+import { Kpis, LockIcon, NameLink, ValueBar } from "@/components/ranking/parts";
 import { useRanking } from "@/components/ranking/useRanking";
 import rs from "@/components/ranking/ranking.module.css";
-import MainChart from "@/components/stats/MainChart";
-import type { DonorDetail, DonorMonth, StationRow } from "@/data/detail";
+import type { DonorMonth, DonorDetail, StationRow } from "@/data/detail";
 import { historyLabel } from "@/data/rand";
 import { fmt } from "@/lib/format";
+import SeriesChart from "./SeriesChart";
 import {
-  DataTable,
   DetailPage,
+  ExtIcon,
   DetailTabs,
   MonthNav,
   MetaLine,
   MetaValue,
   ProfileHeader,
-  Section,
   Toolbar,
   useDetailTabs,
   useViewPoint,
 } from "./parts";
 import styles from "./detail.module.css";
 
-type TabKey = "rec" | "hour" | "st" | "sub" | "sent" | "recv" | "ai";
+type TabKey = "rec" | "hour" | "st" | "sub" | "sent" | "recv";
 
 const TABS = [
   { key: "rec", label: "후원 기록" },
@@ -39,7 +38,6 @@ const TABS = [
   { key: "sub", label: "구독" },
   { key: "sent", label: "보낸 선물" },
   { key: "recv", label: "받은 선물" },
-  { key: "ai", label: "AI 분석" },
 ] as const;
 
 /** 기획서: 보낸 · 받은 선물 상품 7종 */
@@ -48,8 +46,9 @@ const GIFTS = ["전체", "구독권", "퀵뷰", "퀵뷰 플러스", "이모티�
 export default function DonorDetailView({ data }: { data: DonorDetail }) {
   const t = useDetailTabs<TabKey>(TABS);
   const pointToast = useViewPoint();
-  // 기준월은 후원 기록 · 시간대별 · 후원한 방송국 · AI 분석이 함께 쓴다 (기획서와 같음)
+  // 기준월은 후원 기록 · 시간대별 · 후원한 방송국이 함께 쓴다 (기획서와 같음)
   const [off, setOff] = useState(0);
+  const [fav, setFav] = useState(false);
   const m = data.months[off];
 
   if (data.privacy === "private") {
@@ -123,6 +122,25 @@ export default function DonorDetailView({ data }: { data: DonorDetail }) {
             ]}
           />
         }
+        actions={
+          <>
+            <button
+              type="button"
+              className={`${styles.actionBtn} ${fav ? styles.actionOn : ""}`}
+              aria-pressed={fav}
+              onClick={() => setFav((v) => !v)}
+            >
+              <span className={styles.actionIcon}>
+                <HeartIcon />
+              </span>
+              {fav ? "즐겨찾기 중" : "즐겨찾기"}
+            </button>
+            <a className={`${styles.actionBtn} ${styles.actionPrimary}`} href={data.url} target="_blank" rel="noopener noreferrer">
+              SOOP 방송국
+              <ExtIcon />
+            </a>
+          </>
+        }
       />
 
       <DetailTabs tabs={TABS} tab={t.tab} onTab={t.setTab} label={`${data.name} 후원 보기`}>
@@ -133,61 +151,67 @@ export default function DonorDetailView({ data }: { data: DonorDetail }) {
               {month}
               <span className={rs.caption}>{data.updatedAt}</span>
             </Toolbar>
-            <Section title="후원이 가장 많은 시간대" card>
-              <p className={styles.band}>{m.hourly.band}</p>
-            </Section>
-            <MainChart data={m.hourly} slotLabel={(i) => m.hourly.slots[i]} caption={`${m.label} 시간대별 후원 차트.`} label={`${m.label} 시간대별 후원`} />
+            <SeriesChart
+              key={`hour-${off}`}
+              title="시간대별 후원"
+              series={m.hourly.series}
+              xLabels={m.hourly.xLabels}
+              slots={m.hourly.slots}
+              label={`${data.name} ${m.label} 시간대별 후원`}
+            />
           </>
         ) : null}
         {t.tab === "st" ? (
           <>
+            {/* 기획서: 달 고르기 없이 "방송국 N곳" — 기준월은 다른 탭에서 고른 달 */}
             <Toolbar>
-              {month}
-              <span className={rs.caption}>방송국 {m.stations.length}곳</span>
+              <span className={rs.caption}>
+                {m.label} · 방송국 {m.stations.length}곳
+              </span>
             </Toolbar>
-            <StationTable rows={m.stations} caption={`${data.name} ${m.label} 후원한 방송국`} />
+            <StationTable key={`st-${off}`} rows={m.stations} caption={`${data.name} ${m.label} 후원한 방송국`} />
           </>
         ) : null}
         {t.tab === "sub" ? <EmptyState title="구독 자료를 아직 제공할 수 없어요" desc="SOOP 에서 구독 자료를 받을 수 있게 되면 보여 드릴게요." /> : null}
         {t.tab === "sent" ? <GiftTab label="보낸 선물" /> : null}
         {t.tab === "recv" ? <GiftTab label="받은 선물" /> : null}
-        {t.tab === "ai" ? <AiTab m={m} month={month} /> : null}
       </DetailTabs>
       {pointToast}
     </DetailPage>
   );
 }
 
-/* ───────── 후원 기록: 요약 + 일별 그래프 + 월별 요약 ───────── */
+/* ───────── AI 요약 카드 — 후원 기록 탭 맨 위 (기획서) ───────── */
+
+function AiSummary({ m }: { m: DonorMonth }) {
+  return (
+    <section className={styles.aiSummary} aria-label="AI 요약">
+      <div className={styles.aiHead}>{m.label} · AI 요약</div>
+      <p>{m.ai.summary}</p>
+      <small>채팅 · 후원 기록으로 AI 가 만든 요약이며 실제와 다를 수 있습니다.</small>
+    </section>
+  );
+}
+
+/* ───────── 후원 기록: AI 요약 + 요약 칸 + 일별 그래프(후원 · VOD 후원 · 애드벌룬 · 횟수) ───────── */
 
 function RecordTab({ data, m, month }: { data: DonorDetail; m: DonorMonth; month: ReactNode }) {
   return (
     <>
+      <AiSummary m={m} />
       <Toolbar>
         {month}
         <span className={rs.caption}>{data.updatedAt}</span>
       </Toolbar>
       <Kpis items={m.summary} label={`${m.label} 후원 요약`} />
-      <MainChart data={m.daily} slotLabel={(i) => m.daily.slots[i]} caption={`${m.label} 일별 후원 차트.`} label={`${m.label} 일별 후원`} />
-      <Section title="월별 후원 요약" tag="최근 6개월" card={false}>
-        <DataTable
-          caption="월별 후원 요약"
-          rowKey={(r) => r.label}
-          rows={data.history}
-          columns={[
-            { key: "m", label: "월", width: 130, align: "left", render: (r) => r.label },
-            {
-              key: "g",
-              label: "별풍선(개)",
-              width: 220,
-              render: (r) => <ValueBar pct={(r.gifts / Math.max(...data.history.map((h) => h.gifts))) * 100}>{fmt(r.gifts)}</ValueBar>,
-            },
-            { key: "c", label: "횟수", width: 90, render: (r) => fmt(r.count) },
-            { key: "d", label: "후원한 날", width: 100, render: (r) => `${r.days}일` },
-            { key: "s", label: "방송국", width: 90, render: (r) => `${r.stations}곳` },
-          ]}
-        />
-      </Section>
+      <SeriesChart
+        key={m.label}
+        title="일별 후원"
+        series={m.daily.series}
+        xLabels={m.daily.xLabels}
+        slots={m.daily.slots}
+        label={`${data.name} ${m.label} 일별 후원`}
+      />
     </>
   );
 }
@@ -202,7 +226,7 @@ function StationTable({ rows, caption }: { rows: StationRow[]; caption: string }
   const top = rk.ranked[0]?.gifts || 1;
   const columns = useMemo<RankColumn<StationRow>[]>(
     () => [
-      { key: "gifts", label: "별풍선(개)", short: "별풍선", width: 130, display: (r) => fmt(r.gifts) },
+      { key: "gifts", label: "후원(개)", short: "후원", width: 130, display: (r) => fmt(r.gifts) },
       { key: "count", label: "횟수", short: "횟수", width: 90, display: (r) => fmt(r.count) },
       {
         key: "share",
@@ -220,7 +244,7 @@ function StationTable({ rows, caption }: { rows: StationRow[]; caption: string }
       <Avatar src={r.avatar} alt="" size={size} live={r.live} />
       <div className={rs.identityText}>
         <div className={rs.nameLine}>
-          <NameLink href="/streamer/s16">{r.name}</NameLink>
+          <NameLink href={`/streamer/${r.id}`}>{r.name}</NameLink>
           {r.live ? <LiveMark size="sm" /> : null}
         </div>
         <div className={rs.sub}>{r.category}</div>
@@ -245,95 +269,21 @@ function StationTable({ rows, caption }: { rows: StationRow[]; caption: string }
   );
 }
 
-/* ───────── 보낸 · 받은 선물: 월 + 상품 고르고 보기 (자료 미제공) ───────── */
+/* ───────── 보낸 · 받은 선물: 달 · 상품을 바꾸면 바로 적용 (자료 미제공) ─────────
+   "보기" 버튼은 두지 않는다 — 파란 버튼이 선택된 칩과 같아 보여 칩처럼 읽혔다. 사이트의 다른 필터처럼 누르면 바로 바뀐다 */
 
 function GiftTab({ label }: { label: string }) {
   const [off, setOff] = useState(0);
   const [kind, setKind] = useState<(typeof GIFTS)[number]>("전체");
-  const [asked, setAsked] = useState(false);
   return (
     <>
       <div className={styles.giftCtl}>
-        <MonthNav
-          off={off}
-          onOff={(o) => {
-            setOff(o);
-            setAsked(false);
-          }}
-        />
+        <MonthNav off={off} onOff={setOff} />
         <div className={`${rs.chips} ${styles.giftChips}`} role="group" aria-label="상품">
-          <Chips
-            options={GIFTS}
-            value={kind}
-            onChange={(v) => {
-              setKind(v);
-              setAsked(false);
-            }}
-          />
+          <Chips options={GIFTS} value={kind} onChange={setKind} />
         </div>
-        <button type="button" className={styles.button} onClick={() => setAsked(true)}>
-          보기
-        </button>
       </div>
-      {asked ? (
-        <EmptyState title={`${label} 자료를 아직 제공할 수 없어요`} desc={`고른 조건: ${historyLabel("month", off)} · ${kind}`} />
-      ) : (
-        <Caption>월과 상품을 고른 뒤 보기를 눌러 주세요. {label} 자료는 아직 제공되지 않아요.</Caption>
-      )}
-    </>
-  );
-}
-
-/* ───────── AI 분석 (마크업만 · 예시 문장) ───────── */
-
-function AiTab({ m, month }: { m: DonorMonth; month: ReactNode }) {
-  const ai = m.ai;
-  const topPct = ai.topics[0]?.pct || 1;
-  return (
-    <>
-      <Toolbar>{month}</Toolbar>
-      <section className={styles.aiSummary} aria-label="AI 요약">
-        <div className={styles.aiHead}>
-          {m.label} · AI 요약 <Tag>예시</Tag>
-        </div>
-        <p>{ai.summary}</p>
-        <small>채팅 · 후원 기록으로 AI 가 만든 요약이며 실제와 다를 수 있습니다.</small>
-      </section>
-      <Kpis items={ai.kpis} label="활동 수치" />
-      <div className={`${styles.two} ${styles.twoEven}`}>
-        <Section title="주요 활동 시간" tag="후원">
-          <p className={styles.band}>{ai.donationBand}</p>
-        </Section>
-        <Section title="주요 채팅 시간" tag="채팅">
-          <p className={styles.band}>{ai.chatBand}</p>
-        </Section>
-      </div>
-      <Section title="주요 채팅 내용" tag="AI 주제 5개">
-        <ol className={styles.topics}>
-          {ai.topics.map((x) => (
-            <li key={x.title} className={styles.topic}>
-              <div>
-                <b>{x.title}</b>
-                <p>{x.desc}</p>
-              </div>
-              <ValueBar pct={(x.pct / topPct) * 100}>{x.pct}%</ValueBar>
-            </li>
-          ))}
-        </ol>
-      </Section>
-      <Section title="주요 시청 방송" card={false}>
-        <DataTable
-          caption="주요 시청 방송"
-          rowKey={(r) => r.name}
-          rows={ai.watch}
-          columns={[
-            { key: "n", label: "스트리머", width: 200, align: "left", render: (r) => <NameLink href="/streamer/s16">{r.name}</NameLink> },
-            { key: "g", label: "별풍선(개)", width: 120, render: (r) => fmt(r.gifts) },
-            { key: "c", label: "채팅", width: 100, render: (r) => fmt(r.chats) },
-          ]}
-        />
-      </Section>
-      <Caption>예시 데이터입니다. 채팅 · 후원 기록으로 AI 가 만든 요약이며 실제와 다를 수 있습니다.</Caption>
+      <EmptyState title={`${label} 자료를 아직 제공할 수 없어요`} desc={`${historyLabel("month", off)} · ${kind} — SOOP 에서 자료를 받을 수 있게 되면 보여 드릴게요.`} />
     </>
   );
 }

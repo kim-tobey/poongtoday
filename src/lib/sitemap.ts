@@ -137,7 +137,7 @@ export const PAGES: PageInfo[] = [
     path: "/donor/:id",
     title: "후원자 상세",
     desc: "후원 기록과 패턴.",
-    sections: ["후원 기록 · 시간대별 후원 · 후원한 방송국 · 구독 · 보낸 선물 · 받은 선물 · AI 분석 탭", "월별 후원 요약 · 그래프"],
+    sections: ["후원 기록 · 시간대별 후원 · 후원한 방송국 · 구독 · 보낸 선물 · 받은 선물 탭", "AI 요약 · 후원 요약 · 일별 그래프"],
   },
   {
     path: "/mission/:id",

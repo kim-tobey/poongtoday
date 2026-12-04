@@ -381,6 +381,9 @@ export interface DataColumn<R> {
   label: string;
   width: number;
   align?: "left" | "right" | "center";
+  /** 글자 — 랭킹 표와 같은 규격: main = 기준 숫자 700 14 · mono = 숫자 600 13 · sans = 글자 500 13.
+      주지 않으면 오른쪽 정렬(숫자)은 mono, 나머지는 sans */
+  font?: "main" | "mono" | "sans";
   render: (row: R) => ReactNode;
 }
 
@@ -400,6 +403,9 @@ export function DataTable<R>({
 }) {
   const minWidth = columns.reduce((s, c) => s + c.width, 0) + 36;
   const cls = (c: DataColumn<R>) => (c.align === "left" ? rs.left : c.align === "center" ? rs.center : rs.num);
+  // 칸 글자를 랭킹 표와 같은 규격으로 — 없으면 브라우저 기본 16px 로 커졌다.
+  // 기준 숫자(main)는 랭킹 표의 정렬 기준 칸처럼 밝은 글자(cellOn)
+  const font = (c: DataColumn<R>) => rs[`f_${c.font ?? (c.align === "left" || c.align === "center" ? "sans" : "mono")}`];
   return (
     <div className={styles.tableWrap}>
       <div className={rs.tableScroll}>
@@ -423,7 +429,7 @@ export function DataTable<R>({
             {rows.map((r) => (
               <tr key={rowKey(r)}>
                 {columns.map((c) => (
-                  <td key={c.key} className={cls(c)}>
+                  <td key={c.key} className={`${cls(c)} ${font(c)} ${c.font === "main" ? rs.cellOn : ""}`}>
                     {c.render(r)}
                   </td>
                 ))}
@@ -434,6 +440,15 @@ export function DataTable<R>({
       </div>
       {rows.length === 0 ? empty ?? <p className={rs.noResult}>자료가 없어요.</p> : null}
     </div>
+  );
+}
+
+/** 새 창 화살표 ↗ (머리 "SOOP 방송국" 버튼) */
+export function ExtIcon() {
+  return (
+    <svg className={styles.extIcon} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 16 16 8M9.5 8H16v6.5" />
+    </svg>
   );
 }
 

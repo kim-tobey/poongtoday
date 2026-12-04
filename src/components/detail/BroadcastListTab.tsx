@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Avatar, LiveBadge } from "@/components/ui";
+import { Avatar, LiveBadge, TopicLabel } from "@/components/ui";
 import { EmptyState } from "@/components/ranking/RankingHead";
 import { Kpis, Tag } from "@/components/ranking/parts";
 import rs from "@/components/ranking/ranking.module.css";
@@ -23,10 +23,11 @@ type Word = { gift: string; unit: string; place: string; platform: string };
 const PAGE = 10;
 
 /** "19:30 ~ 02:10" + 길이 → "19:30 ~ 02:10(다음 날) · 6시간 40분" */
+/** 방송 시간 "19:00 ~ 03:20(다음 날)" — 방송 길이는 따로 칸 */
 function timeText(r: BroadcastRecord) {
   if (r.live) return r.time;
   const [s, e] = r.time.split("~").map((x) => x.trim());
-  return `${s} ~ ${e}${e < s ? "(다음 날)" : ""} · ${fmtHm(r.minutes)}`;
+  return `${s} ~ ${e}${e < s ? "(다음 날)" : ""}`;
 }
 
 /**
@@ -85,15 +86,21 @@ export default function BroadcastListTab({
                       {r.live ? <LiveBadge size="sm" /> : null}
                       <span>{r.title}</span>
                     </b>
-                    <small>
-                      {r.category} · {timeText(r)}
-                    </small>
+                    {/* 카테고리는 따로(분류 라벨) · 방송 시간은 그 뒤 — 방송 길이는 오른쪽 칸 */}
+                    <span className={styles.bcMeta}>
+                      <TopicLabel label={r.category} />
+                      <small>{timeText(r)}</small>
+                    </span>
+                  </span>
+                  <span className={styles.bcStat}>
+                    <small>방송 길이</small>
+                    <b>{fmtHm(r.minutes)}</b>
                   </span>
                   <span className={styles.bcStat}>
                     <small>최고 시청자</small>
                     <b>{fmt(r.peakViewers)}명</b>
                   </span>
-                  <span className={styles.bcStat}>
+                  <span className={`${styles.bcStat} ${styles.bcStatMain}`}>
                     <small>{word.gift}</small>
                     <b>
                       {fmt(r.gifts)}
@@ -137,13 +144,19 @@ export default function BroadcastListTab({
             })}
           </ul>
           {m.rows.length > shown ? (
-            <button
-              type="button"
-              className={styles.bcMore}
-              onClick={() => setShown((n) => n + PAGE)}
-            >
-              더보기 (+{Math.min(PAGE, m.rows.length - shown)}건)
-            </button>
+            /* 더보기 — 랭킹 표 "더보기"와 같은 규격(목록 밖 가운데 파란 44 · 15 Bold + 작은 건수) */
+            <div className={rs.moreWrap}>
+              <button
+                type="button"
+                className={rs.more}
+                onClick={() => setShown((n) => n + PAGE)}
+              >
+                더보기
+                <span className={rs.moreCount}>
+                  +{Math.min(PAGE, m.rows.length - shown)}건
+                </span>
+              </button>
+            </div>
           ) : null}
         </>
       ) : (
@@ -284,13 +297,18 @@ function BroadcastModal({
         <p className={styles.bcNote}>검색 결과가 없어요.</p>
       )}
       {!query && d.gifts.length > shown ? (
-        <button
-          type="button"
-          className={styles.bcMore}
-          onClick={() => setShown((n) => n + PAGE)}
-        >
-          더보기 (+{Math.min(PAGE, d.gifts.length - shown)}건)
-        </button>
+        <div className={rs.moreWrap}>
+          <button
+            type="button"
+            className={rs.more}
+            onClick={() => setShown((n) => n + PAGE)}
+          >
+            더보기
+            <span className={rs.moreCount}>
+              +{Math.min(PAGE, d.gifts.length - shown)}건
+            </span>
+          </button>
+        </div>
       ) : null}
     </Modal>
   );

@@ -303,6 +303,7 @@
   width: min(440px, calc(100vw - 32px));
   max-width: none;
   max-height: calc(100vh - 32px);
+  overflow: hidden; /* 창 전체가 아니라 본문만 스크롤 — 창이 스크롤되면 막대가 둥근 상자 밖에 붙고 제목 · 닫기도 함께 밀려 올라갔다 */
 }
 
 .modal::backdrop {
@@ -315,9 +316,13 @@
   border-radius: var(--r-16);
   box-shadow: var(--shadow-pop);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
 }
 
 .modalHead {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -355,7 +360,14 @@
   stroke-linecap: round;
 }
 
+/* 본문만 스크롤 · 얇은 스크롤 막대(폭 6 · 파란 손잡이 · 길 투명) — 사이트 공통 .thin-scroll 과 같은 모양 */
 .modalBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
   padding: 14px 20px 20px;
   font: 500 14px/22px var(--font-sans);
   color: var(--text);
@@ -365,7 +377,26 @@
   margin: 0 0 10px;
 }
 
+.modalBody::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modalBody::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+.modalBody::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+.modalBody::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
 .modalFoot {
+  flex: none;
   display: flex;
   justify-content: flex-end;
   gap: 8px;

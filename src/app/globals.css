@@ -167,6 +167,8 @@
   --chart-don-fill: rgba(255, 169, 64, 0.14);
   --chart-cum: var(--ds-warning);
   --chart-cum-fill: rgba(247, 223, 78, 0.12);
+  --scrollbar-thumb: var(--ds-text-500); /* 스크롤 손잡이 — 디자인 시스템 회색 Depth500 (다크 #515E71 · 라이트 #8A93A6). 파랑은 튀었다 */
+  --scrollbar-thumb-hover: var(--ds-text-400); /* 올리면 한 단계 진한 회색 Depth400 */
   --chart-adb: var(--ds-success); /* 애드벌룬 선 — 방송국 후원(주황 --chart-don)과 노랑 · 주황끼리 겹쳐 구분이 안 돼 초록 */
   --chart-view: var(--ds-primary);
   --chart-live: var(--ds-text-300);
@@ -243,6 +245,39 @@ html,
 body {
   margin: 0;
   padding: 0;
+}
+
+/* 스크롤 막대 — 페이지 · 표 · 팝업 모두 한 모양: 얇게(폭 6) · 손잡이 회색(--scrollbar-thumb = Depth500, 올리면 Depth400) · 길 투명 · 반경 3.
+   scrollbar-color 는 자식에게 이어진다. 막대를 숨긴 곳(scrollbar-width: none 인 칩 · 탭 줄)은 그대로 숨는다 */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+:where(*) {
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 /* 모든 글자에 본문 자간 (em 은 각 요소의 글자 크기 기준). 클래스에서 따로 정한 자간(제목 0 · 영문 대문자 라벨 +) 이 있으면 그쪽이 이긴다 */

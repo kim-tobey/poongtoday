@@ -62,9 +62,11 @@ export default function SeriesChart({
   const geo = useMemo(() => {
     const bars = shown.filter((s) => s.type === "bar");
     const sums = Array.from({ length: n }, (_, i) => bars.reduce((a, s) => a + s.values[i], 0));
+    // own 계열(횟수 등)은 공통 눈금에서 빼고 자기 최댓값으로 그린다
+    const common = shown.filter((s) => !s.own);
     const max = Math.max(
       1,
-      ...(stack ? [...sums, ...shown.filter((s) => s.type === "line").flatMap((s) => s.values)] : shown.flatMap((s) => s.values)),
+      ...(stack ? [...sums, ...common.filter((s) => s.type === "line").flatMap((s) => s.values)] : common.flatMap((s) => s.values)),
     );
     const bw = W / Math.max(1, n);
     // 홈 풍력 막대처럼 막대 하나 폭 = min(44px, 칸의 70%) — px 를 그림판 단위로 바꿔 계산
@@ -101,7 +103,10 @@ export default function SeriesChart({
       // 선은 막대 칸 가운데를 지나게 (양 끝 반 칸 안쪽)
       lines: shown
         .filter((s) => s.type === "line")
-        .map((s) => ({ s, d: linePath(s.values, { width: W - bw, height: H, padTop: PAD_TOP, padBottom: 0, min: 0, max }) })),
+        .map((s) => {
+          const lmax = s.own ? Math.max(1, ...s.values) : max;
+          return { s, lmax, d: linePath(s.values, { width: W - bw, height: H, padTop: PAD_TOP, padBottom: 0, min: 0, max: lmax }) };
+        }),
     };
   }, [shown, n, plotW, stack]);
 
@@ -181,14 +186,14 @@ export default function SeriesChart({
 
           {/* 선의 값 자리마다 점 — 막대 사이를 지나는 선의 높이를 읽을 수 있게 */}
           {/* 칸이 많으면(일별 등) 점이 빽빽해져 12칸 이하일 때만 */}
-          {(n <= 12 ? geo.lines : []).map(({ s }) =>
+          {(n <= 12 ? geo.lines : []).map(({ s, lmax }) =>
             s.values.map((v, i) => (
               <span
                 key={`${s.name}${i}`}
                 className={styles.linePoint}
                 style={{
                   left: `${((i + 0.5) / Math.max(1, n)) * 100}%`,
-                  top: `${((PAD_TOP + (1 - v / geo.max) * (H - PAD_TOP)) / H) * 100}%`,
+                  top: `${((PAD_TOP + (1 - v / lmax) * (H - PAD_TOP)) / H) * 100}%`,
                   ["--c" as string]: s.color,
                 }}
                 aria-hidden="true"
@@ -198,11 +203,11 @@ export default function SeriesChart({
           {hover !== null && (
             <>
               <div className={st.guide} style={{ left: `${hx}%` }} aria-hidden="true" />
-              {geo.lines.map(({ s }) => (
+              {geo.lines.map(({ s, lmax }) => (
                 <span
                   key={s.name}
                   className={st.dot}
-                  style={{ left: `${hx}%`, top: `${((PAD_TOP + (1 - s.values[hover] / geo.max) * (H - PAD_TOP)) / H) * 100}%`, ["--c" as string]: s.color }}
+                  style={{ left: `${hx}%`, top: `${((PAD_TOP + (1 - s.values[hover] / lmax) * (H - PAD_TOP)) / H) * 100}%`, ["--c" as string]: s.color }}
                   aria-hidden="true"
                 />
               ))}

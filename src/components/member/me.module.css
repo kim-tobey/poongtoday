@@ -334,13 +334,11 @@
 }
 
 .plus {
-  color: var(--up);
-  font-weight: 600;
+  color: var(--up); /* 굵기는 칸(f_main 700)을 따른다 */
 }
 
 .minus {
-  color: var(--down);
-  font-weight: 600;
+  color: var(--down); /* 굵기는 칸(f_main 700)을 따른다 */
 }
 
 .pending {

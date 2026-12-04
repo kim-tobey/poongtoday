@@ -230,6 +230,8 @@ export interface GraphSeries {
   /** 막대 그라데이션 아래쪽 색 (없으면 한 색) */
   color2?: string;
   unit: string;
+  /** 선을 자기 최댓값 눈금으로 그린다 (횟수처럼 단위가 달라 같은 눈금이면 바닥에 붙는 계열) */
+  own?: boolean;
 }
 
 /** 방송국 통계 그래프 2개 (기획서 17차) — 위: 후원, 아래: 시청자 · 즐겨찾기 · UP · 구독자 */
@@ -706,25 +708,28 @@ export interface StationRow {
   share: number;
 }
 
+/** 그래프 한 벌 — 켜고 끄는 계열 + 아래 라벨 + 칸마다 툴팁 머리 */
+export interface SeriesSet {
+  series: GraphSeries[];
+  xLabels: string[];
+  slots: string[];
+}
+
 export interface DonorMonth {
   label: string;
-  /** 후원한 날 수 */
-  sentDays: number;
-  /** 별풍선 합계 · 횟수 */
+  /** 별풍선 합계 · 횟수 · 보낸 날 · 보낸 방송국 수 — 모든 탭이 같은 후원 건에서 센다 */
   total: number;
   count: number;
+  sentDays: number;
+  stationCount: number;
   summary: DetailKpi[];
-  daily: DetailChart;
-  hourly: DetailChart & { band: string };
+  /** 후원 기록: 일별 후원 · VOD 후원 · 애드벌룬 · 횟수 */
+  daily: SeriesSet;
+  /** 시간대별 후원: 후원 · 횟수 */
+  hourly: SeriesSet;
   stations: StationRow[];
-  ai: {
-    summary: string;
-    kpis: DetailKpi[];
-    donationBand: string;
-    chatBand: string;
-    topics: { title: string; desc: string; pct: number }[];
-    watch: { name: string; gifts: number; chats: number }[];
-  };
+  /** 후원 기록 맨 위 AI 요약 한 문단 */
+  ai: { summary: string };
 }
 
 export interface DonorDetail {
@@ -738,18 +743,10 @@ export interface DonorDetail {
   monthGifts: number;
   totalGifts: number;
   updatedAt: string;
+  /** SOOP 방송국(후원자 개인 방송국) 주소 */
+  url: string;
   months: DonorMonth[];
-  /** 월별 후원 요약 (이번 달부터 6개월) */
-  history: { label: string; gifts: number; count: number; stations: number; days: number }[];
 }
-
-const AI_TOPICS = [
-  ["방송 반응 · 리액션", "스트리머의 멘트와 이벤트에 짧게 호응하는 채팅이 가장 많아요."],
-  ["게임 · 콘텐츠 이야기", "진행 중인 콘텐츠의 전략과 결과에 대한 의견을 나눠요."],
-  ["응원 · 인사", "입장 인사와 응원 문구를 꾸준히 남겨요."],
-  ["미션 · 후원 참여", "미션 목표 달성 현황을 확인하고 참여를 독려해요."],
-  ["일상 잡담", "방송 밖의 일상과 근황을 가볍게 이야기해요."],
-];
 
 /** 24칸 중 연속 4시간 합이 가장 큰 구간 → "20:00 ~ 24:00" */
 function band(values: number[]) {
@@ -765,105 +762,152 @@ function band(values: number[]) {
   return `${pad(bi)}:00 ~ ${pad((bi + 4) % 24 || 24)}:00`;
 }
 
-function donorMonth(id: string, k: number, monthly: number, cnt: number, bc: number, off: number): DonorMonth {
+/** 가중치 배열에서 하나 고르기 */
+function pick(weights: number[], u: number) {
+  const sum = weights.reduce((a, v) => a + v, 0) || 1;
+  let t = u * sum;
+  for (let i = 0; i < weights.length; i++) {
+    t -= weights[i];
+    if (t <= 0) return i;
+  }
+  return weights.length - 1;
+}
+
+type GiftKind = "live" | "vod" | "adb";
+interface GiftEvent {
+  day: number;
+  hour: number;
+  st: number;
+  amount: number;
+  kind: GiftKind;
+}
+
+/**
+ * 한 달 후원 — 후원 한 건 한 건(날 · 시각 · 방송국 · 개수 · 종류)을 먼저 만들고,
+ * 요약 칸 · 일별 그래프 · 시간대별 · 후원한 방송국 · AI 요약을 모두 여기서 센다 (탭마다 숫자가 맞는다).
+ */
+function donorMonth(id: string, k: number, monthly: number, cnt: number, pool: number[], off: number): DonorMonth {
   const mo = monthOf(off);
   const r = rng(`dn${id}-${off}`);
   const mf = 1 - off * 0.05;
   const days = mo.last;
   const total = Math.round(monthly * mf);
-  const label = { balloon: "별풍선", viewer: "후원 횟수", broadcast: "후원한 방송", unit: "개" };
+  const n = Math.max(pool.length, Math.round(cnt * mf));
 
-  // 일별: 주말에 몰리고 쉬는 날이 있다
-  const w = Array.from({ length: days }, (_, j) => {
+  // 날: 금 · 토에 몰리고 쉬는 날이 있다 / 시각: 저녁 7시 ~ 새벽 2시에 몰린다 / 방송국: 1위부터 0.62 배씩
+  const dw = Array.from({ length: days }, (_, j) => {
     const wd = weekday(mo.y, mo.m, j + 1);
-    return r() < 0.3 ? 0 : (0.15 + r() * 1.3) * (wd === 5 || wd === 6 ? 1.35 : 0.85);
+    return r() < 0.06 ? 0 : (0.35 + r()) * (wd === 5 || wd === 6 ? 1.5 : 1);
   });
-  const ws = w.reduce((a, v) => a + v, 0) || 1;
-  const dGifts = w.map((v) => Math.round((total * v) / ws));
-  const dCount = w.map((v) => (v ? Math.max(1, Math.round((cnt * mf * v) / ws)) : 0));
-  const count = dCount.reduce((a, v) => a + v, 0);
-  const dStreams = w.map((v) => (v ? Math.min(bc, 1 + Math.floor(r() * 3)) : 0));
-  const sentDays = w.filter((v) => v > 0).length;
+  const hw = Array.from({ length: 24 }, (_, h) => (h >= 19 || h < 2 ? 0.7 + r() : h < 5 || h >= 15 ? 0.08 + r() * 0.12 : 0.02 * r()));
+  const sw = pool.map((_, i) => Math.pow(0.62, i));
 
-  // 시간대별: 저녁 7시 ~ 새벽 2시에 몰림
-  const hw = Array.from({ length: 24 }, (_, h) => (h > 18 || h < 3 ? 0.6 + r() : 0.1 * r()));
-  const hs = hw.reduce((a, v) => a + v, 0);
-  const hGifts = hw.map((v) => Math.round((total * v) / hs));
-  const hCount = hw.map((v) => Math.round((count * v) / hs));
-  const hStreams = hw.map((v) => Math.max(0, Math.round(v * Math.min(bc, 4))));
-  const chats = hw.map((v) => Math.round((v * 0.8 + 0.15 * r()) * count * 1.2));
-
-  // 후원한 방송국 (기획서: 1위부터 0.62 배씩)
-  const stCount = Math.min(SOOP_HAND.length, bc);
-  const stRaw = Array.from({ length: stCount }, (_, i) => {
-    const si = (k * 3 + i * 7) % SOOP_HAND.length;
-    return { si, v: Math.round(total * 0.4 * Math.pow(0.62, i)) + 20 };
+  const raw: Omit<GiftEvent, "amount">[] = Array.from({ length: n }, (_, i) => {
+    const u = r();
+    return {
+      day: pick(dw, r()),
+      hour: pick(hw, r()),
+      // 방송국마다 최소 1건
+      st: i < pool.length ? i : pick(sw, r()),
+      kind: u < 0.84 ? "live" : u < 0.93 ? "vod" : "adb",
+    };
   });
-  const stTotal = stRaw.reduce((a, x) => a + x.v, 0) || 1;
-  const stations: StationRow[] = stRaw.map(({ si, v }) => ({
-    id: `s${si + 1}`,
-    name: SOOP_HAND[si][0],
-    avatar: `/images/wind-${(si % 20) + 1}.jpg`,
-    category: SOOP_HAND[si][2],
-    live: !SOOP_OFFLINE.has(si + 1),
-    gifts: v,
-    count: Math.round(v / 900) + 1,
-    share: Math.round((v / stTotal) * 1000) / 10,
-  }));
-  const bigDay = 1 + ((k * 5 + 5) % Math.max(1, days));
-  const biggestDay = Math.max(...dGifts);
-  // 한 번에 보낸 가장 큰 별풍선 (하루 합계의 30 ~ 60%)
-  const biggest = Math.round(biggestDay * (0.3 + r() * 0.3));
+  // 한 건 크기 — 큰 건이 가끔 섞이지만 한 건이 그래프를 다 차지하지는 않게
+  const weights = raw.map(() => 0.4 + Math.pow(r(), 3) * 2.2);
+  const ws = weights.reduce((a, v) => a + v, 0);
+  const events: GiftEvent[] = raw.map((e, i) => ({ ...e, amount: Math.max(1, Math.round((total * weights[i]) / ws)) }));
+  // 반올림 차이는 가장 큰 건에 더해 합계를 맞춘다
+  const diff = total - events.reduce((a, e) => a + e.amount, 0);
+  events.reduce((m, e) => (e.amount > m.amount ? e : m), events[0]).amount += diff;
 
-  const allDays = Array.from({ length: days }, (_, j) => `${j + 1}일`);
-  const hours = Array.from({ length: 24 }, (_, h) => `${h}시`);
+  const sumBy = <K extends string | number>(key: (e: GiftEvent) => K, val: (e: GiftEvent) => number) => {
+    const m = new Map<K, number>();
+    events.forEach((e) => m.set(key(e), (m.get(key(e)) ?? 0) + val(e)));
+    return m;
+  };
+  const arr = <T,>(len: number, f: (i: number) => T): T[] => Array.from({ length: len }, (_, i) => f(i));
+  const dayKind = (kind: GiftKind) => {
+    const m = sumBy((e) => (e.kind === kind ? e.day : -1), (e) => e.amount);
+    return arr(days, (j) => m.get(j) ?? 0);
+  };
+  const dayCount = sumBy((e) => e.day, () => 1);
+  const hourGift = sumBy((e) => e.hour, (e) => e.amount);
+  const hourCount = sumBy((e) => e.hour, () => 1);
+  const stGift = sumBy((e) => e.st, (e) => e.amount);
+  const stCount = sumBy((e) => e.st, () => 1);
+
+  const count = events.length;
+  const sentDays = new Set(events.map((e) => e.day)).size;
+  const stationCount = new Set(events.map((e) => e.st)).size;
+
+  const stations: StationRow[] = pool
+    .map((si, i) => ({
+      id: `s${si + 1}`,
+      name: SOOP_HAND[si][0],
+      avatar: `/images/wind-${(si % 20) + 1}.jpg`,
+      category: SOOP_HAND[si][2],
+      live: !SOOP_OFFLINE.has(si + 1),
+      gifts: stGift.get(i) ?? 0,
+      count: stCount.get(i) ?? 0,
+      share: Math.round(((stGift.get(i) ?? 0) / total) * 1000) / 10,
+    }))
+    .filter((x) => x.count > 0)
+    .sort((a, b) => b.gifts - a.gifts);
+
+  const biggest = events.reduce((m, e) => (e.amount > m.amount ? e : m), events[0]);
+  const stName = (i: number) => SOOP_HAND[pool[i]][0];
+
+  const allDays = arr(days, (j) => `${j + 1}일`);
+  const s = (name: string, type: GraphSeries["type"], values: number[], on: boolean, color: string, unit: string, color2?: string, own?: boolean): GraphSeries => ({ name, type, values, on, color, unit, color2, own });
+
+  const wdGift = arr(7, (w) => events.filter((e) => weekday(mo.y, mo.m, e.day + 1) === w).reduce((a, e) => a + e.amount, 0));
+  const topWd = wdGift
+    .map((v, w) => [v, w] as const)
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, 2)
+    .map(([, w]) => WD[w])
+    .sort((a, b) => WD.indexOf(a) - WD.indexOf(b));
+  const donationBand = band(arr(24, (h) => hourGift.get(h) ?? 0));
+  const [b0, b1] = donationBand.split(" ~ ").map((t) => Number(t.slice(0, 2)));
+  const clock12 = (h: number) => (h === 0 || h === 24 ? "자정" : h < 6 ? `새벽 ${h}시` : h < 12 ? `오전 ${h}시` : h === 12 ? "낮 12시" : h < 18 ? `오후 ${h - 12}시` : `저녁 ${h - 12}시`);
+  const topShare = stations[0] ? Math.round((stations[0].gifts / total) * 100) : 0;
 
   return {
     label: mo.label,
-    sentDays,
     total,
     count,
+    sentDays,
+    stationCount,
     summary: [
-      { label: "별풍선", value: fmt(total), unit: "개" },
-      { label: "별풍선 횟수", value: fmt(count), unit: "회" },
-      { label: "별풍선을 보낸 방송국", value: fmt(bc), unit: "곳" },
-      { label: "별풍선을 보낸 날", value: fmt(sentDays), unit: "일" },
-      { label: "가장 큰 별풍선", value: fmt(biggest), unit: "개", sub: `${stations[0]?.name ?? "-"} · ${mo.m}월 ${bigDay}일` },
+      { label: "후원", value: fmt(total), unit: "개" },
+      { label: "후원 횟수", value: fmt(count), unit: "회" },
+      { label: "후원을 보낸 방송국", value: fmt(stationCount), unit: "곳" },
+      { label: "후원을 보낸 날", value: fmt(sentDays), unit: "일" },
+      { label: "가장 큰 후원", value: fmt(biggest.amount), unit: "개", sub: `${stName(biggest.st)} · ${mo.m}월 ${biggest.day + 1}일` },
     ],
     daily: {
-      chart: { balloons: dGifts, viewers: dCount, broadcasts: dStreams, xLabels: pickLabels(allDays, 7) },
-      labels: label,
-      kpis: [
-        { key: "balloon", label: "이 달 별풍선", short: "별풍선", value: total, subLabel: "하루 최고", sub: biggestDay },
-        { key: "viewer", label: "후원 횟수", short: "횟수", value: count, subLabel: "하루 최고", sub: Math.max(...dCount) },
-        { key: "broadcast", label: "후원한 방송", short: "방송", value: bc, subLabel: "하루 최고", sub: Math.max(...dStreams) },
+      series: [
+        s("후원", "bar", dayKind("live"), true, "var(--soop-bar-top)", "개", "var(--soop-bar-bottom)"),
+        s("VOD 후원", "line", dayKind("vod"), false, "var(--ds-tertial)", "개", undefined, true),
+        s("애드벌룬", "line", dayKind("adb"), false, "var(--chart-adb)", "개", undefined, true),
+        s("횟수", "line", arr(days, (j) => dayCount.get(j) ?? 0), false, "var(--chart-don)", "회", undefined, true),
       ],
+      xLabels: pickLabels(allDays, 8),
       slots: allDays.map((d, j) => `${mo.m}월 ${d} (${WD[weekday(mo.y, mo.m, j + 1)]})`),
     },
     hourly: {
-      chart: { balloons: hGifts, viewers: hCount, broadcasts: hStreams, xLabels: ["0시", "3시", "6시", "9시", "12시", "15시", "18시", "21시"] },
-      labels: label,
-      kpis: [
-        { key: "balloon", label: "가장 많은 시간 별풍선", short: "최고 시간", value: Math.max(...hGifts), subLabel: "이 달 합계", sub: total },
-        { key: "viewer", label: "가장 많은 시간 횟수", short: "최고 횟수", value: Math.max(...hCount), subLabel: "이 달 합계", sub: count },
-        { key: "broadcast", label: "한 시간 최다 방송", short: "최다 방송", value: Math.max(...hStreams), subLabel: "보낸 방송국", sub: bc },
+      series: [
+        s("후원", "bar", arr(24, (h) => hourGift.get(h) ?? 0), true, "var(--soop-bar-top)", "개", "var(--soop-bar-bottom)"),
+        s("횟수", "line", arr(24, (h) => hourCount.get(h) ?? 0), true, "var(--chart-don)", "회", undefined, true),
       ],
-      slots: hours.map((_, h) => `${h}시 – ${(h + 1) % 24}시`),
-      band: band(hGifts),
+      xLabels: ["0시", "3시", "6시", "9시", "12시", "15시", "18시", "21시"],
+      slots: arr(24, (h) => `${h}시 – ${(h + 1) % 24}시`),
     },
     stations,
     ai: {
-      summary: "주로 저녁 8시~새벽 1시 사이, 금 · 토요일에 후원이 집중됐어요. 한 곳의 방송에 오래 머무는 편이고 큰 후원은 이벤트성 미션에 몰려 있어요.",
-      kpis: [
-        { label: "후원 횟수", value: fmt(count), unit: "회" },
-        { label: "후원한 날", value: fmt(sentDays), unit: "일" },
-        { label: "채팅 수", value: fmt(count * 14), unit: "개" },
-        { label: "채팅한 날", value: fmt(Math.min(days, sentDays + 4)), unit: "일" },
-      ],
-      donationBand: band(hCount),
-      chatBand: band(chats),
-      topics: AI_TOPICS.map(([title, desc], i) => ({ title, desc, pct: Math.round(34 * Math.pow(0.68, i) + 4 + r() * 3) })),
-      watch: stations.slice(0, 5).map((s, i) => ({ name: s.name, gifts: Math.round(total * 0.3 * Math.pow(0.6, i)) + 30, chats: Math.round(count * 14 * 0.28 * Math.pow(0.62, i)) + 12 })),
+      summary: `주로 ${clock12(b0)}~${clock12(b1)} 사이, ${topWd.join(" · ")}요일에 후원이 집중됐어요. ${
+        topShare >= 35 ? `후원의 ${topShare}%를 ${stations[0].name} 방송에 보낼 만큼 한 곳에 오래 머무는 편이에요.` : "여러 방송을 돌며 고르게 후원하는 편이에요."
+      } 가장 큰 후원은 ${mo.m}월 ${biggest.day + 1}일 ${stName(biggest.st)} 방송이었어요.`,
     },
   };
 }
@@ -875,23 +919,25 @@ export async function getDonorDetail(id: string): Promise<DonorDetail> {
   const privacy: DonorPrivacy = k + 1 === D_SELF ? "self" : D_PRIVATE.has(k + 1) ? "private" : "public";
   // 기획서 total(하루 기준) × 15 = 이번 달
   const monthly = Math.round(99691 * Math.pow(0.955, k) * (0.9 + r() * 0.2) * 15);
-  // 한 달 후원 횟수 (기획서 cnt 4 ~ 94 에 하루 단위 분포를 얹는다)
-  const cnt = 30 + Math.floor(r() * 90);
-  const bc = 3 + Math.floor(r() * 10);
-  const months = Array.from({ length: HISTORY_DEPTH.month }, (_, off) => donorMonth(id, k, monthly, cnt, bc, off));
-  const history = months.map((m) => ({ label: m.label, gifts: m.total, count: m.count, stations: bc, days: m.sentDays }));
+  // 한 달 후원 횟수 (기획서 58회 · 31일 — 거의 매일 보낸다)
+  const cnt = 60 + Math.floor(r() * 50);
+  // 후원하는 방송국 6 ~ 14곳 (기획서 14곳)
+  const poolSize = 6 + Math.floor(r() * 9);
+  const pool = Array.from({ length: poolSize }, (_, i) => (k * 3 + i * 7) % SOOP_HAND.length);
+  const months = Array.from({ length: HISTORY_DEPTH.month }, (_, off) => donorMonth(id, k, monthly, cnt, pool, off));
+  const handle = privacy === "self" ? DUMMY_SELF.handle : `fan_${100 + k * 3}`;
   return {
     id,
     name: privacy === "self" ? DUMMY_SELF.name : donorName(k),
-    handle: privacy === "self" ? DUMMY_SELF.handle : `fan_${100 + k * 3}`,
+    handle,
     avatar: avatarOf(`fan${k}`, 1),
     privacy,
     rank: k + 1,
-    monthGifts: monthly,
-    totalGifts: history.reduce((a, h) => a + h.gifts, 0),
+    monthGifts: months[0].total,
+    totalGifts: months.reduce((a, m) => a + m.total, 0),
     updatedAt: UPDATED_AT,
+    url: `https://ch.sooplive.co.kr/${handle}`,
     months,
-    history,
   };
 }
 

@@ -25,6 +25,7 @@ import {
 import { fmt } from "@/lib/format";
 import {
   DataTable,
+  ExtIcon,
   DetailPage,
   DetailTabs,
   FanTable,
@@ -195,15 +196,6 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
 }
 
 type Word = { gift: string; unit: string; place: string; platform: string };
-
-/** 새 창 화살표 ↗ */
-function ExtIcon() {
-  return (
-    <svg className={styles.extIcon} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M8 16 16 8M9.5 8H16v6.5" />
-    </svg>
-  );
-}
 
 /* ───────── 지금 방송 카드 — 방송국 정보 탭 맨 위 (기획서) ─────────
    지표마다 칸 하나(시청자 · 오늘 후원 · 즐겨찾기 · 방송 시간), 순위는 값 아래 줄에
@@ -543,19 +535,16 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
       label: "날짜",
       width: 96,
       align: "left",
+      // 날짜는 글자 칸 규격(500 13) — 이름 · 제목 굵기(600 14)를 쓰면 다른 표 날짜 칸과 달랐다
       render: (r) => (
-        <span className={styles.cellMain}>
-          <span>{r.date}</span>
+        <>
+          {r.date}
           <span
-            className={
-              r.weekday === "토" || r.weekday === "일"
-                ? styles.weekend
-                : styles.cellSub
-            }
+            className={`${styles.cellWd} ${r.weekday === "토" || r.weekday === "일" ? styles.weekend : ""}`}
           >
             {r.weekday}
           </span>
-        </span>
+        </>
       ),
     },
     {
@@ -578,16 +567,26 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
       render: (r) => r.category,
     },
     {
+      // 방송 시간 · 방송 길이는 칸을 나눈다(TwitchTracker · SullyGnome 방송 기록 표) — 한 칸에 "· 길이"로 이으면 구분이 안 됐다
       key: "time",
       label: "방송 시간",
-      width: 160,
+      width: 140,
       align: "left",
-      render: (r) => (
-        <>
-          {r.time}
-          <span className={styles.cellSub}>{fmtHm(r.minutes)}</span>
-        </>
-      ),
+      font: "mono",
+      render: (r) =>
+        r.live ? (
+          <>
+            {r.time.split("~")[0].trim()} ~ <span className={styles.cellLive}>방송 중</span>
+          </>
+        ) : (
+          r.time
+        ),
+    },
+    {
+      key: "len",
+      label: "방송 길이",
+      width: 110,
+      render: (r) => fmtHm(r.minutes),
     },
     {
       key: "peak",
@@ -599,7 +598,8 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
       key: "gift",
       label: `${word.gift}(${word.unit})`,
       width: 130,
-      render: (r) => <b className={rs.f_main}>{fmt(r.gifts)}</b>,
+      font: "main",
+      render: (r) => fmt(r.gifts),
     },
   ];
   return (
@@ -624,9 +624,55 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
 /** 한 달 방송 시간표 — 세로 날짜 · 가로 2시 ~ 다음 날 1시. 칸 색: 방송(45분 이상) · 일부 · 방송 안 함 */
 const HEAT_HOURS = Array.from({ length: 24 }, (_, i) => (i + 2) % 24);
 
+/** 시간 칸 → 이어진 막대 조각. 같은 색이 이어지면 한 조각, 방송이 이어지는 동안은 틈 없이 붙고 앞 · 끝만 둥글게 */
+function heatRuns(cells: number[]) {
+  const out: { from: number; to: number; on: boolean; s: boolean; e: boolean }[] = [];
+  cells.forEach((v, i) => {
+    if (v <= 0) return;
+    const on = v >= 0.75;
+    const last = out[out.length - 1];
+    if (last && last.to === i && last.on === on) last.to = i + 1;
+    else out.push({ from: i, to: i + 1, on, s: !(last && last.to === i), e: true });
+  });
+  out.forEach((g, k) => {
+    const next = out[k + 1];
+    g.e = !(next && next.from === g.to);
+  });
+  return out;
+}
+
+/** 이어진 방송 한 덩어리의 시각 글자 — 첫 "방송" 칸부터 끝까지. 4시간 이상이면 "19:00 ~ 23:00", 2시간 이상이면 "19:00", 더 짧으면 글자 없음. 전날에서 이어진 새벽 줄은 "~ 04:00" */
+function heatLabels(runs: ReturnType<typeof heatRuns>) {
+  const out: { from: number; to: number; text: string }[] = [];
+  let i = 0;
+  while (i < runs.length) {
+    let j = i;
+    while (!runs[j].e) j++;
+    const block = runs.slice(i, j + 1);
+    const first = block.find((g) => g.on);
+    if (first) {
+      const to = runs[j].to;
+      const hm = (k: number) => `${String(HEAT_HOURS[k % 24]).padStart(2, "0")}:00`;
+      const len = to - first.from;
+      // 맨 앞(2시)에서 시작하는 줄은 전날 밤 방송이 이어진 것 — 시작 시각 대신 끝 시각 "~ 04:00"
+      const text =
+        first.from === 0
+          ? len >= 2
+            ? `~ ${hm(to)}`
+            : ""
+          : len >= 4
+            ? `${hm(first.from)} ~ ${hm(to)}`
+            : len >= 2
+              ? hm(first.from)
+              : "";
+      if (text) out.push({ from: first.from, to, text });
+    }
+    i = j + 1;
+  }
+  return out;
+}
+
 function Heatmap({ month, name }: { month: RecordMonth; name: string }) {
-  const level = (v: number) =>
-    v >= 0.75 ? styles.heatOn : v > 0 ? styles.heatPart : "";
   return (
     <Section
       title="방송 시간표"
@@ -655,12 +701,23 @@ function Heatmap({ month, name }: { month: RecordMonth; name: string }) {
           role="img"
           aria-label={`${name} ${month.label} 방송 시간표`}
         >
-          <span />
-          {HEAT_HOURS.map((h, i) => (
-            <span key={i} className={styles.heatHour}>
-              {i % 3 === 0 ? `${h}시` : ""}
-            </span>
-          ))}
+          {/* 시간 눈금 — 3시간마다, 트랙과 같은 폭 위에 놓는다 */}
+          <div className={styles.heatAxis}>
+            <span />
+            <div className={styles.heatAxisTrack}>
+              {HEAT_HOURS.map((h, i) =>
+                i % 3 === 0 ? (
+                  <span
+                    key={i}
+                    className={styles.heatHour}
+                    style={{ left: `${(i / 24) * 100}%` }}
+                  >
+                    {h}시
+                  </span>
+                ) : null,
+              )}
+            </div>
+          </div>
           {month.heat.map((row) => (
             <div key={row.day} className={styles.heatRow}>
               <span
@@ -668,13 +725,32 @@ function Heatmap({ month, name }: { month: RecordMonth; name: string }) {
               >
                 {row.day}일 <small>{row.wd}</small>
               </span>
-              {row.cells.map((v, i) => (
-                <span
-                  key={i}
-                  className={`${styles.heatCell} ${level(v)}`}
-                  title={`${row.day}일 ${HEAT_HOURS[i]}시 · ${v >= 0.75 ? "방송" : v > 0 ? "일부" : "방송 안 함"}`}
-                />
-              ))}
+              <div className={styles.heatTrack}>
+                {heatRuns(row.cells).map((g) => (
+                  <span
+                    key={g.from}
+                    className={`${styles.heatBar} ${g.on ? styles.heatOn : styles.heatPart} ${g.s ? styles.heatS : ""} ${g.e ? styles.heatE : ""}`}
+                    style={{
+                      left: `${(g.from / 24) * 100}%`,
+                      width: `${((g.to - g.from) / 24) * 100}%`,
+                    }}
+                    title={`${row.day}일 ${HEAT_HOURS[g.from]}시 ~ ${HEAT_HOURS[g.to % 24]}시 · ${g.on ? "방송" : "일부"}`}
+                  />
+                ))}
+                {heatLabels(heatRuns(row.cells)).map((l) => (
+                  <span
+                    key={`t${l.from}`}
+                    className={styles.heatTime}
+                    style={{
+                      left: `${(l.from / 24) * 100}%`,
+                      width: `${((l.to - l.from) / 24) * 100}%`,
+                    }}
+                    aria-hidden="true"
+                  >
+                    {l.text}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
