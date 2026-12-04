@@ -26,13 +26,16 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
             <li key={p.id}>
               <Link href={postPathByTitle(p.title)} className={styles.postRow}>
                 <TopicLabel label={p.topic} />
-                <span className={styles.postTitle}>{p.title}</span>
-                <span className={styles.postMeta}>
-                  <span className={styles.metaIcon}>
+                {/* 제목 바로 옆에 댓글 수 — 제목이 길면 제목만 말줄임 */}
+                <span className={styles.postTitleWrap}>
+                  <span className={styles.postTitle}>{p.title}</span>
+                  <span className={`${styles.metaIcon} ${styles.postComments}`}>
                     <ChatIcon />
                     <span className="sr-only">댓글</span>
                     {p.comments}
                   </span>
+                </span>
+                <span className={styles.postMeta}>
                   <span className={styles.metaIcon}>
                     <ClockIcon />
                     {p.ago}

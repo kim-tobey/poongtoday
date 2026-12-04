@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/ui/AppLink";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type AnimationEvent } from "react";
 import { ChatIcon, UsersIcon } from "@/components/ui/StatIcons";
 import { Avatar, TopicLabel } from "@/components/ui";
 import type { HomeData, HotLive as HotItem } from "@/data/home";
@@ -10,7 +10,7 @@ import { MiniTag, SectionHead } from "./parts";
 import styles from "./home.module.css";
 
 /** 1위 → 2위 → 3위 강조가 넘어가는 간격 */
-const ROLL_MS = 3500;
+const ROLL_MS = 2800;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const mmss = (s: number) => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
@@ -31,7 +31,8 @@ function topThree(items: HotItem[], slot: number) {
 
 /**
  * HOT 라이브 랭킹 3 (기획서 내용 그대로) — 시청자나 채팅이 평소보다 급격히 늘어난 채널.
- * 후보 9개 중 10분마다 급증률 상위 3개를 다시 뽑고, 3.5초마다 1위 → 2위 → 3위를 차례로 강조한다.
+ * 후보 9개 중 10분마다 급증률 상위 3개를 다시 뽑고, 강조 칸 테두리를 파란 선이 2.8초에 한 바퀴 돌아 꽉 차면
+ * 다음 칸(1위 → 2위 → 3위)으로 넘어간다. 선은 머리가 진하고 꼬리가 옅은 혜성 모양, 속도는 천천히 → 빠르게 → 천천히.
  * 마우스를 올리거나 포커스 · 일시정지 · 동작 줄이기면 강조 순환이 멈춘다.
  */
 export default function HotLive({ hot }: { hot: HomeData["hot"] }) {
@@ -61,12 +62,12 @@ export default function HotLive({ hot }: { hot: HomeData["hot"] }) {
     return () => clearInterval(t);
   }, [hot.cycleSeconds]);
 
+  // 강조 칸 테두리를 파란 선이 한 바퀴 돌아 꽉 채우면(animationend) 다음 칸으로 — 멈추면 선도 그 자리에서 멈춘다
   const paused = hovered || focused || stopped || reduced;
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % 3), ROLL_MS);
-    return () => clearInterval(t);
-  }, [paused]);
+  // 선이 꽉 차면 다음 칸으로
+  const onRingEnd = (e: AnimationEvent<SVGSVGElement>) => {
+    if (e.animationName.includes("hotRingFill")) setActive((a) => (a + 1) % 3);
+  };
 
   return (
     <section className={`${styles.card} ${styles.hotBox}`} aria-labelledby="hot-title">
@@ -103,6 +104,30 @@ export default function HotLive({ hot }: { hot: HomeData["hot"] }) {
           const what = r.kind === "v" ? "시청자가" : "채팅이";
           return (
             <li key={r.name} className={styles.hotRow} data-active={i === active}>
+              {i === active ? (
+                <svg
+                  key={`${slot}-${active}`}
+                  className={styles.hotRing}
+                  data-paused={paused}
+                  style={{ ["--roll" as string]: `${ROLL_MS}ms` }}
+                  aria-hidden="true"
+                  onAnimationEnd={onRingEnd}
+                >
+                  {/* 지나온 선 (옅게) */}
+                  <rect className={styles.hotRingLine} pathLength={100} rx="12" ry="12" />
+                  {/* 혜성 꼬리 — 머리 쪽일수록 짧고 진한 조각을 겹친다 */}
+                  {[28, 14, 5].map((len) => (
+                    <rect
+                      key={len}
+                      className={styles.hotRingTail}
+                      pathLength={100}
+                      rx="12"
+                      ry="12"
+                      style={{ ["--len" as string]: len }}
+                    />
+                  ))}
+                </svg>
+              ) : null}
               <Link
                 href="/streamer/s16"
                 className={styles.hotRowLink}

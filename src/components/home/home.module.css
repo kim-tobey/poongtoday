@@ -652,16 +652,90 @@
 }
 
 .hotRow {
+  position: relative;
   border: 1px solid var(--line);
   border-radius: var(--r-12);
   background: var(--card);
-  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  transition: border-color 0.3s, background 0.3s;
 }
 
 .hotRow[data-active="true"] {
-  border-color: var(--accent);
   background: var(--card-hover);
-  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* 강조 칸 테두리를 도는 파란 선 — 왼쪽 위에서 시계 방향으로 --roll 동안 한 바퀴 채운다 (테두리 1px 위에 2px 선 · 끝은 둥글게) */
+.hotRing {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hotRing rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.hotRingLine,
+.hotRingTail {
+  stroke: var(--accent);
+  stroke-width: 2;
+  /* 처음엔 천천히 → 가운데 빠르게 → 끝에서 살짝 느리게 (모든 조각이 같은 곡선이라 함께 움직인다) */
+  animation-duration: var(--roll, 2.8s);
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+/* 지나온 선: 옅게(20%) 시작해 꽉 찰수록 진해진다 */
+.hotRingLine {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  stroke-opacity: 0.2;
+  animation-name: hotRingFill;
+}
+
+/* 꼬리 조각: 길이 --len 인 조각의 끝이 선 끝(머리)과 같이 간다. 긴 조각은 옅게, 짧은 조각은 진하게 겹쳐 혜성처럼 */
+.hotRingTail {
+  stroke-dasharray: calc(var(--len) * 1px) calc((100 - var(--len)) * 1px);
+  stroke-dashoffset: calc(var(--len) * 1px);
+  stroke-opacity: calc(0.18 + (30 - var(--len)) / 40);
+  animation-name: hotRingTail;
+}
+
+.hotRing[data-paused="true"] rect {
+  animation-play-state: paused;
+}
+
+@keyframes hotRingFill {
+  to {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes hotRingTail {
+  to {
+    stroke-dashoffset: calc((var(--len) - 100) * 1px);
+  }
+}
+
+/* 동작 줄이기: 선이 돌지 않고 강조 칸 테두리만 파랗게 */
+@media (prefers-reduced-motion: reduce) {
+  .hotRingLine {
+    animation: none;
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+  }
+
+  .hotRingTail {
+    display: none;
+  }
 }
 
 /* 순위 | 프사 | 이름 · 플랫폼 / 급증 이유 (두 줄) */
@@ -675,7 +749,10 @@
   align-items: center;
   column-gap: 10px;
   row-gap: 2px;
-  padding: 10px 12px;
+  /* 칸 높이 80 (테두리 1 + 여백 18 + 프사 40 + 여백 18 + 테두리 1) — 박스 아래 빈 곳을 채운다 */
+  min-height: 78px;
+  align-content: center;
+  padding: 9px 12px;
   color: inherit;
 }
 
@@ -961,6 +1038,25 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* 최신글: 제목 + 댓글 수를 한 덩어리로 (제목만 줄어든다) */
+.postTitleWrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.postTitleWrap .postTitle {
+  flex: 0 1 auto;
+}
+
+.postComments {
+  flex: none;
+  font: 500 12px/16px var(--font-sans);
+  color: var(--text-3);
 }
 
 .postMeta {
