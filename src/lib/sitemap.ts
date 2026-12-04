@@ -259,7 +259,7 @@ export const NAV: NavItem[] = [
     ],
   },
   { label: "엑셀 랭킹", href: "/excel" },
-  { label: "커뮤니티", href: "/community/live", match: ["/community"] },
+  { label: "커뮤니티", href: "/community/live", match: ["/community"], badge: "NEW" },
   { label: "포인트 상점", href: "/shop" },
   { label: "미니게임", href: "/minigame", badge: "BETA" },
 ];

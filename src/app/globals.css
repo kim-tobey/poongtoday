@@ -101,6 +101,14 @@
   --r-20: 20px;
   --r-24: 24px;
   --r-pill: 9999px;
+
+  /* 영상 배너 칸 (엑셀 랭킹) — SOOP 메인 배너처럼 테마와 상관없이 늘 짙은 칸 + 흰 글자 */
+  --hero-bg: #17191c;
+  --hero-text: #ffffff;
+  --hero-text-2: rgba(255, 255, 255, 0.72);
+  /* 배너 채널 이름(하늘색) · 프사 고리(파랑 → 하늘 → 민트) — SOOP 메인 배너 색 */
+  --hero-nick: #04cffb;
+  --hero-ring: linear-gradient(115deg, #0082ff 0%, #0a96ff 42%, #05bcff 56%, #00f0ff 76%, #40f7d7 89%, #82ffb0 100%);
 }
 
 :root,

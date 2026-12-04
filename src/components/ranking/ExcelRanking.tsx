@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import Image from "next/image";
 import { Avatar } from "@/components/ui";
+import { CoinIcon, CrownIcon, LiveIcon, UsersIcon } from "@/components/ui/StatIcons";
 import { EXCEL_TABS, type ExcelFunRow, type ExcelRanking as Data, type ExcelTeamRow } from "@/data/excel";
 import { FUN_HISTORY_VIEWS, FUN_PERIODS, rowsFor } from "@/data/funnation";
 import { hash, hashKey, historyLabel, type HistoryView } from "@/data/rand";
@@ -130,10 +132,12 @@ function PlatformPanel({
 
   const top = rk.ranked[0];
   const total = source.reduce((s, r) => s + r.gifts, 0);
+  // 요약 칸 머리 아이콘 — 합계는 SOOP = 별풍선(부문별 1위 카드와 같은 그림) · 원화 = 금색 ₩ 동전
+  const giftIcon = won ? <CoinIcon /> : <Image src="/images/ic-stat-today.png" alt="" width={16} height={16} />;
   const kpis = [
-    { label: `${periodText} 합계`, value: money(total), unit: won ? "" : "개" },
-    { label: top ? `1위 · ${top.name}` : "1위", value: top ? money(top.gifts) : "-", unit: won ? "" : "개" },
-    { label: "후원 발생 팀", value: fmt(source.filter((r) => r.gifts > 0).length), unit: "곳" },
+    { icon: giftIcon, label: `${periodText} 합계`, value: money(total), unit: won ? "" : "개" },
+    { icon: <CrownIcon />, label: top ? `1위 · ${top.name}` : "1위", value: top ? money(top.gifts) : "-", unit: won ? "" : "개" },
+    { icon: <UsersIcon />, label: "후원 발생 팀", value: fmt(source.filter((r) => r.gifts > 0).length), unit: "곳" },
   ];
 
   /* 1 · 2 · 3위 줄은 프사를 한 단계 크게 (미션 랭킹 아이콘처럼) */
@@ -255,10 +259,10 @@ function FunPanel({ data }: { data: Data["fun"] }) {
 
   const total = source.reduce((s, r) => s + r.gifts, 0);
   const kpis = [
-    { label: "방송 중인 방송국", value: fmt(data.live.length), unit: "곳" },
-    { label: "현재 시청자", value: fmt(data.live.reduce((s, r) => s + r.viewers, 0)), unit: "명" },
-    { label: `후원 합계 · ${pt.periodText}`, value: fmtWon(total) },
-    { label: "최고 시청자", value: fmt(Math.max(0, ...source.map((r) => r.maxViewers))), unit: "명" },
+    { icon: <LiveIcon />, label: "방송 중인 방송국", value: fmt(data.live.length), unit: "곳" },
+    { icon: <UsersIcon />, label: "현재 시청자", value: fmt(data.live.reduce((s, r) => s + r.viewers, 0)), unit: "명" },
+    { icon: <CoinIcon />, label: `후원 합계 · ${pt.periodText}`, value: fmtWon(total) },
+    { icon: <UsersIcon />, label: "최고 시청자", value: fmt(Math.max(0, ...source.map((r) => r.maxViewers))), unit: "명" },
   ];
 
   const identity = (r: Ranked<ExcelFunRow>, size: number) => (

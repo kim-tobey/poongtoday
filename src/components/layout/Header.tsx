@@ -11,7 +11,7 @@ import { Bell3D, Search3D } from "./Icons3D";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
-/** 메뉴 옆 작은 배지 — BETA · AI 모두 빨강 → 보라 그라데이션 */
+/** 메뉴 옆 작은 배지 — BETA · AI · NEW 모두 빨강 → 보라 그라데이션 */
 function NavBadge({ text }: { text: string }) {
   return <span className={`${styles.badge} ${styles.badgeBeta}`}>{text}</span>;
 }

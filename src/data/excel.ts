@@ -44,6 +44,12 @@ export interface ExcelHeroSlide {
   vid: string;
   title: string;
   channel: string;
+  /** 방송인 프사 (SOOP 방송국 로고) */
+  avatar: string;
+  /** 지금 시청자 수 */
+  viewers: number;
+  /** 방송 라벨 (SOOP 카테고리 · 태그, "한국어" · "드롭스" 제외 앞에서 3개) */
+  tags: string[];
 }
 
 export interface ExcelRanking {
@@ -68,11 +74,16 @@ const YOUTUBE_BASE: [string, number][] = [
   ["YS컴퍼니", 10119100], ["퍼퓸스쿨", 8414250], ["러브이크루", 5703800], ["골드에이블", 524000], ["[DE엔터] 은정은", 0],
 ];
 
-/** 기획서 엑셀 배너 영상 3개 (제목은 유튜브 원제 대신 고정 문구) */
+/** 엑셀 배너 — 영상은 K-pop 걸그룹 공식 뮤직비디오(퍼가기 허용 확인), 방송인 · 프사 · 제목 · 라벨 · 시청자 수는
+ *  SOOP 메인에 떠 있던 실제 생방송에서 가져왔다 (2026-12-04 오후 · 데모) */
+const SOOP_LOGO = (id: string) => `https://stimg.sooplive.com/LOGO/${id.slice(0, 2)}/${id}/m/${id}.webp`;
 const HERO_SLIDES: ExcelHeroSlide[] = [
-  { vid: "bcA0LNHAhLo", title: "YM상사 시즌7 11화 조기퇴근데이 (11.21 15:51)", channel: "엑셀방송" },
-  { vid: "MPyvBYaCoLc", title: "김인호x이노레이블 시즌3 1화 뉴멤버데이", channel: "엑셀방송" },
-  { vid: "H8Gu1XYh_BE", title: "방앗간 4화 엽전쟁탈전 다우닝x혜루찡x이나x지니x하온x유누x미도x선하x핵찌x유이...", channel: "엑셀방송" },
+  { vid: "Y8JFxS1HlDo", channel: "두막이!", avatar: SOOP_LOGO("doomakii"), title: "[JUP] 뽀셰프 요리먹기 제삿밥 w.오래 뽀득 도담", tags: ["뮤직", "댄스", "보라"], viewers: 464 },
+  { vid: "pyf8cbqyfPs", channel: "뮤즈_MUSE", avatar: SOOP_LOGO("muse0116"), title: "15시) 말해줘 Yes or No #04 크루원 대표 특집! (w. 송소미 설레랑 설빈달 문모모)", tags: ["버추얼", "뮤즈", "꼬라지"], viewers: 787 },
+  { vid: "4TWR90KJl84", channel: "홍타쿠!", avatar: SOOP_LOGO("lhtlgm"), title: "AGF x 컬쳐랜드 탐방 미친 드롭스!", tags: ["AGF", "CC", "홍타쿠"], viewers: 3346 },
+  { vid: "Jh4QFaPmdss", channel: "챈나", avatar: SOOP_LOGO("chaenna02"), title: "[하데스] 소아온 안본눈 같이보기 드롭스 치킨 ㄹㅇ이가", tags: ["소드 아트 온라인", "버츄얼", "버튜버"], viewers: 2595 },
+  { vid: "kOHB85vDuow", channel: "설레랑", avatar: SOOP_LOGO("dnwnwjdqhr53"), title: "[어인섬] 뮤즈의 말해줘 Yes or No #04 크루원 대표 특집! (w. 송소미 설빈달 문모모)ㅣ뻐스시간🧡", tags: ["버추얼", "어인섬", "아침라디오"], viewers: 602 },
+  { vid: "11cta61wi0g", channel: "일루전_", avatar: SOOP_LOGO("boong99"), title: "[현장 중계] OWCS 월드 파이널 3일차", tags: ["오버워치", "OWCS", "옵챔스"], viewers: 1663 },
 ];
 
 const funRow = (c: CrewRow): ExcelFunRow => ({

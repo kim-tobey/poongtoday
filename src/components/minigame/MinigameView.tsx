@@ -53,7 +53,6 @@ export default function MinigameView({ data }: { data: MinigameData }) {
             <h2 id="mg-rank" className={`ds-h6 ${s.cardTitle}`}>
               주간 랭킹 TOP 10
             </h2>
-            <span className={f.demoNote}>예시 데이터</span>
           </div>
           <p className={s.reset}>
             이번 주 {data.weekLabel}
