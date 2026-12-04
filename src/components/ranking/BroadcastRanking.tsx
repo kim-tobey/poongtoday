@@ -115,7 +115,7 @@ export default function BroadcastRanking({ data, nav }: { data: Data; nav?: Reac
 
   const identity = (r: Ranked<Row>, size: number, mobile: boolean) => (
     <div className={styles.identity}>
-      <Avatar src={r.avatar} alt="" size={size} live={r.live} rank={r.rank} />
+      <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} live={r.live} rank={r.rank} />
       <div className={styles.identityText}>
         <div className={styles.nameLine}>
           <NameLink href={meta.detailHref}>{r.name}</NameLink>
@@ -137,8 +137,6 @@ export default function BroadcastRanking({ data, nav }: { data: Data; nav?: Reac
         {pt.controls}
       </RankingHead>
       <TabPanel tab={pt.tab}>
-        <TopCards items={tops} label={`${pt.periodText} 부문별 1위`} />
-
         <CategoryFilter
           categories={data.categories}
           category={rk.category}
@@ -147,8 +145,10 @@ export default function BroadcastRanking({ data, nav }: { data: Data; nav?: Reac
           onQuery={rk.setQuery}
           searchPlaceholder={`${meta.channelLabel} 검색`}
         />
+        <TopCards items={tops} label={`${pt.periodText} 부문별 1위`} />
 
         <RankingTable<Row>
+          podium
           caption={`${meta.liveTitle} (${pt.periodText}, ${rk.category})`}
           rows={rk.rows}
           columns={cfg.columns}

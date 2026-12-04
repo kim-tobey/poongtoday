@@ -373,3 +373,41 @@ export function BattleIcon() {
     </svg>
   );
 }
+
+/** 지금 방송 중 — 빨간 송출 아이콘 (가운데 점 + 양옆 전파 두 겹, 같은 스타일: 위아래 그라데이션) */
+export function LiveIcon() {
+  const id = `lv${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#ff8a7a" to="#e5383b" />
+      <circle cx="12" cy="12" r="3.4" fill={`url(#${id})`} />
+      <path
+        d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.4 4.4a10.7 10.7 0 0 0 0 15.2M19.6 4.4a10.7 10.7 0 0 1 0 15.2"
+        fill="none"
+        stroke={`url(#${id})`}
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** 원화 후원 합계 — 금색 동전 + 흰 ₩ (펀네이션처럼 원으로 세는 후원) */
+export function CoinIcon() {
+  const id = `cn${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <Grad id={id} from="#ffd36b" to="#f09a1a" />
+      <circle cx="12" cy="12" r="10.5" fill={`url(#${id})`} />
+      <circle cx="12" cy="12" r="7.8" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
+      <path
+        d="M7.4 8.2 9.2 16l2.8-6.4 2.8 6.4 1.8-7.8M6.8 11.4h10.4"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

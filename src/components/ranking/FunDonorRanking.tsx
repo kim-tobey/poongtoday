@@ -8,7 +8,8 @@ import { fmt, fmtWon } from "@/lib/format";
 import { FilterBar } from "./CategoryFilter";
 import { RankingHead, TabPanel } from "./RankingHead";
 import { RankingTable, type RankColumn } from "./RankingTable";
-import { Caption, Kpis, NameLink, PrivateName, RankChange, Tag, TopCards } from "./parts";
+import { CoinIcon, CrownIcon, HandIcon, UsersIcon } from "@/components/ui/StatIcons";
+import { Caption, Kpis, NameLink, PrivateName, RankChange, Tag } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -65,28 +66,17 @@ export default function FunDonorRanking({ data }: { data: Data }) {
     [changeKey],
   );
 
-  const tops = rk.ranked.slice(0, 3).map((r) => ({
-    title: `${r.rank}위`,
-    period: pt.periodText,
-    rank: r.rank,
-    avatar: { src: r.private ? undefined : r.avatar },
-    name: r.private ? "비공개 후원자" : r.name,
-    sub: r.private ? undefined : `최다 · ${r.target.name}`,
-    value: r.hideAmount ? "금액 비공개" : rk.sortKey === "count" ? fmt(r.count) : fmtWon(r.gifts),
-    unit: !r.hideAmount && rk.sortKey === "count" ? "회" : "",
-  }));
-
   const kpis = [
-    { label: "후원자", value: fmt(source.length), unit: "명" },
-    { label: `후원 합계 · ${pt.periodText}`, value: fmtWon(source.reduce((s, r) => s + r.gifts, 0)) },
-    { label: "후원 횟수", value: fmt(source.reduce((s, r) => s + r.count, 0)), unit: "회" },
-    { label: "1회 최대 후원", value: fmtWon(Math.max(0, ...source.map((r) => r.max))) },
+    { icon: <UsersIcon />, label: "후원자", value: fmt(source.length), unit: "명" },
+    { icon: <CoinIcon />, label: `후원 합계 · ${pt.periodText}`, value: fmtWon(source.reduce((s, r) => s + r.gifts, 0)) },
+    { icon: <HandIcon />, label: "후원 횟수", value: fmt(source.reduce((s, r) => s + r.count, 0)), unit: "회" },
+    { icon: <CrownIcon />, label: "1회 최대 후원", value: fmtWon(Math.max(0, ...source.map((r) => r.max))) },
   ];
 
   const who = (r: Ranked<Row>, size: number, mobile: boolean) =>
     r.private ? (
       <div className={styles.identity}>
-        <Avatar alt="비공개 후원자" size={size} rank={r.rank} />
+        <Avatar alt="비공개 후원자" size={r.rank <= 3 ? size + 10 : size} rank={r.rank} />
         <div className={styles.identityText}>
           <PrivateName />
           <div className={styles.sub}>후원자가 공개 범위를 제한했어요</div>
@@ -94,7 +84,7 @@ export default function FunDonorRanking({ data }: { data: Data }) {
       </div>
     ) : (
       <div className={styles.identity}>
-        <Avatar src={r.avatar} alt="" size={size} rank={r.rank} />
+        <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} rank={r.rank} />
         <div className={styles.identityText}>
           <NameLink href="/donor/d1">{r.name}</NameLink>
           <div className={styles.sub}>{mobile ? `최다 · ${r.target.name}` : "펀네이션 후원자"}</div>
@@ -111,12 +101,12 @@ export default function FunDonorRanking({ data }: { data: Data }) {
         {pt.controls}
       </RankingHead>
       <TabPanel tab={pt.tab}>
-        <TopCards items={tops} label={`${pt.periodText} 큰손 1~3위`} />
         <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="후원자 검색" />
         <Caption>
           후원자가 닉네임을 비공개로 바꾸면 이름과 상세 링크가 숨겨지고, 금액을 비공개로 바꾸면 금액이 보이지 않아요. {FUN_NOTE} ({FUN_STAMP})
         </Caption>
         <RankingTable<Row>
+          podium
           caption={`펀네이션 큰손 랭킹 (${pt.periodText})`}
           rows={rk.rows}
           columns={columns}

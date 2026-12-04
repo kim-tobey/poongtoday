@@ -8,7 +8,8 @@ import { fmt, fmtWon } from "@/lib/format";
 import { FilterBar } from "./CategoryFilter";
 import { EmptyState, RankingHead, TabPanel } from "./RankingHead";
 import { LiveMark, RankingTable, type RankColumn } from "./RankingTable";
-import { Caption, Kpis, RankChange, Tag, TopCards, ValueBar } from "./parts";
+import { CoinIcon, LiveIcon, UsersIcon } from "@/components/ui/StatIcons";
+import { Caption, Kpis, RankChange, Tag, ValueBar } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -61,27 +62,16 @@ export default function FunCrewRanking({ data }: { data: CrewRanking }) {
     [live, vmax, changeKey],
   );
 
-  const tops = rk.ranked.slice(0, 3).map((r) => ({
-    title: `${r.rank}위`,
-    period: pt.periodText,
-    rank: r.rank,
-    avatar: { src: r.avatar, live: live && r.live },
-    name: r.name,
-    sub: live ? r.title : r.platforms,
-    value: rk.sortKey === "viewers" ? fmt(live ? r.viewers : r.maxViewers) : rk.sortKey === "broadcasts" ? fmt(r.broadcasts) : fmtWon(r.gifts),
-    unit: rk.sortKey === "viewers" ? "명" : rk.sortKey === "broadcasts" ? "회" : "",
-  }));
-
   const kpis = [
-    { label: "방송 중인 크루", value: fmt(data.live.length), unit: "곳" },
-    { label: "현재 시청자", value: fmt(data.live.reduce((s, r) => s + r.viewers, 0)), unit: "명" },
-    { label: `후원 합계 · ${pt.periodText}`, value: fmtWon(source.reduce((s, r) => s + r.gifts, 0)) },
-    { label: "최고 시청자", value: fmt(Math.max(0, ...source.map((r) => r.maxViewers))), unit: "명" },
+    { icon: <LiveIcon />, label: "방송 중인 크루", value: fmt(data.live.length), unit: "곳" },
+    { icon: <UsersIcon />, label: "현재 시청자", value: fmt(data.live.reduce((s, r) => s + r.viewers, 0)), unit: "명" },
+    { icon: <CoinIcon />, label: `후원 합계 · ${pt.periodText}`, value: fmtWon(source.reduce((s, r) => s + r.gifts, 0)) },
+    { icon: <UsersIcon />, label: "최고 시청자", value: fmt(Math.max(0, ...source.map((r) => r.maxViewers))), unit: "명" },
   ];
 
   const identity = (r: Ranked<Row>, size: number) => (
     <div className={styles.identity}>
-      <Avatar src={r.avatar} alt="" size={size} live={live && r.live} rank={r.rank} />
+      <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} live={live && r.live} rank={r.rank} />
       <div className={styles.identityText}>
         <div className={styles.nameLine}>
           <span className={styles.name}>{r.name}</span>
@@ -112,12 +102,12 @@ export default function FunCrewRanking({ data }: { data: CrewRanking }) {
           <EmptyState title="지금 방송 중인 크루가 없어요" />
         ) : (
           <>
-            <TopCards items={tops} label={`${pt.periodText} 크루 1~3위`} />
             <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="크루 검색" />
             <Caption>
               {caption} {FUN_NOTE} ({FUN_STAMP})
             </Caption>
             <RankingTable<Row>
+              podium
               caption={`펀네이션 크루 랭킹 (${pt.periodText})`}
               rows={rk.rows}
               columns={columns}

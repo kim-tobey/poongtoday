@@ -159,6 +159,10 @@
   --medal-1: #f2b630;
   --medal-2: #a4b4c6;
   --medal-3: #cf8550;
+  /* 왼쪽 선은 금속 막대처럼 가운데보다 조금 위(35%)가 가장 밝고 위 · 아래 끝은 진하게 — 맨 위가 가장 밝으면 끝이 따로 떨어져 보인다 (금 단색은 노랑으로 읽혀서) */
+  --medal-1-line: linear-gradient(180deg, #d9981c 0%, #ffe39a 35%, #f2b630 60%, #b8780c 100%);
+  --medal-2-line: linear-gradient(180deg, #8d9db0 0%, #e3eaf2 35%, #a4b4c6 60%, #6f8094 100%);
+  --medal-3-line: linear-gradient(180deg, #b36a38 0%, #f0b98c 35%, #cf8550 60%, #8e5228 100%);
   --track: var(--ds-border-200);
   --tag: var(--ds-border-400); /* Tag 배경 #31354F */
 

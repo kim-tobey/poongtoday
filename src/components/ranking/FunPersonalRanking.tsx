@@ -8,7 +8,8 @@ import { fmt, fmtWon } from "@/lib/format";
 import { CategoryFilter, Chips, FilterGroup } from "./CategoryFilter";
 import { EmptyState, RankingHead, TabPanel } from "./RankingHead";
 import { LiveMark, RankingTable, type RankColumn } from "./RankingTable";
-import { Caption, Kpis, NameLink, RankChange, TopCards } from "./parts";
+import { CoinIcon, LiveIcon, ProfileViewIcon, UsersIcon } from "@/components/ui/StatIcons";
+import { Caption, Kpis, NameLink, RankChange } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -63,30 +64,19 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
     [history, changeKey],
   );
 
-  // 부문별 1위 (카테고리 · 검색과 상관없이 지금 기간 전체에서)
-  const best = (f: (r: Row) => number) => source.reduce<Row | undefined>((b, r) => (!b || f(r) > f(b) ? r : b), undefined);
-  const tD = best((r) => r.gifts);
-  const tV = best((r) => (live ? (r.viewers ?? 0) : r.maxViewers));
-  const tF = best((r) => r.followers);
-  const tops = [
-    { title: "후원 TOP", tone: "don" as const, row: tD, value: tD ? fmtWon(tD.gifts) : "-", unit: "" },
-    { title: "시청자 TOP", tone: "view" as const, row: tV, value: tV ? fmt(live ? (tV.viewers ?? 0) : tV.maxViewers) : "-", unit: "명" },
-    { title: "팔로워 TOP", tone: "hour" as const, row: tF, value: tF ? fmt(tF.followers) : "-", unit: "명" },
-  ].map((t) => ({ title: t.title, tone: t.tone, period: pt.periodText, avatar: { src: t.row?.avatar, live: t.row?.live && !history }, name: t.row?.name ?? "-", sub: t.row?.category, value: t.value, unit: t.unit }));
-
   const liveRows = data.live;
   const kpis = [
-    { label: "개인 크리에이터", value: fmt(data.total), unit: "명" },
-    { label: "지금 방송 중", value: fmt(liveRows.length), unit: "명" },
-    { label: "현재 시청자", value: fmt(liveRows.reduce((s, r) => s + (r.viewers ?? 0), 0)), unit: "명" },
-    { label: `후원 합계 · ${pt.periodText}`, value: fmtWon(source.reduce((s, r) => s + r.gifts, 0)) },
+    { icon: <ProfileViewIcon />, label: "개인 크리에이터", value: fmt(data.total), unit: "명" },
+    { icon: <LiveIcon />, label: "지금 방송 중", value: fmt(liveRows.length), unit: "명" },
+    { icon: <UsersIcon />, label: "현재 시청자", value: fmt(liveRows.reduce((s, r) => s + (r.viewers ?? 0), 0)), unit: "명" },
+    { icon: <CoinIcon />, label: `후원 합계 · ${pt.periodText}`, value: fmtWon(source.reduce((s, r) => s + r.gifts, 0)) },
   ];
 
   const identity = (r: Ranked<Row>, size: number, mobile: boolean) => {
     const onAir = r.live && !history;
     return (
       <div className={styles.identity}>
-        <Avatar src={r.avatar} alt="" size={size} live={onAir} rank={r.rank} />
+        <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} live={onAir} rank={r.rank} />
         <div className={styles.identityText}>
           <div className={styles.nameLine}>
             <NameLink href="/ch/y1">{r.name}</NameLink>
@@ -115,7 +105,6 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
           <EmptyState title="지금 방송 중인 개인 크리에이터가 없어요" />
         ) : (
           <>
-            <TopCards items={tops} label={`${pt.periodText} 부문별 1위`} />
             <CategoryFilter
               categories={FUN_CATEGORIES}
               category={rk.category}
@@ -132,6 +121,7 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
               {caption} ({FUN_STAMP})
             </Caption>
             <RankingTable<Row>
+              podium
               caption={`펀네이션 개인방송 랭킹 (${pt.periodText}, ${rk.category})`}
               rows={rk.rows}
               columns={columns}

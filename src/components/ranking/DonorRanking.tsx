@@ -62,7 +62,7 @@ export default function DonorRanking({ data, nav }: { data: Data; nav?: ReactNod
   const who = (r: Ranked<Row>, size: number, mobile: boolean) =>
     r.private ? (
       <div className={styles.identity}>
-        <Avatar alt="비공개 후원자" size={size} rank={r.rank} />
+        <Avatar alt="비공개 후원자" size={r.rank <= 3 ? size + 10 : size} rank={r.rank} />
         <div className={styles.identityText}>
           <PrivateName />
           {mobile ? <div className={styles.sub}>후원자가 공개 범위를 제한했어요</div> : null}
@@ -70,7 +70,7 @@ export default function DonorRanking({ data, nav }: { data: Data; nav?: ReactNod
       </div>
     ) : (
       <div className={styles.identity}>
-        <Avatar src={r.avatar} alt="" size={size} rank={r.rank} />
+        <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} rank={r.rank} />
         <div className={styles.identityText}>
           <NameLink href="/donor/d1">{r.name}</NameLink>
           {mobile ? (
@@ -102,6 +102,7 @@ export default function DonorRanking({ data, nav }: { data: Data; nav?: ReactNod
           searchPlaceholder={`${meta.donorLabel} 검색`}
         />
         <RankingTable<Row>
+          podium
           caption={`${meta.donorTitle} (${pt.periodText}, ${rk.category})`}
           rows={rk.rows}
           columns={columns}

@@ -412,14 +412,17 @@
  */
 .podium1 {
   --medal: var(--medal-1);
+  --medal-line: var(--medal-1-line);
 }
 
 .podium2 {
   --medal: var(--medal-2);
+  --medal-line: var(--medal-2-line);
 }
 
 .podium3 {
   --medal: var(--medal-3);
+  --medal-line: var(--medal-3-line);
 }
 
 .table tbody tr.podium,
@@ -438,9 +441,15 @@
   padding-bottom: 14px;
 }
 
-.table .podium td:first-child,
+/* 왼쪽 3px 선: 금속 그라데이션 (배경 이미지 한 겹 — 띠 위에 얹음) */
+.table .podium td:first-child {
+  background: var(--medal-line) left / 3px 100% no-repeat;
+}
+
 .listRow.podium {
-  box-shadow: inset 3px 0 0 var(--medal);
+  background:
+    var(--medal-line) left / 3px 100% no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--medal) 16%, transparent), transparent 60%);
 }
 
 .podium .kindIcon {
