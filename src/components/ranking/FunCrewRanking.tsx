@@ -103,9 +103,6 @@ export default function FunCrewRanking({ data }: { data: CrewRanking }) {
         ) : (
           <>
             <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="크루 검색" />
-            <Caption>
-              {caption} {FUN_NOTE} ({FUN_STAMP})
-            </Caption>
             <RankingTable<Row>
               podium
               caption={`펀네이션 크루 랭킹 (${pt.periodText})`}
@@ -126,6 +123,9 @@ export default function FunCrewRanking({ data }: { data: CrewRanking }) {
               remaining={rk.remaining}
               onMore={rk.loadMore}
             />
+            <Caption>
+              {caption} {FUN_NOTE} ({FUN_STAMP})
+            </Caption>
           </>
         )}
       </TabPanel>

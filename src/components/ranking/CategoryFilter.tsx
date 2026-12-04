@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { SearchInput } from "@/components/ui";
 import styles from "./ranking.module.css";
 
@@ -38,18 +38,21 @@ export function FilterGroup({
   label,
   children,
   hideLabelOnMobile = false,
+  wrap = false,
 }: {
   id: string;
   label: string;
   children: ReactNode;
   hideLabelOnMobile?: boolean;
+  /** 칩이 넘치면 다음 줄로 (기본은 가로로 밀기) */
+  wrap?: boolean;
 }) {
   return (
     <div className={styles.filterGroup}>
       <span className={`${styles.filterLabel} ${hideLabelOnMobile ? styles.filterLabelPcOnly : ""}`} id={id}>
         {label}
       </span>
-      <div className={styles.chips} role="group" aria-labelledby={id}>
+      <div className={wrap ? `${styles.chips} ${styles.chipsWrap}` : styles.chips} role="group" aria-labelledby={id}>
         {children}
       </div>
     </div>
@@ -91,7 +94,10 @@ export function Chips<T extends string>({
   );
 }
 
-/** 카테고리 칩 + 이름 검색 */
+/** 카테고리 칩 + 이름 검색.
+ *  `visible` 을 주면 앞의 그 개수만 칩으로 보이고 나머지는 "더보기 +N" 으로 접는다.
+ *  접혀 있을 때 고른 카테고리가 뒤쪽이면 그 칩 하나는 보이는 칩 뒤에 붙여 둔다 (지금 무엇을 골랐는지 늘 보이게).
+ *  펼치면 칩이 다음 줄로 내려가며 모두 보이고 끝에 "접기" */
 export function CategoryFilter({
   categories,
   category,
@@ -99,6 +105,7 @@ export function CategoryFilter({
   query,
   onQuery,
   searchPlaceholder,
+  visible,
   children,
 }: {
   categories: readonly string[];
@@ -107,14 +114,28 @@ export function CategoryFilter({
   query: string;
   onQuery: (q: string) => void;
   searchPlaceholder: string;
+  /** 접었을 때 보이는 칩 수 (없으면 모두) */
+  visible?: number;
   /** 카테고리 앞에 놓을 다른 그룹 (정렬 기준 등) */
   children?: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+  const foldable = visible != null && categories.length > visible + 1;
+  const hidden = foldable ? categories.length - visible : 0;
+  const shown = !foldable || open ? categories : [...categories.slice(0, visible), ...(categories.indexOf(category) >= visible ? [category] : [])];
   return (
     <FilterBar query={query} onQuery={onQuery} searchPlaceholder={searchPlaceholder}>
       {children}
-      <FilterGroup id="rank-cat-label" label="카테고리" hideLabelOnMobile>
-        <Chips options={categories} value={category} onChange={onCategory} />
+      <FilterGroup id="rank-cat-label" label="카테고리" hideLabelOnMobile wrap={foldable && open}>
+        <Chips options={shown} value={category} onChange={onCategory} />
+        {foldable ? (
+          <button type="button" className={styles.chipMore} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? "접기" : `더보기 +${hidden}`}
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={open ? styles.chipMoreUp : undefined}>
+              <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        ) : null}
       </FilterGroup>
     </FilterBar>
   );

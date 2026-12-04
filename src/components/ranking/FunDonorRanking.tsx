@@ -102,9 +102,6 @@ export default function FunDonorRanking({ data }: { data: Data }) {
       </RankingHead>
       <TabPanel tab={pt.tab}>
         <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="후원자 검색" />
-        <Caption>
-          후원자가 닉네임을 비공개로 바꾸면 이름과 상세 링크가 숨겨지고, 금액을 비공개로 바꾸면 금액이 보이지 않아요. {FUN_NOTE} ({FUN_STAMP})
-        </Caption>
         <RankingTable<Row>
           podium
           caption={`펀네이션 큰손 랭킹 (${pt.periodText})`}
@@ -125,6 +122,9 @@ export default function FunDonorRanking({ data }: { data: Data }) {
           remaining={rk.remaining}
           onMore={rk.loadMore}
         />
+        <Caption>
+          후원자가 닉네임을 비공개로 바꾸면 이름과 상세 링크가 숨겨지고, 금액을 비공개로 바꾸면 금액이 보이지 않아요. {FUN_NOTE} ({FUN_STAMP})
+        </Caption>
       </TabPanel>
     </div>
   );

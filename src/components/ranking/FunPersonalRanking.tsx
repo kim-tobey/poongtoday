@@ -107,6 +107,7 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
           <>
             <CategoryFilter
               categories={FUN_CATEGORIES}
+              visible={8}
               category={rk.category}
               onCategory={rk.setCategory}
               query={rk.query}
@@ -117,9 +118,6 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
                 <Chips options={BASES} value={BASES.some((b) => b.value === rk.sortKey) ? rk.sortKey : "gifts"} onChange={rk.setSort} />
               </FilterGroup>
             </CategoryFilter>
-            <Caption>
-              {caption} ({FUN_STAMP})
-            </Caption>
             <RankingTable<Row>
               podium
               caption={`펀네이션 개인방송 랭킹 (${pt.periodText}, ${rk.category})`}
@@ -140,6 +138,9 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
               remaining={rk.remaining}
               onMore={rk.loadMore}
             />
+            <Caption>
+              {caption} ({FUN_STAMP})
+            </Caption>
           </>
         )}
       </TabPanel>
