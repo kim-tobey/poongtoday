@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Avatar } from "@/components/ui";
 import { HistoryNavButtons } from "@/components/ranking/RankingHead";
@@ -149,6 +149,29 @@ export function ProfileHeader({
 }
 
 /** 강조 배지 (비공개 설정 중 등) */
+/** 상세 머리 메타 한 줄 — "@아이디 · 즐겨찾기 195,770명" 처럼 가운뎃점으로 잇는다 (알약 없이 글자로) */
+export function MetaLine({ items }: { items: ReactNode[] }) {
+  return (
+    <>
+      {items.map((x, i) => (
+        <Fragment key={i}>
+          {i ? (
+            <span className={styles.metaDot} aria-hidden="true">
+              ·
+            </span>
+          ) : null}
+          <span>{x}</span>
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/** 메타 줄 안 숫자 — 숫자만 진하게 */
+export function MetaValue({ children }: { children: ReactNode }) {
+  return <b className={styles.metaValue}>{children}</b>;
+}
+
 export function NoticeBadge({ children }: { children: ReactNode }) {
   return <span className={`${rs.tag} ${styles.badgeNotice}`}>{children}</span>;
 }

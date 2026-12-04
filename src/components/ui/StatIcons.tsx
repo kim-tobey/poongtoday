@@ -317,6 +317,29 @@ export function CrownIcon() {
   );
 }
 
+/** 후원자 — 펼친 손바닥 (같은 스타일: 꽉 찬 모양 + 위아래 그라데이션). 손가락 넷(가운데가 가장 김) + 손바닥 왼쪽 아래에서
+    왼쪽 위로 뻗은 엄지(둥근 끝 굵은 선) + 아래가 둥근 손바닥. 그라데이션은 그림 전체 기준(userSpaceOnUse) 하나 */
+export function HandIcon() {
+  const id = `hd${useId().replace(/:/g, "")}`;
+  const fill = `url(#${id})`;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="2" x2="0" y2="23" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffb27a" />
+          <stop offset="1" stopColor="#f2711c" />
+        </linearGradient>
+      </defs>
+      <rect x="6.8" y="4.6" width="3" height="10" rx="1.5" fill={fill} />
+      <rect x="10.1" y="2.2" width="3" height="11" rx="1.5" fill={fill} />
+      <rect x="13.4" y="3" width="3" height="10.5" rx="1.5" fill={fill} />
+      <rect x="16.7" y="5.6" width="3" height="8.5" rx="1.5" fill={fill} />
+      <path d="M8.2 17.4 4 12.6" stroke={fill} strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M6.8 11.2h12.9v4.8a6.6 6.6 0 0 1-6.6 6.6h-.1a6.3 6.3 0 0 1-5.1-2.6L6.8 18z" fill={fill} />
+    </svg>
+  );
+}
+
 /* ───── SOOP 미션 종류 아이콘 — 같은 스타일: 꽉 찬 모양 + 위아래 그라데이션 하나 ───── */
 
 /** 도전 미션 — 보라 깃발 (깃대 + 휘날리는 깃발) */

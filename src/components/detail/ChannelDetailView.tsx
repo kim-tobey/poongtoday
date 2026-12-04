@@ -35,6 +35,8 @@ import {
   StatusTag,
   Toolbar,
   ToolbarGroup,
+  MetaLine,
+  MetaValue,
   useDetailTabs,
   useViewPoint,
   type DataColumn,
@@ -75,14 +77,34 @@ const MS_LABEL: Record<StationMissionStatus, string> = {
 const MS_STEP = 10;
 
 /** 스트리머(SOOP 방송국) · 유튜브 채널 상세 — 기획서의 같은 화면(channel)을 플랫폼 글자만 바꿔 쓴다 */
-/** 머리 알약 글자 — "라벨 값" 을 위계로 나눈다: 라벨(후원 · 즐겨찾기 · 구독자)은 연하게, 값은 진하고 굵게 */
-function BadgeText({ text }: { text: string }) {
-  const m = /^(후원|즐겨찾기|구독자) (.+)$/.exec(text);
-  if (!m) return <>{text}</>;
+/** 머리 메타 한 줄 — "@아이디 · 즐겨찾기 195,770명" (유튜브 · 치지직처럼 알약 없이 글자로, 숫자만 진하게) */
+function HeadMeta({ handle, badges }: { handle: string; badges: string[] }) {
+  const items: ReactNode[] = [`@${handle}`];
+  for (const x of badges) {
+    const m = /^(즐겨찾기|구독자) (.+)$/.exec(x);
+    if (m) items.push(<>{m[1]} <MetaValue>{m[2]}</MetaValue>명</>);
+    else if (!x.startsWith("후원") && x !== "파트너") items.push(x);
+  }
+  return <MetaLine items={items} />;
+}
+
+/** 이름 옆 라벨 — 파트너 · 후원 티어("후원 3티어 상위 5%" → 왕관 + "후원 상위 5%") */
+function NameLabels({ badges }: { badges: string[] }) {
   return (
     <>
-      <span className={styles.tagLabel}>{m[1]}</span>
-      <span className={styles.tagValue}>{m[2]}</span>
+      {badges.map((x) => {
+        if (x === "파트너") return <span key={x} className={styles.nameLabel}>파트너</span>;
+        const m = /^후원 (\d티어) (.+)$/.exec(x);
+        if (!m) return null;
+        return (
+          <span key={x} className={`${styles.nameLabel} ${styles.nameLabelTier}`} title={x}>
+            <span className={styles.tagIcon}>
+              <CrownIcon />
+            </span>
+            후원 {m[2]}
+          </span>
+        );
+      })}
     </>
   );
 }
@@ -118,22 +140,13 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
         avatar={{ src: data.avatar, live: data.live }}
         name={data.name}
         /* 플랫폼 표기 — 홈 HOT 라이브처럼 이름 바로 옆 (이름 → 플랫폼) */
-        nameExtra={<TopicLabel label={soop ? "SOOP" : "YouTube"} />}
-        handle={<>@{data.handle}</>}
-        badges={data.badges.map((x) => (
-          <Tag key={x}>
-            {x.startsWith("즐겨찾기") ? (
-              <span className={styles.tagIcon}>
-                <HeartIcon />
-              </span>
-            ) : x.startsWith("후원") ? (
-              <span className={styles.tagIcon}>
-                <CrownIcon />
-              </span>
-            ) : null}
-            <BadgeText text={x} />
-          </Tag>
-        ))}
+        nameExtra={
+          <>
+            <TopicLabel label={soop ? "SOOP" : "YouTube"} />
+            <NameLabels badges={data.badges} />
+          </>
+        }
+        handle={<HeadMeta handle={data.handle} badges={data.badges} />}
         actions={
           <>
             <button
@@ -311,7 +324,7 @@ function NowCard({ data, word }: { data: ChannelDetail; word: Word }) {
             src={b.thumb}
             alt=""
             fill
-            sizes="(max-width: 767px) 100vw, 360px"
+            sizes="(max-width: 767px) 100vw, 320px"
           />
           <span className={styles.livePlay} aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -334,7 +347,9 @@ function NowCard({ data, word }: { data: ChannelDetail; word: Word }) {
               <LiveBadge />
               <Tag>{b.category}</Tag>
             </div>
-            <h2 className={styles.liveTitle}>{b.title}</h2>
+            <h2 className={styles.liveTitle} title={b.title}>
+              {b.title}
+            </h2>
           </>
         ) : (
           <p className={styles.offLine}>
@@ -342,10 +357,6 @@ function NowCard({ data, word }: { data: ChannelDetail; word: Word }) {
             <span>현재 방송 중이 아니에요.</span>
           </p>
         )}
-        <p className={styles.liveSub}>
-          {data.live ? "지금 방송" : "최근 방송"}
-          <span className={styles.liveSubNote}>{data.updatedAt}</span>
-        </p>
         <dl
           className={styles.liveStats}
           aria-label={

@@ -3,10 +3,12 @@
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Avatar } from "@/components/ui";
+import { CrownIcon, HandIcon } from "@/components/ui/StatIcons";
 import { Chips } from "@/components/ranking/CategoryFilter";
 import { EmptyState } from "@/components/ranking/RankingHead";
+import { EmptyState as MiscEmptyState } from "@/components/misc/parts";
 import { LiveMark, RankingTable, type RankColumn } from "@/components/ranking/RankingTable";
-import { Caption, Kpis, NameLink, Tag, ValueBar } from "@/components/ranking/parts";
+import { Caption, Kpis, LockIcon, NameLink, Tag, ValueBar } from "@/components/ranking/parts";
 import { useRanking } from "@/components/ranking/useRanking";
 import rs from "@/components/ranking/ranking.module.css";
 import MainChart from "@/components/stats/MainChart";
@@ -14,12 +16,12 @@ import type { DonorDetail, DonorMonth, StationRow } from "@/data/detail";
 import { historyLabel } from "@/data/rand";
 import { fmt } from "@/lib/format";
 import {
-  BackLink,
   DataTable,
   DetailPage,
   DetailTabs,
   MonthNav,
-  NoticeBadge,
+  MetaLine,
+  MetaValue,
   ProfileHeader,
   Section,
   Toolbar,
@@ -53,39 +55,74 @@ export default function DonorDetailView({ data }: { data: DonorDetail }) {
   if (data.privacy === "private") {
     return (
       <DetailPage>
-        <BackLink href="/soop/donor" label="SOOP 큰손 랭킹" />
-        <ProfileHeader avatar="lock" name="비공개 후원자" handle="SOOP 후원자" badges={[<NoticeBadge key="p">비공개 설정</NoticeBadge>]} />
-        <EmptyState title="비공개 후원자예요" desc="후원자가 정보 공개 범위를 제한해 닉네임 · 금액 · 후원 기록을 볼 수 없어요." />
-        <div className={styles.emptyAction}>
-          <Link href="/soop/donor" className={styles.button}>
+        <ProfileHeader
+          avatar="lock"
+          name="비공개 후원자"
+          nameExtra={
+            <>
+              <span className={`${styles.nameLabel} ${styles.nameLabelIcon}`}>
+              <span className={styles.tagIcon}>
+                <HandIcon />
+              </span>
+              후원자
+            </span>
+              <span className={styles.nameLabel}>비공개 설정</span>
+            </>
+          }
+          handle="SOOP 후원자"
+        />
+        {/* 랭킹으로 돌아가는 버튼 — 빈 카드 안 설명 아래, 랭킹 "더보기"와 같은 규격(파란 44 · 15 Bold · 최소 폭 112) */}
+        <MiscEmptyState
+          icon={<LockIcon className="" />}
+          title="비공개 후원자예요"
+          desc="후원자가 정보 공개 범위를 제한해 닉네임 · 금액 · 후원 기록을 볼 수 없어요."
+        >
+          <Link href="/soop/donor" className={rs.more}>
             큰손 랭킹으로
           </Link>
-        </div>
+        </MiscEmptyState>
       </DetailPage>
     );
   }
-
-  const badges = [
-    <Tag key="d">후원자</Tag>,
-    data.privacy === "self" ? <NoticeBadge key="s">나만 볼 수 있어요 (비공개 설정 중)</NoticeBadge> : <Tag key="p">공개 프로필</Tag>,
-  ];
 
   const month = <MonthNav off={off} onOff={setOff} />;
 
   return (
     <DetailPage>
-      <BackLink href="/soop/donor" label="SOOP 큰손 랭킹" />
+      {/* 스트리머 상세 머리와 같은 구성: 이름 줄(이름 → 플랫폼 → 큰손 순위 라벨) + 메타 한 줄. "← 랭킹" 링크 · 오른쪽 숫자 칸은 두지 않는다 */}
       <ProfileHeader
         avatar={{ src: data.avatar, rank: data.rank }}
         name={data.name}
-        handle={`@${data.handle} · SOOP 후원자`}
-        badges={badges}
-        factsTitle="SOOP 큰손 · 이번 달"
-        facts={[
-          { label: "순위", value: fmt(data.rank), unit: "위" },
-          { label: "이번 달 별풍선", value: fmt(data.monthGifts), unit: "개" },
-          { label: "6개월 누적", value: fmt(data.totalGifts), unit: "개" },
-        ]}
+        nameExtra={
+          <>
+            <span className={`${styles.nameLabel} ${styles.nameLabelIcon}`}>
+              <span className={styles.tagIcon}>
+                <HandIcon />
+              </span>
+              후원자
+            </span>
+            <span className={`${styles.nameLabel} ${styles.nameLabelTier}`}>
+              <span className={styles.tagIcon}>
+                <CrownIcon />
+              </span>
+              큰손 {fmt(data.rank)}위
+            </span>
+            {data.privacy === "self" ? <span className={styles.nameLabel}>나만 볼 수 있어요 (비공개 설정 중)</span> : null}
+          </>
+        }
+        handle={
+          <MetaLine
+            items={[
+              `@${data.handle}`,
+              <>
+                이번 달 별풍선 <MetaValue>{fmt(data.monthGifts)}</MetaValue>개
+              </>,
+              <>
+                6개월 누적 <MetaValue>{fmt(data.totalGifts)}</MetaValue>개
+              </>,
+            ]}
+          />
+        }
       />
 
       <DetailTabs tabs={TABS} tab={t.tab} onTab={t.setTab} label={`${data.name} 후원 보기`}>

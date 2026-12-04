@@ -346,6 +346,18 @@ interface DayCast {
   live: boolean;
 }
 
+/** 휴방일 — 기획서 규칙대로 월요일 시작 주마다 1일(60%) 또는 2일. 날마다 따로 주사위를 굴리면
+    비슷한 시드끼리 몰려 엿새 연속 휴방 같은 빈 구간이 생겼다 */
+function isRestDay(id: string, y: number, m: number, d: number) {
+  const day = Math.floor(Date.UTC(y, m - 1, d) / 864e5); // 1970-01-01 = 목요일
+  const mon = day - ((day + 3) % 7); // 그 주 월요일
+  const rw = rng(`rw${id}-${mon}`);
+  const n = rw() < 0.6 ? 1 : 2;
+  const set = new Set<number>();
+  while (set.size < n) set.add(Math.floor(rw() * 7));
+  return set.has(day - mon);
+}
+
 function dayCast(b: ChannelBase, y: number, m: number, d: number, isToday: boolean): DayCast {
   const r = rng(`rec${b.id}-${y}${m}-${d}`);
   const wd = weekday(y, m, d);
@@ -359,7 +371,7 @@ function dayCast(b: ChannelBase, y: number, m: number, d: number, isToday: boole
     const elapsed = b.hours * 60 + 12;
     return { on: true, start: Math.max(0, NOW_MIN - elapsed), minutes: elapsed, peak: Math.round(b.viewers * 1.1), gifts: b.today, title: b.title, category: b.category, live: true };
   }
-  if (r() < 0.22) return { on: false, start: 0, minutes: 0, peak: 0, gifts: 0, title, category, live: false };
+  if (isRestDay(b.id, y, m, d)) return { on: false, start: 0, minutes: 0, peak: 0, gifts: 0, title, category, live: false };
   const start = (19 + (seed % 3)) * 60 + Math.round((r() * 2 - 1) * 60 / 10) * 10;
   const minutes = Math.round((6 + r() * 4) * 6) * 10;
   return {
@@ -384,8 +396,18 @@ function statOf(b: ChannelBase, key: string, label: string, days: { t: { y: numb
   const w = giftWord(b.platform);
   const perCount = b.platform === "soop" ? 1900 : 40000;
   const n = days.length;
-  const gifts = days.map((x) => x.c.gifts);
-  const peaks = days.map((x) => x.c.peak);
+  // 그래프는 기획서처럼 빈 날 없이 채운다 — 휴방일(방송 기록에서 비는 날)도 그날 들어온 후원 · 시청자 값을
+  // 방송한 날 평균의 45~135% 로 넣는다(기획서 그래프 계열 범위). 요약 칸 · 그래프가 같은 값을 쓴다
+  const avgOf = (vs: number[]) => {
+    const on = vs.filter((v) => v > 0);
+    return on.length ? on.reduce((a, v) => a + v, 0) / on.length : 0;
+  };
+  const fill = (vs: number[], salt: string) => {
+    const avg = avgOf(vs);
+    return vs.map((v, j) => v || Math.max(1, Math.round(avg * (0.45 + hashKey(`${b.id}${salt}${key}`, j) * 0.9))));
+  };
+  const gifts = fill(days.map((x) => x.c.gifts), "fg");
+  const peaks = fill(days.map((x) => x.c.peak), "fp");
   const sumG = gifts.reduce((a, v) => a + v, 0);
   const sumMin = days.reduce((a, x) => a + x.c.minutes, 0);
   const all = days.map((x) => `${x.t.m}/${x.t.d}`);
@@ -444,7 +466,7 @@ function statGraphs(b: ChannelBase, n: number, gifts: number[], peaks: number[],
         s("라이브 후원", "bar", gifts.map((v, j) => Math.round(v * 0.62 * jit("gl", j))), true, "var(--soop-bar-top)", w.unit, "var(--soop-bar-bottom)"),
         s("방송국 후원", "line", gifts.map((v, j) => Math.round(v * 0.24 * jit("gs", j))), true, "var(--chart-don)", w.unit),
         s("VOD 후원", "line", gifts.map((v, j) => Math.round(v * 0.08 * jit("gv", j))), false, "var(--ds-tertial)", w.unit),
-        s("애드벌룬", "line", gifts.map((v, j) => Math.round(v * 0.06 * jit("ga", j))), false, "var(--ds-warning)", w.unit),
+        s("애드벌룬", "line", gifts.map((v, j) => Math.round(v * 0.06 * jit("ga", j))), false, "var(--chart-adb)", w.unit),
       ]
     : [s("후원", "bar", gifts, true, "var(--soop-bar-top)", w.unit, "var(--soop-bar-bottom)")];
 

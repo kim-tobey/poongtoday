@@ -167,6 +167,7 @@
   --chart-don-fill: rgba(255, 169, 64, 0.14);
   --chart-cum: var(--ds-warning);
   --chart-cum-fill: rgba(247, 223, 78, 0.12);
+  --chart-adb: var(--ds-success); /* 애드벌룬 선 — 방송국 후원(주황 --chart-don)과 노랑 · 주황끼리 겹쳐 구분이 안 돼 초록 */
   --chart-view: var(--ds-primary);
   --chart-live: var(--ds-text-300);
   --chart-battle-top: #c86ae0; /* 대결 미션 막대 (Tertial 보라 그라데이션) */
