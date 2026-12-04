@@ -70,9 +70,10 @@ export function Segmented<T extends string>({
   );
 }
 
-export function LiveBadge({ className }: { className?: string }) {
+/** LIVE 배지 — 기본은 썸네일 · 배너용(36 × 18), size="sm" 은 이름 · 제목 옆 라벨(메뉴 AI 라벨 크기) */
+export function LiveBadge({ className, size = "md" }: { className?: string; size?: "md" | "sm" }) {
   return (
-    <span className={`${styles.live} ${className ?? ""}`}>
+    <span className={`${styles.live} ${size === "sm" ? styles.liveSm : ""} ${className ?? ""}`}>
       <span className={styles.liveDot} aria-hidden="true">
         <span className={styles.liveHalo} />
         <span className={styles.liveCore} />

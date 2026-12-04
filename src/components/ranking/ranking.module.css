@@ -566,10 +566,6 @@
   text-overflow: ellipsis;
 }
 
-.livePc.livePc {
-  font-size: 10px;
-}
-
 /* 최다 선물 BJ */
 .bj {
   display: flex;
@@ -1060,8 +1056,6 @@
 
 .nameLink:hover {
   color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* 미션 상태 라벨 (상태 칸) — 높이 22 알약 · 앞에 아이콘 · 11 Bold */
@@ -1254,7 +1248,6 @@
 
 .subLinks a:hover {
   color: var(--accent-text);
-  text-decoration: underline;
 }
 
 .mobileChange {

@@ -91,6 +91,15 @@
 }
 
 /* 예전 점 깜빡임은 쓰지 않는다 (배지 모양 통일) */
+/* 이름 · 제목 옆 라벨용 작은 LIVE — 메뉴 AI · BETA 라벨과 같은 크기(Bold 10 · 높이 14 · 안쪽 2/5 · 반경 4) */
+.live.liveSm {
+  font: 700 10px/1 var(--font-sans);
+  letter-spacing: 0.02em;
+  min-width: 0;
+  height: 14px;
+  padding: 2px 5px;
+}
+
 .liveDot {
   display: none;
 }

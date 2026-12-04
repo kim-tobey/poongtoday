@@ -159,7 +159,6 @@
 
 .channel:hover {
   color: var(--accent-text);
-  text-decoration: underline;
 }
 
 /* Tag 규격 (높이 20 · 반경 20) — 파트너는 Primary 글자 */

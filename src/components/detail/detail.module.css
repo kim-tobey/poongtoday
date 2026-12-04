@@ -543,7 +543,6 @@
 
 .missionMeta a:hover {
   color: var(--accent-text);
-  text-decoration: underline;
 }
 
 .amount {

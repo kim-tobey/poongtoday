@@ -22,8 +22,9 @@ export interface RankColumn<R> {
   align?: "left" | "right" | "center";
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function LiveMark({ size = "pc" }: { size?: "pc" | "sm" }) {
-  return <LiveBadge className={size === "pc" ? styles.livePc : undefined} />;
+  return <LiveBadge size="sm" />;
 }
 
 function Rank({ rank }: { rank: number }) {

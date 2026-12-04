@@ -82,7 +82,7 @@ export default function BroadcastListTab({
                   </span>
                   <span className={styles.bcMain}>
                     <b>
-                      {r.live ? <LiveBadge /> : null}
+                      {r.live ? <LiveBadge size="sm" /> : null}
                       <span>{r.title}</span>
                     </b>
                     <small>

@@ -157,7 +157,7 @@ export default function SearchView({ items }: { items: SearchItem[] }) {
                         <span className={styles.resultName}>
                           <Highlight text={it.name} q={query} />
                           <span className={`${styles.kindTag} ${it.kind === "donor" ? styles.kindDonor : ""}`}>{it.kind === "donor" ? "후원자" : "스트리머"}</span>
-                          {it.live ? <LiveBadge /> : null}
+                          {it.live ? <LiveBadge size="sm" /> : null}
                         </span>
                         <span className={styles.resultSub}>
                           {it.platform} · {it.sub}

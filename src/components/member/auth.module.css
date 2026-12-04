@@ -59,8 +59,6 @@
 
 .links a:hover {
   color: var(--text-strong);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .linkItem {

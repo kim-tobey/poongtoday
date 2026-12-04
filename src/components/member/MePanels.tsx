@@ -112,7 +112,7 @@ export function FavoritesPanel({ data, toast }: { data: MemberData; toast: Toast
                       <Link href={x.href} className={m.link}>
                         {x.name}
                       </Link>
-                      {x.live ? <LiveBadge /> : null}
+                      {x.live ? <LiveBadge size="sm" /> : null}
                     </p>
                     <p className={m.sub}>{x.handle}</p>
                   </div>

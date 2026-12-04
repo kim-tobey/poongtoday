@@ -307,6 +307,11 @@ a {
   text-decoration: none;
 }
 
+/* 링크는 마우스를 올려도 밑줄을 긋지 않는다 — 올림 표시는 글자색(--accent-text) · 바탕 변화로만 */
+a:hover {
+  text-decoration: none;
+}
+
 button {
   font: inherit;
   color: inherit;

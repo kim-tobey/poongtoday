@@ -554,7 +554,7 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
       align: "left",
       render: (r) => (
         <span className={styles.cellMain}>
-          {r.live ? <LiveBadge /> : null}
+          {r.live ? <LiveBadge size="sm" /> : null}
           <span>{r.title}</span>
         </span>
       ),

@@ -156,7 +156,6 @@
 
 .nameLink:hover {
   color: var(--accent-text);
-  text-decoration: underline;
 }
 
 
@@ -511,7 +510,6 @@
 
 .windLink:hover .windName {
   color: var(--accent-text);
-  text-decoration: underline;
 }
 
 /* 아바타 · 값 · 막대를 바닥에 붙여 막대 높이만큼 위로 쌓는다 */
@@ -779,7 +777,6 @@
 
 .hotRowLink:hover .hotWho b {
   color: var(--accent-text);
-  text-decoration: underline;
 }
 
 .hotWhy {
