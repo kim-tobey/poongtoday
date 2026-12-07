@@ -1343,9 +1343,11 @@
     display: none;
   }
 
+  /* 기간 탭: 버튼 수만큼 같은 폭으로 한 줄 (SOOP 4개 · 펀네이션 5개) */
   .head .period {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 8px;
     width: 100%;
   }
