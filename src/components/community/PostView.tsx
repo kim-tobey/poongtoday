@@ -131,13 +131,14 @@ export default function PostView({ data }: { data: PostData }) {
             <ThumbDownIcon />
             비추천 {down}
           </button>
-          <button type="button" className={ms.btn} onClick={onShare}>
+          {/* 공유 · 신고: 모바일에서는 글자를 숨긴 36 × 36 아이콘 버튼으로 오른쪽 끝에 (한 줄 유지) */}
+          <button type="button" className={`${ms.btn} ${styles.actIcon} ${styles.actPush}`} onClick={onShare}>
             <ShareIcon />
-            공유
+            <span className={styles.actText}>공유</span>
           </button>
-          <button type="button" className={ms.btn} aria-expanded={reportOpen} onClick={() => setReportOpen((o) => !o)} disabled={reported}>
+          <button type="button" className={`${ms.btn} ${styles.actIcon}`} aria-expanded={reportOpen} onClick={() => setReportOpen((o) => !o)} disabled={reported}>
             <FlagIcon />
-            {reported ? "신고함" : "신고"}
+            <span className={styles.actText}>{reported ? "신고함" : "신고"}</span>
           </button>
         </div>
 

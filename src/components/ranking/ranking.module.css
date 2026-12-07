@@ -30,12 +30,10 @@
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid var(--soop-divider);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-.headBroadcast {
-  margin-bottom: 18px;
-}
+/* 탭 줄 아래는 모든 랭킹 페이지 20 — 상세 · 상점 · 고객센터 탭 줄과 같게 */
 
 .headLeft {
   min-width: 0;
@@ -81,8 +79,9 @@
 }
 
 /* 펀네이션: 제목 + 정보 요약을 탭 위에 둔다 */
+/* 요약 칸(펀네이션 크루 · 개인방송 · 큰손) → 탭 줄 사이 20 = 탭 줄 아래와 같게 */
 .headIntro {
-  margin-bottom: 4px;
+  margin-bottom: 20px;
 }
 
 /* 기간 칩 + ‹ 2026년 9월 › (월별 보기) */
@@ -1921,96 +1920,200 @@
 }
 
 /* ───────── 엑셀 랭킹: 펀네이션 탭 ───────── */
-.funIntro {
-  margin: 0 0 14px;
+/* 실시간 · 랭킹 · 히스토리 고르기 — 기간 줄 맨 앞, 오른쪽 1px 구분선 */
+.funMode {
+  flex: none;
+  position: relative;
+  margin-right: 1px;
 }
 
-.funTitle {
-  margin: 0 0 8px;
-  color: var(--text-strong);
-}
-
-.funDesc {
-  margin: 0;
-  font: 500 13px/18px var(--font-sans);
-  color: var(--text-2);
-}
-
-/* 하위 탭 줄 — 제목 줄(.head)과 같은 모양 */
-.funHead {
-  margin-bottom: 16px;
+.funMode::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -13px;
+  width: 1px;
+  background: var(--line);
 }
 
 /* 송출 플랫폼별 후원 비중 */
-.share {
+/* 펀네이션 탭 요약 줄: 왼쪽 요약 4칸(2 × 2) · 오른쪽 후원 비중, 반반 · 높이 맞춤 */
+.funSummary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
   margin: 0 0 12px;
-  padding: 14px 16px;
+}
+
+.funSummary > .kpis {
+  --kpi-n: 2 !important;
+  margin: 0;
+}
+
+.funSummary > .share {
+  margin: 0;
+}
+
+/* 1023 이하는 반반이면 범례가 좁아져 위아래로 쌓는다 */
+@media (max-width: 1023px) {
+  .funSummary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 왼쪽 내용(제목 → 풀이 → 플랫폼 목록) · 오른쪽 큰 원 그래프, 사이 1px 세로 선 */
+.share {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0 0 12px;
+  padding: 18px 24px;
   border: 1px solid var(--line);
   border-radius: var(--r-12);
   background: var(--card);
 }
 
+.shareMain {
+  flex: 1;
+  min-width: 0;
+}
+
 .shareHead {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .shareTitle {
   margin: 0;
-  font: 700 14px/20px var(--font-sans);
+  font: 700 15px/22px var(--font-sans);
   color: var(--text-strong);
 }
 
+/* 기간 = 작은 알약 라벨 */
 .sharePeriod {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--card-hover);
+  font: 600 11px/16px var(--font-sans);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.shareDesc {
+  margin: 0 0 10px;
+  font: 500 12px/18px var(--font-sans);
+  color: var(--text-3);
+  word-break: keep-all;
+}
+
+.shareDesc b {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.shareDonut {
+  position: relative;
+  flex: none;
+  width: 164px;
+  height: 164px;
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+  box-sizing: content-box;
+}
+
+.shareDonut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shareTrack,
+.shareArc {
+  fill: none;
+  stroke-width: 5;
+}
+
+.shareTrack {
+  stroke: var(--card-hover);
+}
+
+.shareArc {
+  stroke-linecap: butt;
+}
+
+/* 가운데 총 후원 */
+.shareCenter {
+  position: absolute;
+  inset: 0 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.shareCenter small {
   font: 500 12px/16px var(--font-sans);
   color: var(--text-3);
 }
 
-.shareBar {
-  display: flex;
-  gap: 2px;
-  height: 10px;
-  border-radius: var(--r-pill);
-  background: var(--input);
-  overflow: hidden;
-}
-
-.shareSeg {
-  height: 100%;
-  min-width: 0;
+.shareCenter b {
+  font: 700 17px/24px var(--font-sans);
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .shareFn {
-  background: var(--accent);
+  --share-tone: linear-gradient(180deg, var(--soop-bar-top), var(--soop-bar-bottom));
 }
 
 .shareSoop {
-  background: var(--ds-tertial);
+  --share-tone: linear-gradient(180deg, var(--chart-battle-top), var(--chart-battle-bottom));
 }
 
 .shareYt {
-  background: var(--ds-success);
+  --share-tone: linear-gradient(180deg, var(--rate-live-top), var(--rate-live-bottom));
 }
 
+/* 플랫폼 3칸: 왼쪽 3px 색 선(막대 조각과 같은 색) + 아이콘 · 이름 / 큰 % · 금액 */
+/* 플랫폼 목록: 원 옆에 한 줄씩 — 왼쪽 색 선 · 아이콘 · 이름, 오른쪽 % · 금액 */
+/* 플랫폼 목록: 한 줄씩, 줄 사이 1px 선 — 왼쪽 색 점 · 아이콘 · 이름, 오른쪽 % · 금액 */
 .shareLegend {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
 }
 
 .shareItem {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
-  font: 500 12px/16px var(--font-sans);
-  color: var(--text-2);
-  font-variant-numeric: tabular-nums;
+  padding: 9px 0;
+}
+
+.shareItem + .shareItem {
+  border-top: 1px solid var(--line);
+}
+
+.shareItem:last-child {
+  padding-bottom: 0;
+}
+
+.shareName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 500 13px/18px var(--font-sans);
+  color: var(--text-strong);
+  white-space: nowrap;
 }
 
 .shareDot {
@@ -2018,15 +2121,71 @@
   width: 8px;
   height: 8px;
   border-radius: var(--r-pill);
+  background: var(--share-tone);
+}
+
+.shareIcon {
+  flex: none;
+  border-radius: 4px;
+}
+
+.shareLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shareNum {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .sharePct {
-  font: 700 13px/16px var(--font-sans);
+  font: 700 18px/24px var(--font-sans);
   color: var(--text-strong);
+  letter-spacing: var(--tracking);
+}
+
+.sharePct small {
+  margin-left: 1px;
+  font: 600 12px/16px var(--font-sans);
+  color: var(--text-2);
 }
 
 .shareWon {
+  min-width: 68px;
+  text-align: right;
+  font: 500 12px/16px var(--font-sans);
   color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* 1024 ~ 1279: 반쪽 카드가 좁아 원 그래프를 줄인다 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .share {
+    gap: 20px;
+    padding: 18px 20px;
+  }
+
+  .shareDonut {
+    width: 132px;
+    height: 132px;
+    padding-left: 20px;
+  }
+
+  .shareCenter {
+    left: 20px;
+  }
+
+  .shareCenter b {
+    font-size: 15px;
+  }
+
+  .shareWon {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 767px) {
@@ -2103,15 +2262,51 @@
   }
 
   .share {
-    padding: 12px;
+    padding: 14px 14px 16px;
+  }
+
+  /* 모바일: 제목 · 풀이 → 원 그래프 가운데 → 플랫폼 목록 */
+  .share {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .shareMain {
+    display: contents;
+  }
+
+  .shareHead,
+  .shareDesc {
+    order: -1;
+  }
+
+  .shareHead {
+    margin-bottom: -10px;
+  }
+
+  .shareDesc {
+    margin: 0;
+  }
+
+  .shareDonut {
+    align-self: center;
+    width: 148px;
+    height: 148px;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .shareCenter {
+    inset: 0;
   }
 
   .shareLegend {
-    display: grid;
-    gap: 6px;
+    order: 1;
   }
 
-  .shareWon {
-    margin-left: auto;
+  .sharePct {
+    font-size: 16px;
+    line-height: 22px;
   }
 }

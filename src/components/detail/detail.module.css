@@ -273,6 +273,11 @@
   display: none;
 }
 
+/* 카드 바로 아래 탭 줄(미션 상세 "미션 정보" 아래)도 위 20 — 다른 상세 탭 줄과 같게, 붙어 보이지 않게 */
+.sectionCard + .tabBar {
+  margin-top: 20px;
+}
+
 .tab {
   flex: none;
   font: 500 14px/20px var(--font-sans);

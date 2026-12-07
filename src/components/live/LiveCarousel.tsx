@@ -113,6 +113,10 @@ export default function LiveCarousel({
           {more ? (
             <Link href={more.href} className={styles.moreButton}>
               {more.label}
+              {/* 모바일에서만 보이는 › (작은 글자 링크 모양일 때) */}
+              <svg className={styles.moreArrow} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 5 16 12 9 19" />
+              </svg>
             </Link>
           ) : null}
         </div>

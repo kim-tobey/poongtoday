@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
 import Image from "next/image";
-import { Avatar } from "@/components/ui";
-import { CoinIcon, CrownIcon, LiveIcon, UsersIcon } from "@/components/ui/StatIcons";
+import { Avatar, Segmented } from "@/components/ui";
+import { CoinIcon, LiveIcon, UsersIcon } from "@/components/ui/StatIcons";
 import { EXCEL_TABS, type ExcelFunRow, type ExcelRanking as Data, type ExcelTeamRow } from "@/data/excel";
 import { FUN_HISTORY_VIEWS, FUN_PERIODS, rowsFor } from "@/data/funnation";
 import { hash, hashKey, historyLabel, type HistoryView } from "@/data/rand";
@@ -63,10 +63,13 @@ export default function ExcelRanking({ data }: { data: Data }) {
         tab={tabIdx}
         onTab={setTabIdx}
         className={styles.headBroadcast}
-      >
-        {tab === "funnation" ? null : (
-          <HistoryNav
-            view={view}
+      />
+
+      <TabPanel tab={tabIdx}>
+        {tab === "funnation" ? (
+          <FunPanel data={data.fun} />
+        ) : (
+          <PlatformPanel key={tab} rows={data.teams[tab]} tab={tab} label={EXCEL_TABS[tabIdx].label} salt={230 + tabIdx * 7} view={view}
             off={off}
             onView={(v) => {
               setView(v);
@@ -74,14 +77,6 @@ export default function ExcelRanking({ data }: { data: Data }) {
             }}
             onOff={setOff}
           />
-        )}
-      </RankingHead>
-
-      <TabPanel tab={tabIdx}>
-        {tab === "funnation" ? (
-          <FunPanel data={data.fun} />
-        ) : (
-          <PlatformPanel key={tab} rows={data.teams[tab]} tab={tab} label={EXCEL_TABS[tabIdx].label} salt={230 + tabIdx * 7} view={view} off={off} />
         )}
       </TabPanel>
     </div>
@@ -100,6 +95,8 @@ function PlatformPanel({
   salt,
   view,
   off,
+  onView,
+  onOff,
 }: {
   rows: ExcelTeamRow[];
   tab: "soop" | "youtube";
@@ -107,13 +104,14 @@ function PlatformPanel({
   salt: number;
   view: HistoryView;
   off: number;
+  onView: (v: HistoryView) => void;
+  onOff: (off: number) => void;
 }) {
   const won = tab !== "soop";
   const periodText = historyLabel(view, off);
   const source = useMemo(() => periodRows(rows, view, off, salt), [rows, view, off, salt]);
   const rk = useRanking<ExcelTeamRow>({ source, defaultSort: "gifts", sortValue: teamSort, nameOf });
   const vmax = Math.max(1, ...source.map((r) => r.gifts));
-  const money = (n: number) => (won ? fmtWon(n) : fmt(n));
 
   const columns = useMemo<RankColumn<ExcelTeamRow>[]>(
     () => [
@@ -130,15 +128,6 @@ function PlatformPanel({
     [won, vmax],
   );
 
-  const top = rk.ranked[0];
-  const total = source.reduce((s, r) => s + r.gifts, 0);
-  // 요약 칸 머리 아이콘 — 합계는 SOOP = 별풍선(부문별 1위 카드와 같은 그림) · 원화 = 금색 ₩ 동전
-  const giftIcon = won ? <CoinIcon /> : <Image src="/images/ic-stat-today.png" alt="" width={16} height={16} />;
-  const kpis = [
-    { icon: giftIcon, label: `${periodText} 합계`, value: money(total), unit: won ? "" : "개" },
-    { icon: <CrownIcon />, label: top ? `1위 · ${top.name}` : "1위", value: top ? money(top.gifts) : "-", unit: won ? "" : "개" },
-    { icon: <UsersIcon />, label: "후원 발생 팀", value: fmt(source.filter((r) => r.gifts > 0).length), unit: "곳" },
-  ];
 
   /* 1 · 2 · 3위 줄은 프사를 한 단계 크게 (미션 랭킹 아이콘처럼) */
   const identity = (r: Ranked<ExcelTeamRow>, size: number, mobile: boolean) => (
@@ -153,8 +142,10 @@ function PlatformPanel({
 
   return (
     <>
-      <Kpis items={kpis} label={`${label} 엑셀 요약`} />
-      <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="팀 검색" />
+      {/* 일별 · 월별 · 달 고르기와 팀 검색을 한 줄에 (탭 줄은 탭만) */}
+      <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="팀 검색">
+        <HistoryNav view={view} off={off} onView={onView} onOff={onOff} />
+      </FilterBar>
       <RankingTable<ExcelTeamRow>
         podium
         caption={`${label} 엑셀 랭킹 (${periodText})`}
@@ -191,32 +182,91 @@ function shareOf(key: string) {
 }
 
 const SHARE_TONE = { fn: styles.shareFn, soop: styles.shareSoop, yt: styles.shareYt } as const;
+const SHARE_ICON = { fn: "/images/platforms/funnation.png", soop: "/images/platforms/soop.png", yt: "/images/platforms/youtube.png" } as const;
 
+/* 원 그래프 조각 색 — 다른 그래프 막대처럼 위(밝음) → 아래(진함) 그라데이션 */
+const SHARE_GRAD = {
+  fn: ["var(--soop-bar-top)", "var(--soop-bar-bottom)"],
+  soop: ["var(--chart-battle-top)", "var(--chart-battle-bottom)"],
+  yt: ["var(--rate-live-top)", "var(--rate-live-bottom)"],
+} as const;
+
+/** 송출 플랫폼별 후원 비중 — 왼쪽 제목 · 기간 → 한 줄 풀이 → 플랫폼 목록(색 점 · 아이콘 · 이름 / % · 금액, 줄 사이 선) + 오른쪽 큰 원 그래프(가운데 총 후원) */
 function ShareBar({ shareKey, total, period }: { shareKey: string; total: number; period: string }) {
   const seg = shareOf(shareKey);
+  const uid = useId().replace(/:/g, "");
+  const [top, second] = [...seg].sort((a, b) => b.pct - a.pct);
+  // 둘레 100 으로 맞춘 원 — 12시부터 시계 방향, 조각 사이 1.2 비움(끝은 곧게)
+  const R = 15.915;
+  const GAP = 1.2;
+  let at = 0;
+  const arcs = seg.map((s) => {
+    const len = s.pct;
+    const draw = Math.max(0.5, len - GAP);
+    const arc = { key: s.key, dash: `${draw} ${100 - draw}`, offset: 25 - at };
+    at += len;
+    return arc;
+  });
   return (
     <section className={styles.share} aria-labelledby="fun-share-title">
-      <div className={styles.shareHead}>
-        <h3 id="fun-share-title" className={styles.shareTitle}>
-          송출 플랫폼별 후원 비중
-        </h3>
-        <span className={styles.sharePeriod}>{period}</span>
-      </div>
-      <div className={styles.shareBar} role="img" aria-label={seg.map((s) => `${s.name} ${s.pct}%`).join(", ")}>
-        {seg.map((s) => (
-          <span key={s.key} className={`${styles.shareSeg} ${SHARE_TONE[s.key]}`} style={{ width: `${s.pct}%` }} />
-        ))}
-      </div>
-      <ul className={styles.shareLegend}>
-        {seg.map((s) => (
-          <li key={s.key} className={styles.shareItem}>
-            <span className={`${styles.shareDot} ${SHARE_TONE[s.key]}`} aria-hidden="true" />
-            <span className={styles.shareName}>{s.name}</span>
-            <b className={styles.sharePct}>{s.pct}%</b>
-            <span className={styles.shareWon}>{fmtWon(Math.round((total * s.pct) / 100))}</span>
-          </li>
-        ))}
-      </ul>
+        <div className={styles.shareMain}>
+          <div className={styles.shareHead}>
+            <h3 id="fun-share-title" className={styles.shareTitle}>
+              송출 플랫폼별 후원 비중
+            </h3>
+            <span className={styles.sharePeriod}>{period}</span>
+          </div>
+          <p className={styles.shareDesc}>
+            <b>{top.name}</b> 후원이 <b>{top.pct}%</b>로 가장 많아요 · 2위 {second.name}보다 {top.pct - second.pct}%p 높아요
+          </p>
+          <ul className={styles.shareLegend}>
+          {seg.map((s) => (
+            <li key={s.key} className={`${styles.shareItem} ${SHARE_TONE[s.key]}`}>
+              <span className={styles.shareName}>
+                <i className={styles.shareDot} aria-hidden="true" />
+                <Image src={SHARE_ICON[s.key]} alt="" width={16} height={16} className={styles.shareIcon} />
+                <span className={styles.shareLabel}>{s.name}</span>
+              </span>
+              <span className={styles.shareNum}>
+                <b className={styles.sharePct}>
+                  {s.pct}
+                  <small>%</small>
+                </b>
+                <span className={styles.shareWon}>{fmtWon(Math.round((total * s.pct) / 100))}</span>
+              </span>
+            </li>
+          ))}
+          </ul>
+        </div>
+        <div className={styles.shareDonut}>
+          <svg viewBox="0 0 40 40" role="img" aria-label={seg.map((s) => `${s.name} ${s.pct}%`).join(", ")}>
+            <defs>
+              {seg.map((s) => (
+                <linearGradient key={s.key} id={`${uid}${s.key}`} x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" style={{ stopColor: SHARE_GRAD[s.key][0] }} />
+                  <stop offset="100%" style={{ stopColor: SHARE_GRAD[s.key][1] }} />
+                </linearGradient>
+              ))}
+            </defs>
+            <circle cx="20" cy="20" r={R} className={styles.shareTrack} />
+            {arcs.map((a) => (
+              <circle
+                key={a.key}
+                cx="20"
+                cy="20"
+                r={R}
+                className={styles.shareArc}
+                stroke={`url(#${uid}${a.key})`}
+                strokeDasharray={a.dash}
+                strokeDashoffset={a.offset}
+              />
+            ))}
+          </svg>
+          <span className={styles.shareCenter}>
+            <small>총 후원</small>
+            <b>{fmtWon(total)}</b>
+          </span>
+        </div>
     </section>
   );
 }
@@ -281,40 +331,30 @@ function FunPanel({ data }: { data: Data["fun"] }) {
 
   return (
     <>
-      <div className={styles.funIntro}>
-        <h2 className={`ds-h6 ${styles.funTitle}`}>펀네이션 랭킹</h2>
-        <p className={styles.funDesc}>펀네이션 방송국의 후원·시청자·방송 시간을 한눈에.</p>
-      </div>
-      <Kpis items={kpis} label="펀네이션 엑셀 요약" />
-      <div className={`${styles.head} ${styles.funHead}`}>
-        <div className={styles.headLeft}>
-          <div className={styles.tabs} role="tablist" aria-label="펀네이션 하위 탭">
-            {FUN_TABS.map((t, i) => (
-              <button
-                key={t}
-                type="button"
-                role="tab"
-                id={`fun-tab-${i}`}
-                aria-selected={i === pt.tab}
-                aria-controls="fun-tabpanel"
-                className={i === pt.tab ? `${styles.tab} ${styles.tabActive}` : styles.tab}
-                onClick={() => pt.setTab(i)}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-        </div>
-        {pt.controls ? <div className={styles.periodWrap}>{pt.controls}</div> : null}
-      </div>
-
-      <div role="tabpanel" id="fun-tabpanel" aria-labelledby={`fun-tab-${pt.tab}`}>
+      {/* 탭 안에 또 탭을 두지 않는다 — 실시간 · 랭킹 · 히스토리는 기간 줄 맨 앞 고르기, 이어서 기간 · 오른쪽 방송국 검색 → 요약 · 비중 → 표 */}
+      <div>
+        <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="방송국 검색">
+          <Segmented
+            className={styles.funMode}
+            options={FUN_TABS.map((t, i) => ({ value: String(i), label: t }))}
+            value={String(pt.tab)}
+            onChange={(v) => pt.setTab(Number(v))}
+            label="펀네이션 보기"
+          />
+          {pt.controls}
+        </FilterBar>
         {live && !source.length ? (
-          <EmptyState title="지금 방송 중인 펀네이션 방송국이 없어요" />
+          <>
+            <Kpis items={kpis} label="펀네이션 엑셀 요약" />
+            <EmptyState title="지금 방송 중인 펀네이션 방송국이 없어요" />
+          </>
         ) : (
           <>
-            <ShareBar shareKey={`fnshare${stateKey}`} total={total} period={pt.periodText} />
-            <FilterBar query={rk.query} onQuery={rk.setQuery} searchPlaceholder="방송국 검색" />
+            {/* 왼쪽 50% 요약 4칸(2 × 2) · 오른쪽 50% 송출 플랫폼별 후원 비중 */}
+            <div className={styles.funSummary}>
+              <Kpis items={kpis} label="펀네이션 엑셀 요약" />
+              <ShareBar shareKey={`fnshare${stateKey}`} total={total} period={pt.periodText} />
+            </div>
             <RankingTable<ExcelFunRow>
               podium
               caption={`펀네이션 엑셀 랭킹 (${pt.periodText})`}

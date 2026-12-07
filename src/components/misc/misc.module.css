@@ -61,7 +61,7 @@
   display: flex;
   gap: 24px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 24px;
+  margin-bottom: 20px; /* 상세 · 상점 탭 줄(.tabBar)과 같은 20 */
   overflow-x: auto;
   scrollbar-width: none;
 }

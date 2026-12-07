@@ -369,10 +369,6 @@ export default function EditMode() {
 
   return (
     <div {...{ [UI_ATTR]: "" }} className={styles.root}>
-      <div className={styles.bar} role="status">
-        <strong>에디터 모드</strong>
-        <span>고칠 곳을 눌러 메모를 남기세요 · 끄기: 왼쪽 아래 버튼 · Shift 두 번 · Esc</span>
-      </div>
       {toggle}
 
       {hover ? (

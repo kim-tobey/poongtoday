@@ -295,6 +295,47 @@
   color: var(--text-3);
 }
 
+.hotChips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 모바일: 라벨은 왼쪽에 두고 칩 줄만 한 줄 가로 스크롤, 오른쪽 끝은 흐리게(더 있음 표시) */
+@media (max-width: 767px) {
+  .hotSearch {
+    width: 100%; /* 가운데 정렬 부모 안에서 내용만큼 넓어져 왼쪽으로 삐져나가지 않게 */
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .hotLabel {
+    flex: none;
+  }
+
+  .hotChips {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-right: 24px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
+  .hotChips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hotChip {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
 /* 라이트 모드 — 산돌구름(sandollcloud.com) 메인 검색창 무드.
    검색 띠는 다크와 같이 흰 띠 + 아래 선(원래대로), 검색창 테두리는 산돌 파랑(#91B4FF → #345CC8)에 보라 빛, 버튼은 산돌 보라 → 파랑 원형 그라데이션 */
 :global(:root[data-theme="light"]) .searchBox {
@@ -1372,14 +1413,9 @@
     padding: 0 16px;
   }
 
+  /* 최신글: 모바일도 한 줄 (라벨 · 제목 · 댓글 수 · 시간) — 제목만 말줄임 */
   .postRow {
     padding: 10px 16px;
-    flex-wrap: wrap;
-  }
-
-  .postRow:not(.popularRow) .postMeta {
-    width: 100%;
-    padding-left: 0;
   }
 
   .toasts {

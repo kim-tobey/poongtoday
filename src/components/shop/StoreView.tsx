@@ -9,6 +9,7 @@ import { gradeOf, type Product, type ShopData } from "@/data/shop";
 import { fmt } from "@/lib/format";
 import { ShopHead } from "./ShopHead";
 import s from "./shop.module.css";
+import { QuickViewArt } from "./QuickViewArt";
 
 type Step = "detail" | "link" | "confirm" | "done";
 
@@ -109,6 +110,7 @@ export default function StoreView({ data }: { data: ShopData }) {
               const st = state(pr);
               return (
                 <li key={pr.id} className={pr.plus ? `${s.product} ${s.productPlus}` : s.product}>
+                  <QuickViewArt plus={pr.plus} days={pr.days} />
                   <span className={s.productLabel}>{pr.label}</span>
                   <span className={s.productSub}>SOOP · {pr.days}일 이용권</span>
                   <p className={s.productName}>{pr.short}</p>
@@ -171,6 +173,7 @@ export default function StoreView({ data }: { data: ShopData }) {
       >
         {p ? (
           <>
+            <QuickViewArt plus={p.plus} days={p.days} size="modal" />
             <dl className={f.kv}>
               <div>
                 <dt>가격</dt>

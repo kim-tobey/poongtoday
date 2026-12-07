@@ -763,6 +763,33 @@ a.nearRow:hover .postTitle {
 }
 
 @media (max-width: 767px) {
+  /* 글 아래 버튼 줄: 한 줄 유지 — 추천 · 비추천은 글자 그대로 왼쪽, 공유 · 신고는 36 × 36 아이콘 버튼으로 오른쪽 끝 */
+  .actions {
+    position: relative; /* 숨긴 글자(absolute)의 기준점 */
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+
+  .actPush {
+    margin-left: auto;
+  }
+
+  .actIcon {
+    width: 36px;
+    padding: 0;
+    flex: none;
+  }
+
+  /* 글자는 화면 읽기용으로만 남긴다 */
+  .actText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   .boardNav {
     margin: 0 -16px 16px;
     padding: 2px 16px;

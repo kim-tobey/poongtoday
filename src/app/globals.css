@@ -194,6 +194,13 @@
   --chart-fav-bottom: #4962ff;
   --soop-bar-top: #01b1fb; /* Brand/Gradation */
   --soop-bar-bottom: #016bff;
+  --soop-qv: #4978ff; /* SOOP 아이템 › 퀵뷰 구매 화면 상품 칸 파랑 */
+  --soop-qv-deep: #2347d9; /* 퀵뷰 그림 그라데이션 끝 */
+  --soop-qv-plus: #7b4dff; /* 퀵뷰 플러스 그라데이션 끝 · PLUS 글자 */
+  --soop-qv-text: #fff;
+  --soop-qv-ink: #0e1a4a; /* 흰 티켓 위 글자 · 그림자 */
+  --soop-qv-bg: #dee5ff; /* 퀵뷰 이용권 그림 바탕 파스텔 파랑 (이미지 바탕과 같은 색) */
+  --soop-qv-plus-bg: #e5deff; /* 퀵뷰 플러스 그림 바탕 파스텔 라벤더 */
 
   --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45);
 

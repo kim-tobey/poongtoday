@@ -6,10 +6,10 @@ import f from "@/components/member/form.module.css";
 import { fmt } from "@/lib/format";
 import s from "./shop.module.css";
 
-const TABS = [
+/* 미니게임은 기획서대로 GNB 의 따로 메뉴 — 상점 탭에 넣지 않는다 */
+const TABS: { href: string; label: string; badge?: string }[] = [
   { href: "/shop", label: "포인트 획득하기" },
   { href: "/shop/store", label: "포인트 사용하기" },
-  { href: "/minigame", label: "미니게임", badge: "BETA" },
 ];
 
 /** 포인트 상점 머리: 제목 · 내 포인트 · 하위 탭(주소 이동) */

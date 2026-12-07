@@ -58,11 +58,14 @@ export default function SearchBand({ hero }: { hero: HomeData["hero"] }) {
 
         <div className={styles.hotSearch}>
           <span className={styles.hotLabel}>인기 검색어</span>
-          {hero.hotSearch.map((t) => (
-            <button key={t} type="button" className={styles.hotChip} onClick={() => setQuery(t)}>
-              {t}
-            </button>
-          ))}
+          {/* 모바일에서는 이 줄만 옆으로 밀어 보는 한 줄 (두 줄로 넘어가지 않게) */}
+          <div className={styles.hotChips}>
+            {hero.hotSearch.map((t) => (
+              <button key={t} type="button" className={styles.hotChip} onClick={() => setQuery(t)}>
+                {t}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

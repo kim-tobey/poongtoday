@@ -25,28 +25,6 @@
   cursor: text !important;
 }
 
-.bar {
-  position: fixed;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2147483004;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border-radius: var(--r-pill);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 13px;
-  white-space: nowrap;
-  box-shadow: var(--shadow-pop);
-}
-
-.bar strong {
-  font-weight: 800;
-}
-
 .hover {
   position: fixed;
   z-index: 2147483001;
@@ -350,12 +328,6 @@
   font-size: 13px;
   font-weight: 600;
   box-shadow: var(--shadow-pop);
-}
-
-@media (max-width: 767px) {
-  .bar span {
-    display: none;
-  }
 }
 
 /* 왼쪽 아래 켜기 / 끄기 버튼 — 꺼져 있을 때도 보인다. 작은 버튼 32 · 13 Bold */
