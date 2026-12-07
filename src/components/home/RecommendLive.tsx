@@ -18,7 +18,7 @@ export default function RecommendLive({ funnation, soop }: { funnation: LiveItem
               title="펀네이션 라이브"
               count={funnation.length}
               desc="지금 방송 중인 펀네이션 방송국 · 후원과 시청자를 한눈에"
-              className={styles.sectionHeadFlush}
+              className={`${styles.sectionHeadFlush} ${styles.descPcOnly}`}
             />
           }
         />

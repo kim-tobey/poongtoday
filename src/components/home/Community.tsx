@@ -17,7 +17,7 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
         <SectionHead
           id="latest-title"
           title="커뮤니티 최신글"
-          desc="토픽 구분 없이 가장 최근에 올라온 글 7개 · 공지 제외"
+          desc="방금 올라온 따끈한 이야기"
           more={{ href: "/community/live", label: "커뮤니티 가기" }}
           className={styles.postHead}
         />
@@ -76,7 +76,8 @@ export default function Community({ latest, popular }: { latest: LatestPost[]; p
                       <ClockIcon />
                       {p.ago}
                     </span>
-                    <span>조회 {fmt(p.views)}</span>
+                    {/* 조회 수는 PC만 — 모바일은 정보 줄이 넘쳐 세 줄이 되므로 뺀다 */}
+                    <span className={styles.viewsPcOnly}>조회 {fmt(p.views)}</span>
                     <span className={styles.metaIcon}>
                       <ChatIcon />
                       <span className="sr-only">댓글</span>
