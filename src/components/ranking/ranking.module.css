@@ -1465,11 +1465,17 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
   }
 
   .filterGroup {
     gap: 8px;
+  }
+
+  /* 묶음 사이 구분선 (예: 정렬 기준 ↔ 카테고리) — 같은 칩 모양이라 한 덩어리로 보이지 않게 */
+  .filterGroup + .filterGroup {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
 
   .filterGroup .chips {
