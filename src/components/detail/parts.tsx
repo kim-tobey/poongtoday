@@ -5,7 +5,7 @@ import Link from "@/components/ui/AppLink";
 import { Avatar } from "@/components/ui";
 import { HistoryNavButtons } from "@/components/ranking/RankingHead";
 import { RankingTable, type RankColumn } from "@/components/ranking/RankingTable";
-import { LockIcon, NameLink, PrivateName, Tag, ValueBar } from "@/components/ranking/parts";
+import { LockIcon, AvatarLink, NameLink, PrivateName, Tag, ValueBar } from "@/components/ranking/parts";
 import { useRanking, type Ranked } from "@/components/ranking/useRanking";
 import rs from "@/components/ranking/ranking.module.css";
 import type { FanRow } from "@/data/detail";
@@ -350,7 +350,9 @@ export function FanTable({
       </div>
     ) : (
       <div className={rs.identity}>
+        <AvatarLink href={"/donor/d1"}>
         <Avatar src={r.avatar} alt="" size={size} rank={r.rank} />
+      </AvatarLink>
         <div className={rs.identityText}>
           <NameLink href="/donor/d1">{r.name}</NameLink>
         </div>

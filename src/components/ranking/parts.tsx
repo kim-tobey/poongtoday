@@ -238,6 +238,18 @@ export function NameLink({
   );
 }
 
+/**
+ * 프사 링크 — 옆 이름(NameLink)과 같은 곳으로 간다.
+ * 이름 링크와 겹치므로 화면 읽기 · Tab 이동에서는 빼고(aria-hidden · tabIndex -1) 마우스 · 손가락 누르기만 받는다.
+ */
+export function AvatarLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className={styles.avatarLink} tabIndex={-1} aria-hidden="true">
+      {children}
+    </Link>
+  );
+}
+
 export function Tag({ children }: { children: ReactNode }) {
   return <span className={styles.tag}>{children}</span>;
 }

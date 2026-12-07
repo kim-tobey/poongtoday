@@ -2,7 +2,7 @@
 
 import { Avatar } from "@/components/ui";
 import { LiveMark } from "@/components/ranking/RankingTable";
-import { Kpis, NameLink, Tag, ValueBar } from "@/components/ranking/parts";
+import { Kpis, AvatarLink, NameLink, Tag, ValueBar } from "@/components/ranking/parts";
 import rs from "@/components/ranking/ranking.module.css";
 import type { MissionDetail } from "@/data/detail";
 import { fmt } from "@/lib/format";
@@ -53,7 +53,9 @@ export default function MissionDetailView({ data }: { data: MissionDetail }) {
           <ul className={styles.people} aria-label="참여 방송국">
             {data.streamers.map((s) => (
                 <li key={s.name} className={styles.person}>
-                  <Avatar src={s.avatar} alt="" size={46} live={s.live} />
+                  <AvatarLink href={"/streamer/s16"}>
+        <Avatar src={s.avatar} alt="" size={46} live={s.live} />
+      </AvatarLink>
                   <div className={styles.personText}>
                     <div className={rs.nameLine}>
                       <NameLink href="/streamer/s16">{s.name}</NameLink>

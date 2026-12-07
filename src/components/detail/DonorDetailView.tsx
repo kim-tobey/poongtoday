@@ -8,7 +8,7 @@ import { Chips } from "@/components/ranking/CategoryFilter";
 import { EmptyState } from "@/components/ranking/RankingHead";
 import { EmptyState as MiscEmptyState } from "@/components/misc/parts";
 import { LiveMark, RankingTable, type RankColumn } from "@/components/ranking/RankingTable";
-import { Kpis, LockIcon, NameLink, ValueBar } from "@/components/ranking/parts";
+import { Kpis, LockIcon, AvatarLink, NameLink, ValueBar } from "@/components/ranking/parts";
 import { useRanking } from "@/components/ranking/useRanking";
 import rs from "@/components/ranking/ranking.module.css";
 import type { DonorMonth, DonorDetail, StationRow } from "@/data/detail";
@@ -241,7 +241,9 @@ function StationTable({ rows, caption }: { rows: StationRow[]; caption: string }
   );
   const who = (r: StationRow, size: number) => (
     <div className={rs.identity}>
-      <Avatar src={r.avatar} alt="" size={size} live={r.live} />
+      <AvatarLink href={`/streamer/${r.id}`}>
+        <Avatar src={r.avatar} alt="" size={size} live={r.live} />
+      </AvatarLink>
       <div className={rs.identityText}>
         <div className={rs.nameLine}>
           <NameLink href={`/streamer/${r.id}`}>{r.name}</NameLink>

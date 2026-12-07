@@ -9,7 +9,7 @@ import { PLATFORM_META, type DataPlatform } from "@/lib/platforms";
 import { CategoryFilter } from "./CategoryFilter";
 import { RankingHead, TabPanel } from "./RankingHead";
 import { LiveMark, RankingTable, type RankColumn } from "./RankingTable";
-import { NameLink, TopCards } from "./parts";
+import { AvatarLink, NameLink, TopCards } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { PERIOD_OPTIONS, useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -115,7 +115,9 @@ export default function BroadcastRanking({ data, nav }: { data: Data; nav?: Reac
 
   const identity = (r: Ranked<Row>, size: number, mobile: boolean) => (
     <div className={styles.identity}>
-      <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} live={r.live} rank={r.rank} />
+      <AvatarLink href={meta.detailHref}>
+        <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} live={r.live} rank={r.rank} />
+      </AvatarLink>
       <div className={styles.identityText}>
         <div className={styles.nameLine}>
           <NameLink href={meta.detailHref}>{r.name}</NameLink>

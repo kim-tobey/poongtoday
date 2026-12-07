@@ -9,7 +9,7 @@ import { CategoryFilter, Chips, FilterGroup } from "./CategoryFilter";
 import { EmptyState, RankingHead, TabPanel } from "./RankingHead";
 import { LiveMark, RankingTable, type RankColumn } from "./RankingTable";
 import { CoinIcon, LiveIcon, ProfileViewIcon, UsersIcon } from "@/components/ui/StatIcons";
-import { Caption, Kpis, NameLink, RankChange } from "./parts";
+import { Caption, Kpis, AvatarLink, NameLink, RankChange } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -76,7 +76,9 @@ export default function FunPersonalRanking({ data }: { data: PersonalRanking }) 
     const onAir = r.live && !history;
     return (
       <div className={styles.identity}>
+        <AvatarLink href={"/ch/y1"}>
         <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} live={onAir} rank={r.rank} />
+      </AvatarLink>
         <div className={styles.identityText}>
           <div className={styles.nameLine}>
             <NameLink href="/ch/y1">{r.name}</NameLink>

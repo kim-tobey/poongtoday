@@ -7,7 +7,7 @@ import { fmt, fmtWon } from "@/lib/format";
 import { CategoryFilter, Chips, FilterGroup } from "./CategoryFilter";
 import { PeriodSelect, RankingHead } from "./RankingHead";
 import { RankingTable, type RankColumn } from "./RankingTable";
-import { Caption, CountChange, NameLink } from "./parts";
+import { Caption, CountChange, AvatarLink, NameLink } from "./parts";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
 
@@ -40,7 +40,9 @@ export default function ChannelRanking({ data, nav }: { data: Data; nav?: ReactN
 
   const identity = (r: Ranked<Row>, size: number) => (
     <div className={styles.identity}>
-      <Avatar src={r.avatar} alt="" size={size} rank={r.rank} />
+      <AvatarLink href={"/ch/y1"}>
+        <Avatar src={r.avatar} alt="" size={size} rank={r.rank} />
+      </AvatarLink>
       <div className={styles.identityText}>
         <NameLink href="/ch/y1">{r.name}</NameLink>
         <div className={styles.sub}>{r.category}</div>

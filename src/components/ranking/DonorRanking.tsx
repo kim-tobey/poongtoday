@@ -9,7 +9,7 @@ import { PLATFORM_META } from "@/lib/platforms";
 import { CategoryFilter } from "./CategoryFilter";
 import { RankingHead, TabPanel } from "./RankingHead";
 import { LiveMark, RankingTable, type RankColumn } from "./RankingTable";
-import { NameLink, PrivateName } from "./parts";
+import { AvatarLink, NameLink, PrivateName } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { PERIOD_OPTIONS, useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -70,7 +70,9 @@ export default function DonorRanking({ data, nav }: { data: Data; nav?: ReactNod
       </div>
     ) : (
       <div className={styles.identity}>
+        <AvatarLink href={"/donor/d1"}>
         <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} rank={r.rank} />
+      </AvatarLink>
         <div className={styles.identityText}>
           <NameLink href="/donor/d1">{r.name}</NameLink>
           {mobile ? (
@@ -117,7 +119,9 @@ export default function DonorRanking({ data, nav }: { data: Data; nav?: ReactNod
             width: 220,
             render: (r) => (
               <div className={styles.bj}>
-                <Avatar src={r.topBj.avatar} alt="" size={28} live={r.topBj.live} />
+                <AvatarLink href={meta.detailHref}>
+        <Avatar src={r.topBj.avatar} alt="" size={28} live={r.topBj.live} />
+      </AvatarLink>
                 <NameLink href={meta.detailHref} className={styles.bjName}>
                   {r.topBj.name}
                 </NameLink>

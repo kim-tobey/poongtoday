@@ -9,7 +9,7 @@ import { FilterBar } from "./CategoryFilter";
 import { RankingHead, TabPanel } from "./RankingHead";
 import { RankingTable, type RankColumn } from "./RankingTable";
 import { CoinIcon, CrownIcon, HandIcon, UsersIcon } from "@/components/ui/StatIcons";
-import { Caption, Kpis, NameLink, PrivateName, RankChange, Tag } from "./parts";
+import { Caption, Kpis, AvatarLink, NameLink, PrivateName, RankChange, Tag } from "./parts";
 import { usePeriodTabs, type TabMode } from "./usePeriodTabs";
 import { useRanking, type Ranked } from "./useRanking";
 import styles from "./ranking.module.css";
@@ -84,7 +84,9 @@ export default function FunDonorRanking({ data }: { data: Data }) {
       </div>
     ) : (
       <div className={styles.identity}>
+        <AvatarLink href={"/donor/d1"}>
         <Avatar src={r.avatar} alt="" size={r.rank <= 3 ? size + 10 : size} rank={r.rank} />
+      </AvatarLink>
         <div className={styles.identityText}>
           <NameLink href="/donor/d1">{r.name}</NameLink>
           <div className={styles.sub}>{mobile ? `최다 · ${r.target.name}` : "펀네이션 후원자"}</div>

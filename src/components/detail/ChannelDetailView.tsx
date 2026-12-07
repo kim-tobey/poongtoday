@@ -16,7 +16,6 @@ import BroadcastListTab from "./BroadcastListTab";
 import SeriesChart from "./SeriesChart";
 import {
   fmtHm,
-  type BroadcastRecord,
   type ChannelDetail,
   type GraphSeries,
   type RecordMonth,
@@ -24,7 +23,6 @@ import {
 } from "@/data/detail";
 import { fmt } from "@/lib/format";
 import {
-  DataTable,
   ExtIcon,
   DetailPage,
   DetailTabs,
@@ -40,7 +38,6 @@ import {
   MetaValue,
   useDetailTabs,
   useViewPoint,
-  type DataColumn,
 } from "./parts";
 import {
   ClockIcon,
@@ -182,7 +179,7 @@ export default function ChannelDetailView({ data }: { data: ChannelDetail }) {
       >
         {t.tab === "info" ? <InfoTab data={data} word={word} /> : null}
         {t.tab === "stat" ? <StatTab data={data} word={word} /> : null}
-        {t.tab === "rec" ? <RecordTab data={data} word={word} /> : null}
+        {t.tab === "rec" ? <RecordTab data={data} /> : null}
         {t.tab === "blist" ? (
           <BroadcastListTab data={data} word={word} />
         ) : null}
@@ -526,82 +523,9 @@ function StatTab({ data, word }: { data: ChannelDetail; word: Word }) {
 
 /* ───────── 방송 기록 ───────── */
 
-function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
+function RecordTab({ data }: { data: ChannelDetail }) {
   const [off, setOff] = useState(0);
   const m = data.records[off];
-  const columns: DataColumn<BroadcastRecord>[] = [
-    {
-      key: "date",
-      label: "날짜",
-      width: 96,
-      align: "left",
-      // 날짜는 글자 칸 규격(500 13) — 이름 · 제목 굵기(600 14)를 쓰면 다른 표 날짜 칸과 달랐다
-      render: (r) => (
-        <>
-          {r.date}
-          <span
-            className={`${styles.cellWd} ${r.weekday === "토" || r.weekday === "일" ? styles.weekend : ""}`}
-          >
-            {r.weekday}
-          </span>
-        </>
-      ),
-    },
-    {
-      key: "title",
-      label: "방송 제목",
-      width: 300,
-      align: "left",
-      render: (r) => (
-        <span className={styles.cellMain}>
-          {r.live ? <LiveBadge size="sm" /> : null}
-          <span>{r.title}</span>
-        </span>
-      ),
-    },
-    {
-      key: "cat",
-      label: "카테고리",
-      width: 140,
-      align: "left",
-      render: (r) => r.category,
-    },
-    {
-      // 방송 시간 · 방송 길이는 칸을 나눈다(TwitchTracker · SullyGnome 방송 기록 표) — 한 칸에 "· 길이"로 이으면 구분이 안 됐다
-      key: "time",
-      label: "방송 시간",
-      width: 140,
-      align: "left",
-      font: "mono",
-      render: (r) =>
-        r.live ? (
-          <>
-            {r.time.split("~")[0].trim()} ~ <span className={styles.cellLive}>방송 중</span>
-          </>
-        ) : (
-          r.time
-        ),
-    },
-    {
-      key: "len",
-      label: "방송 길이",
-      width: 110,
-      render: (r) => fmtHm(r.minutes),
-    },
-    {
-      key: "peak",
-      label: "최고 시청자",
-      width: 110,
-      render: (r) => fmt(r.peakViewers),
-    },
-    {
-      key: "gift",
-      label: `${word.gift}(${word.unit})`,
-      width: 130,
-      font: "main",
-      render: (r) => fmt(r.gifts),
-    },
-  ];
   return (
     <>
       <Toolbar>
@@ -609,14 +533,8 @@ function RecordTab({ data, word }: { data: ChannelDetail; word: Word }) {
         <span className={rs.caption}>{data.updatedAt}</span>
       </Toolbar>
       <Kpis items={m.summary} label={`${m.label} 방송 요약`} />
+      {/* 기획서대로 시간표까지 — 방송 건별 목록은 방송 리스트 탭에만 둔다(같은 목록이 두 탭에 겹쳤다) */}
       <Heatmap month={m} name={data.name} />
-      <DataTable
-        caption={`${data.name} ${m.label} 방송 기록`}
-        columns={columns}
-        rows={m.rows}
-        rowKey={(r) => r.id}
-        empty={<EmptyState title="이 달에는 방송 기록이 없어요" />}
-      />
     </>
   );
 }
@@ -643,7 +561,7 @@ function heatRuns(cells: number[]) {
 
 /** 이어진 방송 한 덩어리의 시각 글자 — 첫 "방송" 칸부터 끝까지. 4시간 이상이면 "19:00 ~ 23:00", 2시간 이상이면 "19:00", 더 짧으면 글자 없음. 전날에서 이어진 새벽 줄은 "~ 04:00" */
 function heatLabels(runs: ReturnType<typeof heatRuns>) {
-  const out: { from: number; to: number; text: string }[] = [];
+  const out: { from: number; to: number; text: string; short: string }[] = [];
   let i = 0;
   while (i < runs.length) {
     let j = i;
@@ -665,7 +583,10 @@ function heatLabels(runs: ReturnType<typeof heatRuns>) {
             : len >= 2
               ? hm(first.from)
               : "";
-      if (text) out.push({ from: first.from, to, text });
+      // 모바일(트랙이 좁아 3시간 ≈ 31px) — 3시간 이상만 "19시" · "~4시"
+      const h = (k: number) => `${HEAT_HOURS[k % 24]}시`;
+      const short = len < 3 ? "" : first.from === 0 ? `~${h(to)}` : h(first.from);
+      if (text) out.push({ from: first.from, to, text, short });
     }
     i = j + 1;
   }
@@ -747,7 +668,8 @@ function Heatmap({ month, name }: { month: RecordMonth; name: string }) {
                     }}
                     aria-hidden="true"
                   >
-                    {l.text}
+                    <span className={styles.heatTimeFull}>{l.text}</span>
+                    {l.short ? <span className={styles.heatTimeShort}>{l.short}</span> : null}
                   </span>
                 ))}
               </div>

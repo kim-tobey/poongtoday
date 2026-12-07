@@ -92,20 +92,23 @@ export default function BroadcastListTab({
                       <small>{timeText(r)}</small>
                     </span>
                   </span>
-                  <span className={styles.bcStat}>
-                    <small>방송 길이</small>
-                    <b>{fmtHm(r.minutes)}</b>
-                  </span>
-                  <span className={styles.bcStat}>
-                    <small>최고 시청자</small>
-                    <b>{fmt(r.peakViewers)}명</b>
-                  </span>
-                  <span className={`${styles.bcStat} ${styles.bcStatMain}`}>
-                    <small>{word.gift}</small>
-                    <b>
-                      {fmt(r.gifts)}
-                      {word.unit}
-                    </b>
+                  {/* 숫자 칸 묶음 — PC는 줄 안에 그대로(display: contents), 모바일은 제목 아래 3칸 한 줄 */}
+                  <span className={styles.bcStats}>
+                    <span className={styles.bcStat}>
+                      <small>방송 길이</small>
+                      <b>{fmtHm(r.minutes)}</b>
+                    </span>
+                    <span className={styles.bcStat}>
+                      <small>최고 시청자</small>
+                      <b>{fmt(r.peakViewers)}명</b>
+                    </span>
+                    <span className={`${styles.bcStat} ${styles.bcStatMain}`}>
+                      <small>{word.gift}</small>
+                      <b>
+                        {fmt(r.gifts)}
+                        {word.unit}
+                      </b>
+                    </span>
                   </span>
                 </>
               );

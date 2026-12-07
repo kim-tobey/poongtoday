@@ -1103,6 +1103,18 @@
   color: var(--accent-text);
 }
 
+/* 프사 링크 (이름 링크와 같은 곳) — 올리면 살짝 흐리게 */
+.avatarLink {
+  flex: none;
+  display: flex; /* block 이면 글자 줄 여백으로 프사보다 3px 높아진다 */
+  border-radius: 50%;
+  transition: opacity 0.12s;
+}
+
+.avatarLink:hover {
+  opacity: 0.85;
+}
+
 /* 미션 상태 라벨 (상태 칸) — 높이 22 알약 · 앞에 아이콘 · 11 Bold */
 .status {
   display: inline-flex;
