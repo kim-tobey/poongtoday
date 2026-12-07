@@ -187,7 +187,7 @@ export default function WriteForm() {
           <span className={ms.label}>
             이미지 첨부{" "}
             <small>
-              최대 {R.imgMax}장, 장당 {R.imgMaxMB}MB · 예시 화면이라 실제로 올라가지 않아요
+              최대 {R.imgMax}장 · 장당 {R.imgMaxMB}MB
             </small>
           </span>
           <label className={`${ms.btn} ${styles.fileLabel}`}>
@@ -195,6 +195,8 @@ export default function WriteForm() {
             이미지 추가
             <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple className={styles.fileInput} onChange={onFiles} />
           </label>
+          {/* 제목 옆 안내는 한 줄로 짧게 — 예시 화면 안내는 버튼 아래로 */}
+          <p className={ms.note}>예시 화면이라 실제로 올라가지 않아요</p>
           {files.length ? (
             <ul className={styles.files} aria-label="첨부한 이미지">
               {files.map((f, i) => (
