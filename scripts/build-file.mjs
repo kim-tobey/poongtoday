@@ -80,8 +80,9 @@ for (const file of await walk(out)) {
     s = s.replace(/<link rel="preload" href="[^"]*" as="font"[^>]*\/>/g, "");
   }
   if (file.endsWith(".css")) {
-    // file://로 열면 브라우저가 폰트 파일 읽기를 막으므로(CORS) 폰트를 CSS 안에 직접 넣는다
-    const fonts = [...new Set([...s.matchAll(/url\(\.\/_next\/static\/media\/([^)]+\.woff2)\)/g)].map((m) => m[1]))];
+    // file://로 열면 브라우저가 폰트 파일 읽기를 막으므로(CORS) 본문 폰트(스포카 3개 ≈ 540KB)는 CSS 안에 직접 넣는다.
+    // 토스페이스(이모지, 12개 ≈ 14MB)는 너무 커서 파일로 둔다 — 웹 주소로 열면 받아지고, 파일로 열면 기기 이모지로 보인다.
+    const fonts = [...new Set([...s.matchAll(/url\(\.\/_next\/static\/media\/([^)]+\.woff2)\)/g)].map((m) => m[1]))].filter((n) => /spoqa/i.test(n));
     for (const name of fonts) {
       const b64 = (await readFile(join(out, "_next/static/media", name))).toString("base64");
       s = s.split(`url(./_next/static/media/${name})`).join(`url(data:font/woff2;base64,${b64})`);

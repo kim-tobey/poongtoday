@@ -20,7 +20,9 @@ export default function MeView({ tab, data }: { tab: MeTab; data: MemberData }) 
   const [nick, setNick] = useState(data.nick);
   const g = gradeOf(data.total);
   const label = ME_TABS.find((t) => t.key === tab)?.label ?? "내 정보";
-  const menuRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  // 모바일 가로 메뉴 — 가려진 쪽 끝을 흐리게(왼쪽 · 오른쪽에 메뉴가 더 있다는 표시)
+  const [more, setMore] = useState({ left: false, right: false });
 
   // 모바일 가로 메뉴: 지금 탭이 보이도록 가로 위치만 맞춘다
   useEffect(() => {
@@ -29,6 +31,22 @@ export default function MeView({ tab, data }: { tab: MeTab; data: MemberData }) 
     if (!nav || !on || nav.scrollWidth <= nav.clientWidth) return;
     const left = on.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
     nav.scrollLeft = left - (nav.clientWidth - on.offsetWidth) / 2;
+  }, [tab]);
+
+  useEffect(() => {
+    const nav = menuRef.current;
+    if (!nav) return;
+    const check = () => {
+      const max = nav.scrollWidth - nav.clientWidth;
+      setMore({ left: nav.scrollLeft > 2, right: nav.scrollLeft < max - 2 });
+    };
+    check();
+    nav.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      nav.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, [tab]);
 
   return (
@@ -44,17 +62,22 @@ export default function MeView({ tab, data }: { tab: MeTab; data: MemberData }) 
       </div>
 
       <div className={m.layout}>
-        <nav ref={menuRef} className={m.menu} aria-label="내 정보 메뉴">
-          {ME_TABS.map((t) => (
-            <Link
-              key={t.key}
-              href={`/me/${t.key}`}
-              className={t.key === tab ? `${m.menuItem} ${m.menuOn}` : m.menuItem}
-              aria-current={t.key === tab ? "page" : undefined}
-            >
-              {t.label}
-            </Link>
-          ))}
+        <nav className={m.menu} aria-label="내 정보 메뉴">
+          <div
+            ref={menuRef}
+            className={`${m.menuTrack} ${more.left ? m.moreLeft : ""} ${more.right ? m.moreRight : ""}`}
+          >
+            {ME_TABS.map((t) => (
+              <Link
+                key={t.key}
+                href={`/me/${t.key}`}
+                className={t.key === tab ? `${m.menuItem} ${m.menuOn}` : m.menuItem}
+                aria-current={t.key === tab ? "page" : undefined}
+              >
+                {t.label}
+              </Link>
+            ))}
+          </div>
         </nav>
 
         <div className={m.content}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import EditMode from "@/components/dev/EditMode";
+import "./fonts/fonts.css";
 import "./globals.css";
 
 // 서체(본문 스포카 한 산스 네오 · 제목 학교안심 알림장)는 globals.css 에서 불러온다 — 펀네이션 v2.0 디자인 시스템

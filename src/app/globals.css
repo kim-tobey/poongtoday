@@ -10,9 +10,8 @@
 
 /* 서체 — 본문 스포카 한 산스 네오 (Spoqa Han Sans Neo, OFL · 2026-12-02 Pretendard 에서 교체) · 제목(페이지 H5 · 섹션 H6) 학교안심 알림장
  * 굵기는 100 · 300 · 400 · 500 · 700 다섯 가지뿐 → 600 은 700 으로, 800 · 900 도 700 으로 보인다 */
-@import url("https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@3.3.0/css/SpoqaHanSansNeo.css");
+/* 글꼴 파일은 ./fonts/fonts.css (layout.tsx 에서 불러옴) — @import 는 빌드 때 무시돼 쓰지 않는다 */
 /* 이모지 — 토스페이스 (poonggo.com 과 같은 납작한 이모지). 순위 메달 👑🥈🥉 과 --font-sans 에서 쓴다 */
-@import url("https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css");
 
 /* 학교안심 알림장 (눈누, OFL) — 모든 페이지 제목 · 섹션 제목 · 등급 숫자 */
 @font-face {

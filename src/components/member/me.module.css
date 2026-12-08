@@ -31,6 +31,11 @@
   top: 80px;
 }
 
+/* PC — 안쪽 줄 없이 메뉴 칸 그대로(세로 목록) */
+.menuTrack {
+  display: contents;
+}
+
 .menuItem {
   display: block;
   padding: 10px 12px;
@@ -496,8 +501,15 @@
   }
 
   /* 모바일: 탭 메뉴를 위로, 가로로 넘기기 */
+  /* 모바일 — 카드(테두리 · 바탕)는 그대로 두고 안쪽 줄만 가로 스크롤. 가려진 쪽 끝 32px 를 흐리게(더 있음 표시, 홈 인기 검색어 칩 줄과 같은 결) */
   .menu {
     position: static;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .menuTrack {
     display: flex;
     gap: 4px;
     padding: 6px;
@@ -505,8 +517,23 @@
     scrollbar-width: none;
   }
 
-  .menu::-webkit-scrollbar {
+  .menuTrack::-webkit-scrollbar {
     display: none;
+  }
+
+  .moreRight {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+
+  .moreLeft {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+  }
+
+  .moreLeft.moreRight {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
   }
 
   .menuItem {
