@@ -113,6 +113,12 @@
   background: color-mix(in srgb, var(--ds-bg-200) 72%, transparent);
 }
 
+/* 시작 화면 맨 위 별풍선 아이콘 (사이트 아이콘과 같은 그림) */
+.ovIcon {
+  display: block;
+  margin-bottom: -2px;
+}
+
 .ovTitle {
   margin: 0;
   font: 700 20px/26px var(--font-score);

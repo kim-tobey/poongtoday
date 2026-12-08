@@ -201,6 +201,49 @@
   --soop-qv-bg: #dee5ff; /* 퀵뷰 이용권 그림 바탕 파스텔 파랑 (이미지 바탕과 같은 색) */
   --soop-qv-plus-bg: #e5deff; /* 퀵뷰 플러스 그림 바탕 파스텔 라벤더 */
 
+  /* 미니게임 풍투 러너 (캔버스) — 만화 러너 풍 겹겹 배경(먼 산 → 언덕 · 나무 → 풀밭 땅) + 굵은 외곽선.
+     어두운 화면은 밤(달 · 남색 하늘), 밝은 화면은 낮(해 · 하늘색) (2026-12-08) */
+  --game-sky-top: #121838;
+  --game-sky-bottom: #2d2f63;
+  --game-cloud: rgba(255, 255, 255, 0.08);
+  --game-night: 1; /* 1 = 밤(초승달 · 별), 0 = 낮(해) */
+  --game-night-tint: rgba(16, 18, 52, 0.38); /* 땅 · 언덕 그림을 밤에 어둡게 물들이는 색 */
+  --game-sun: #f6efcf; /* 밤 = 초승달 · 별 */
+  --game-sun-glow: rgba(246, 239, 207, 0.16);
+  --game-hill-far: #363a78; /* 먼 산 */
+  --game-hill-near: #1d3a46; /* 가까운 언덕 */
+  --game-leaf-top: #3d8a63; /* 동그란 나무 잎 */
+  --game-leaf-bottom: #1f5a42;
+  --game-trunk: #4a3430;
+  --game-grass-top: #4cb06c; /* 땅 위 풀 */
+  --game-grass-bottom: #2e8a4e;
+  --game-soil-top: #5a4038; /* 흙 */
+  --game-soil-bottom: #33231f;
+  --game-soil-dot: rgba(255, 255, 255, 0.07);
+  --game-shadow: rgba(0, 0, 0, 0.32); /* 막대 · 풍선 아래 그림자 */
+  --game-outline: rgba(8, 10, 24, 0.55); /* 만화 외곽선 */
+  --game-ink: #15131d; /* 주인공 굵은 외곽선 */
+  --game-skin: #ffd9c6; /* 주인공 다리 살결 (B안 그림 살색) · 코드 그림 대신일 때 얼굴 · 손 */
+  --game-hair-top: #3a55ff; /* 파란 머리 */
+  --game-hair-bottom: #2233c8;
+  --game-hair-shine: #8fb0ff;
+  --game-phones: #a8f0f2; /* 하늘색 헤드폰 */
+  --game-phones-inner: #d9fbfc;
+  --game-iris-top: #9cd4ff; /* 파란 눈 (아래 밝음) */
+  --game-iris-bottom: #2f5fe8;
+  --game-jacket: #2b2a33; /* 검은 재킷 */
+  --game-pants: #1f1e26;
+  --game-shoe: #121118;
+  --game-blush-line: #ff6f8e;
+  --game-mouth: #8a2335;
+  --game-tongue: #ff8fa3;
+  --game-face: #16204a; /* 눈 · 입 */
+  --game-blush: rgba(255, 128, 160, 0.75); /* 볼 */
+  --game-bar-top: #ffc56e; /* 장애물 막대 = 주황 */
+  --game-bar-bottom: #f07f1a;
+  --game-pit-top: #05060b; /* 땅이 끊긴 구멍 */
+  --game-pit-bottom: #0b0d18;
+
   --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45);
 
   /* 글래스(반투명 + 뒤 흐림) — GNB · 메뉴 드롭다운 · 후원 알림 설정 창 · 후원 토스트 (2026-12-02).
@@ -245,6 +288,27 @@
   --chart-don-fill: rgba(224, 135, 0, 0.1);
   --chart-cum-fill: rgba(217, 164, 0, 0.1);
   --shadow-pop: 0 4px 16px rgba(32, 41, 56, 0.14);
+  --game-sky-top: #7ccbff;
+  --game-sky-bottom: #dff3ff;
+  --game-cloud: rgba(255, 255, 255, 0.95);
+  --game-night: 0;
+  --game-night-tint: rgba(0, 0, 0, 0);
+  --game-sun: #ffd25e; /* 낮 = 해 */
+  --game-sun-glow: rgba(255, 210, 94, 0.35);
+  --game-hill-far: #a6dcc9;
+  --game-hill-near: #82cf86;
+  --game-leaf-top: #6fd36c;
+  --game-leaf-bottom: #3ea54a;
+  --game-trunk: #8a5a3c;
+  --game-grass-top: #86de5f;
+  --game-grass-bottom: #4fb03c;
+  --game-soil-top: #c98c5a;
+  --game-soil-bottom: #9c5f38;
+  --game-soil-dot: rgba(255, 255, 255, 0.2);
+  --game-pit-top: #2e1c14;
+  --game-pit-bottom: #1a0f0a;
+  --game-shadow: rgba(40, 30, 20, 0.22);
+  --game-outline: rgba(40, 28, 20, 0.45);
 
   --glass-bar: rgba(255, 255, 255, 0.72);
   --glass-pop: rgba(255, 255, 255, 0.74);
