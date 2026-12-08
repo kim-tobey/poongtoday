@@ -9,7 +9,7 @@ import { useId } from "react";
  * 그림체는 사이트 아이콘 스타일(꽉 찬 면 + 위아래 그라데이션 하나, 광택 · 테두리 없음)로 다시 그렸다 (2026-12-02).
  * - 바깥 방패 + 안쪽 방패(진한 색) 두 겹, 가운데 숫자(학교안심 알림장 Bold, --font-score)
  * - 색: 기획서 그대로 1 회색 · 2 초록 · 3 청록 · 4 파랑 · 5 보라 · 6 주황 · 7 금
- * - 장식: 5 · 6레벨 황금별 하나 · 7레벨 왕관 (위 → 아래 그라데이션 한 면 + 그라데이션 테두리 선 + 아래 그림자)
+ * - 장식: 4 · 5 · 6레벨 황금별 1 · 2 · 3개 · 7레벨 왕관 (2026-12-08 — 예전에는 5 · 6이 같은 별 하나라 구분이 안 됐다) (위 → 아래 그라데이션 한 면 + 그라데이션 테두리 선 + 아래 그림자)
  */
 
 /** 레벨별 색 — 기획서(프로토타입 v3) 등급 방패 색을 그대로 가져와 우리 스타일(위 → 아래 그라데이션 하나)로 칠함.
@@ -28,20 +28,21 @@ const COLORS: [string, string, string, string, string][] = [
 const OUTER = "M32 3 57 14v23c0 13-15 24-25 30C22 61 7 50 7 37V14Z";
 const INNER = "m32 9 19 8.5V37c0 10-12 19-19 23-7-4-19-13-19-23V17.5Z";
 
-/** 별 — 정오각형 비율로 계산한 반듯한 별 (안쪽 반지름 = 바깥 × 0.47) */
-function starPath(cx: number, cy: number, R: number) {
+/** 별 — 정오각형 비율로 계산한 반듯한 별 (안쪽 반지름 = 바깥 × 0.47). rot = 기울이는 각도(도, 시계 방향) */
+function starPath(cx: number, cy: number, R: number, rot = 0) {
   const pt = (rad: number, deg: number) => {
-    const a = ((deg - 90) * Math.PI) / 180;
+    const a = ((deg + rot - 90) * Math.PI) / 180;
     return `${(cx + rad * Math.cos(a)).toFixed(2)} ${(cy + rad * Math.sin(a)).toFixed(2)}`;
   };
   return "M" + Array.from({ length: 10 }, (_, k) => pt(k % 2 ? R * 0.47 : R, k * 36)).join(" ") + "Z";
 }
 
-/** 레벨별 위 장식 — 5 · 6 별 하나 · 7 왕관 (방패 윗선에 걸치게) */
-const ORNAMENT: Record<number, string> = {
-  5: starPath(32, 10.7, 8.2),
-  6: starPath(32, 10.7, 8.2),
-  7: "M20.5 9 25 13l7-8.5 7 8.5 4.5-4-2.2 10H22.7Z",
+/** 레벨별 위 장식 (방패 윗선에 걸치게) — 4 별 1개 · 5 별 2개(나란히, 바깥으로 14° 기울임) · 6 별 3개(가운데 크고 높게 · 양옆 작게 18° 기울임) · 7 왕관 */
+const ORNAMENT: Record<number, string[]> = {
+  4: [starPath(32, 10.7, 8.2)],
+  5: [starPath(25.2, 11.6, 6.6, -14), starPath(38.8, 11.6, 6.6, 14)],
+  6: [starPath(21.6, 13.4, 5.4, -18), starPath(42.4, 13.4, 5.4, 18), starPath(32, 8.6, 7)],
+  7: ["M20.5 9 25 13l7-8.5 7 8.5 4.5-4-2.2 10H22.7Z"],
 };
 
 /** 별 · 왕관 색 — 모든 레벨 같은 황금색 (면 위 → 아래, 테두리 선 위 → 아래) */
@@ -150,16 +151,17 @@ export default function GradeEmblem({
         <path d={OUTER} fill={`url(#${o})`} />
         <path d={INNER} fill={`url(#${i})`} />
         {/* 별 · 왕관 = 위아래 그라데이션 한 면 + 그라데이션 테두리 선 + 아래 그림자 */}
-        {ORNAMENT[lv] && (
+        {ORNAMENT[lv]?.map((p, k) => (
           <path
-            d={ORNAMENT[lv]}
+            key={k}
+            d={p}
             fill={`url(#${d})`}
             stroke={`url(#${d}s)`}
             strokeWidth="1.2"
             strokeLinejoin="round"
             filter={`url(#${d}f)`}
           />
-        )}
+        ))}
         <text
           x="32"
           y="34.2"
