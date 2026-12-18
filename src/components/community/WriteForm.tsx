@@ -6,7 +6,6 @@ import { EmptyState, Icon, PageHead } from "@/components/misc/parts";
 import ms from "@/components/misc/misc.module.css";
 import { COMMUNITY_RULES as R, TOPIC_BOARDS, type TopicKey } from "@/data/community";
 import { fmt } from "@/lib/format";
-import { BoardNav } from "./parts";
 import styles from "./community.module.css";
 
 type Errors = Partial<Record<"board" | "title" | "body" | "files", string>>;
@@ -81,7 +80,6 @@ export default function WriteForm() {
   if (done && boardInfo) {
     return (
       <>
-        <BoardNav current={boardInfo.key} />
         <EmptyState
           icon={<Icon name="check" />}
           title="글을 등록했어요"
@@ -107,7 +105,6 @@ export default function WriteForm() {
 
   return (
     <>
-      <BoardNav current={board || undefined} />
       <PageHead eyebrow="COMMUNITY" title="글쓰기" desc="게시판을 고르고 이야기를 남겨 주세요." />
 
       <form className={`${ms.card} ${ms.form} ${styles.writeCard}`} onSubmit={onSubmit} noValidate>

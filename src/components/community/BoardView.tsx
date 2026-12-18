@@ -6,7 +6,7 @@ import { Segmented } from "@/components/ui";
 import { EmptyState, Icon } from "@/components/misc/parts";
 import ms from "@/components/misc/misc.module.css";
 import { COMMUNITY_RULES, type BoardData } from "@/data/community";
-import { BoardNav, ChartHead, ChartRow, Pager, TableHead, TableRow, NoticeRow } from "./parts";
+import { ChartHead, ChartRow, Pager, TableHead, TableRow, NoticeRow } from "./parts";
 import styles from "./community.module.css";
 
 type Tab = "all" | "hot";
@@ -31,7 +31,6 @@ export default function BoardView({ data }: { data: BoardData }) {
 
   return (
     <>
-      <BoardNav current={board.key} />
       <div className={styles.boardHead}>
         <div>
           <h1 className="ds-h5">{board.title}</h1>

@@ -10,7 +10,7 @@ import { fmt } from "@/lib/format";
 import { CountBadge, TopicLabel } from "@/components/ui";
 import { ChatIcon, ClockIcon, FlagIcon, ShareIcon, ThumbDownIcon, ThumbUpIcon } from "@/components/ui/StatIcons";
 import { DUMMY_USER } from "@/lib/sitemap";
-import { Author, BoardNav, HotTag, postHref } from "./parts";
+import { Author, HotTag, postHref } from "./parts";
 import styles from "./community.module.css";
 
 const REPORT_REASONS = ["욕설·비하", "스팸·광고", "음란·불법 정보", "개인정보 노출", "도배", "기타"];
@@ -80,8 +80,6 @@ export default function PostView({ data }: { data: PostData }) {
 
   return (
     <>
-      <BoardNav current={post.topic} />
-
       <article className={styles.post} aria-labelledby="post-title">
         <div className={styles.postTags}>
           <TopicLabel label={post.topicLabel} href={`/community/${post.topic}`} />

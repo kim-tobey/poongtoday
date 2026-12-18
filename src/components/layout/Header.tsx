@@ -16,6 +16,11 @@ function NavBadge({ text }: { text: string }) {
   return <span className={`${styles.badge} ${styles.badgeBeta} ${text === "NEW" ? styles.badgeNew : ""}`}>{text}</span>;
 }
 
+/** 하위 메뉴 중 지금 화면 — /community 첫 화면은 실시간 인기글(/community/live)과 같은 화면 */
+function isCurrent(pathname: string, href: string) {
+  return pathname === href || (pathname === "/community" && href === "/community/live");
+}
+
 /** 하위 메뉴가 있는 상단 메뉴 — 마우스를 올리거나 누르면 펼쳐진다 */
 function NavGroup({ item, active }: { item: NavItem; active: boolean }) {
   const [open, setOpen] = useState(false);
@@ -53,6 +58,7 @@ function NavGroup({ item, active }: { item: NavItem; active: boolean }) {
         }}
       >
         {item.label}
+        {item.badge ? <NavBadge text={item.badge} /> : null}
         <svg className={styles.caret} viewBox="0 0 12 12" aria-hidden="true">
           <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -63,8 +69,8 @@ function NavGroup({ item, active }: { item: NavItem; active: boolean }) {
             <Link
               key={c.href}
               href={c.href}
-              className={pathname === c.href ? `${styles.dropItem} ${styles.dropItemActive}` : styles.dropItem}
-              aria-current={pathname === c.href ? "page" : undefined}
+              className={isCurrent(pathname, c.href) ? `${styles.dropItem} ${styles.dropItemActive}` : styles.dropItem}
+              aria-current={isCurrent(pathname, c.href) ? "page" : undefined}
             >
               {c.label}
               {c.badge ? <NavBadge text={c.badge} /> : null}
@@ -217,7 +223,10 @@ export default function Header() {
             <div key={item.label} className={styles.mobileGroup}>
               {item.children ? (
                 <>
-                  <p className={styles.mobileGroupTitle}>{item.label}</p>
+                  <p className={styles.mobileGroupTitle}>
+                    {item.label}
+                    {item.badge ? <NavBadge text={item.badge} /> : null}
+                  </p>
                   {item.children.map((c) => (
                     <Link key={c.href} href={c.href} className={styles.mobileMenuItem}>
                       {c.label}
@@ -263,14 +272,14 @@ export default function Header() {
           );
         })}
       </nav>
-      {/* 하위 메뉴 줄: 지금 메뉴에 하위 화면이 있으면 (SOOP · 펀네이션 데이터) 메뉴 아래 한 줄에 칩으로 늘 보여 준다 (넓은 · 좁은 화면 공통) */}
+      {/* 하위 메뉴 줄: 지금 메뉴에 하위 화면이 있으면 (SOOP · 펀네이션 데이터 · 커뮤니티 게시판) 메뉴 아래 한 줄에 칩으로 늘 보여 준다 (넓은 · 좁은 화면 공통) */}
       {(() => {
         const group = NAV.find((item) => item.children && navActive(pathname, item));
         if (!group) return null;
         return (
           <nav className={styles.subNav} aria-label={`${group.label} 하위 메뉴`}>
             {group.children!.map((c) => {
-              const on = pathname === c.href;
+              const on = isCurrent(pathname, c.href);
               return (
                 <Link
                   key={c.href}

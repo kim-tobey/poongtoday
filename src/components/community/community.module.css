@@ -1,51 +1,6 @@
 /* 커뮤니티 — 펀네이션 v2.0 역할 토큰만 사용
    버튼 · 입력 칸 · 칩 · 빈 상태 · 토스트는 misc/misc.module.css 를 같이 쓴다. */
 
-/* ───────── 게시판 바로가기 줄 ───────── */
-
-.boardNav {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 2px 0;
-}
-
-.boardNav::-webkit-scrollbar {
-  display: none;
-}
-
-.boardChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: var(--r-24);
-  background: var(--elevated);
-  color: var(--text-2);
-  font: 500 13px/16px var(--font-sans);
-  white-space: nowrap;
-}
-
-.boardChip:hover {
-  color: var(--text-strong);
-}
-
-.boardChip svg {
-  width: 14px;
-  height: 14px;
-}
-
-.boardChipOn,
-.boardChipOn:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
-}
-
 .cardHead {
   display: flex;
   align-items: center;
@@ -788,11 +743,6 @@ a.nearRow:hover .postTitle {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  .boardNav {
-    margin: 0 -16px 16px;
-    padding: 2px 16px;
   }
 
   .th {

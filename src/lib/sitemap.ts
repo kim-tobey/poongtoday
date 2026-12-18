@@ -259,7 +259,27 @@ export const NAV: NavItem[] = [
     ],
   },
   { label: "엑셀 랭킹", href: "/excel" },
-  { label: "커뮤니티", href: "/community/live", match: ["/community"], badge: "NEW" },
+  {
+    label: "커뮤니티",
+    href: "/community/live",
+    match: ["/community"],
+    badge: "NEW",
+    // 게시판 12개 (실시간 인기글 + 토픽 11개) — data/community 의 ALL_BOARDS 와 같은 순서 · 이름 (그 파일이 이 파일을 불러서 여기선 직접 적음)
+    children: [
+      { label: "실시간 인기글", href: "/community/live" },
+      { label: "SOOP", href: "/community/soop" },
+      { label: "유튜브", href: "/community/youtube" },
+      { label: "치지직", href: "/community/chzzk" },
+      { label: "펀네이션", href: "/community/funnation" },
+      { label: "엑셀", href: "/community/excel" },
+      { label: "스타", href: "/community/star" },
+      { label: "LOL", href: "/community/lol" },
+      { label: "FC온", href: "/community/fconline" },
+      { label: "게임", href: "/community/game" },
+      { label: "유머", href: "/community/humor" },
+      { label: "스포츠", href: "/community/sports" },
+    ],
+  },
   { label: "포인트 상점", href: "/shop" },
   { label: "미니게임", href: "/minigame", badge: "BETA" },
 ];

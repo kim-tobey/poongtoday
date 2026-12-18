@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/ui/AppLink";
 import { Icon } from "@/components/misc/parts";
 import { postPath } from "@/data/community";
-import { ALL_BOARDS, relTime, type BoardKey, type PinnedNotice, type Post } from "@/data/community";
+import { relTime, type PinnedNotice, type Post } from "@/data/community";
 import { fmt } from "@/lib/format";
 import { TopicLabel } from "@/components/ui";
 import { GradeMark } from "@/components/ui/GradeEmblem";
@@ -18,28 +18,6 @@ import styles from "./community.module.css";
  */
 export function postHref(id: string) {
   return postPath(id);
-}
-
-/** 게시판 바로가기 줄 (실시간 인기글 + 토픽 11개) — 주소 이동 */
-export function BoardNav({ current }: { current?: BoardKey }) {
-  return (
-    <nav className={styles.boardNav} aria-label="게시판">
-      {ALL_BOARDS.map((b) => {
-        const on = b.key === current;
-        return (
-          <Link key={b.key} href={`/community/${b.key}`} className={on ? `${styles.boardChip} ${styles.boardChipOn}` : styles.boardChip} aria-current={on ? "page" : undefined}>
-            {b.key === "live" ? (
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 17l6-6 4 4 8-8" />
-                <path d="M15 7h6v6" />
-              </svg>
-            ) : null}
-            {b.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
 }
 
 /** 작성자 등급 — 게시판용 단순 방패(GradeMark: 한 겹 + 큰 숫자) 14px 칸(방패 실제 11.0 × 12.2 — 옆 시계 아이콘 13과 비슷하게 보이도록). 큰 방패는 GNB · 포인트 상점 */
