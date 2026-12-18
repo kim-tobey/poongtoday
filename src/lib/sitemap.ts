@@ -230,6 +230,8 @@ export interface NavItem {
   badge?: string;
   /** 하위 메뉴 (있으면 드롭다운) */
   children?: { label: string; href: string; badge?: string }[];
+  /** 하위 메뉴가 있어도 상단 메뉴는 드롭다운(▾) 없이 href 로 바로 이동 — 하위 메뉴는 아래 하위 메뉴 줄에만 (커뮤니티) */
+  direct?: boolean;
   /** 이 메뉴가 켜져 보일 주소들 (앞부분 일치) */
   match?: string[];
 }
@@ -264,6 +266,7 @@ export const NAV: NavItem[] = [
     href: "/community/live",
     match: ["/community"],
     badge: "NEW",
+    direct: true,
     // 게시판 12개 (실시간 인기글 + 토픽 11개) — data/community 의 ALL_BOARDS 와 같은 순서 · 이름 (그 파일이 이 파일을 불러서 여기선 직접 적음)
     children: [
       { label: "실시간 인기글", href: "/community/live" },

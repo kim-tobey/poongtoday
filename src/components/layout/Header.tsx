@@ -163,7 +163,7 @@ export default function Header() {
         <nav className={styles.desktopNav} aria-label="주요 메뉴">
           {NAV.map((item) => {
             const active = navActive(pathname, item);
-            if (item.children) return <NavGroup key={item.label} item={item} active={active} />;
+            if (item.children && !item.direct) return <NavGroup key={item.label} item={item} active={active} />;
             return (
               <Link
                 key={item.href}
