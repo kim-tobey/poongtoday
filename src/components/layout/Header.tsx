@@ -7,7 +7,7 @@ import Logo from "@/components/ui/Logo";
 import { ACCOUNT_MENU, DUMMY_USER, NAV, navActive, type NavItem } from "@/lib/sitemap";
 import GradeEmblem from "@/components/ui/GradeEmblem";
 import AlertSettings from "./AlertSettings";
-import { Bell3D, Search3D } from "./Icons3D";
+import { BellIcon, SearchIcon } from "./HeaderIcons";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
@@ -179,11 +179,11 @@ export default function Header() {
         </nav>
 
         <div className={`${styles.side} ${styles.sideEnd}`}>
-          <Link href="/search" className={`${styles.iconButton} ${styles.icon3d}`} aria-label="검색" title="검색">
-            <Search3D />
+          <Link href="/search" className={`${styles.iconButton} ${styles.iconLine}`} aria-label="검색" title="검색">
+            <SearchIcon />
           </Link>
-          <Link href="/notifications" className={`${styles.iconButton} ${styles.icon3d} ${styles.bell}`} aria-label={`알림 ${DUMMY_USER.unread}개`} title="알림">
-            <Bell3D />
+          <Link href="/notifications" className={`${styles.iconButton} ${styles.iconLine} ${styles.bell}`} aria-label={`알림 ${DUMMY_USER.unread}개`} title="알림">
+            <BellIcon />
             {DUMMY_USER.unread > 0 ? <span className={styles.dot}>{DUMMY_USER.unread}</span> : null}
           </Link>
           <AlertSettings />

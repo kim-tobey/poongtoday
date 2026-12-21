@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { GIFT_ALERT_DEFAULT, readGiftAlert, saveGiftAlert, type GiftAlertSettings } from "@/lib/giftAlert";
-import { Gear3D } from "./Icons3D";
+import { GearIcon } from "./HeaderIcons";
 import styles from "./Header.module.css";
 
 const SEC_OPTIONS = [3, 5, 8, 12];
@@ -45,8 +45,8 @@ export default function AlertSettings() {
 
   return (
     <>
-      <button type="button" className={`${styles.iconButton} ${styles.icon3d}`} aria-label="후원 알림 설정" title="후원 알림 설정" onClick={open}>
-        <Gear3D />
+      <button type="button" className={`${styles.iconButton} ${styles.iconLine}`} aria-label="후원 알림 설정" title="후원 알림 설정" onClick={open}>
+        <GearIcon />
       </button>
 
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="alert-settings-title">

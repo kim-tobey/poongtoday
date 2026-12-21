@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon3D, Sun3D } from "./Icons3D";
+import { MoonIcon, SunIcon } from "./HeaderIcons";
 import styles from "./Header.module.css";
 
 type Theme = "dark" | "light";
@@ -32,8 +32,9 @@ export default function ThemeToggle() {
 
 
   return (
-    <button type="button" className={`${styles.iconButton} ${styles.icon3d}`} onClick={toggle} aria-label={label} title={label}>
-      {theme === "dark" ? <Moon3D /> : <Sun3D />}
+    <button type="button" className={`${styles.iconButton} ${styles.iconLine}`} onClick={toggle} aria-label={label} title={label}>
+      {/* 누르면 바뀔 모드를 보여 준다: 다크 → 해 · 라이트 → 달 */}
+      {theme === "dark" ? <SunIcon /> : <MoonIcon />}
     </button>
   );
 }

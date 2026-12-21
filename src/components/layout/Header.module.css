@@ -260,23 +260,28 @@
   transform: rotate(180deg);
 }
 
-/* 3D 아이콘 (검색 · 알림 · 설정 · 다크/라이트) — 살짝 떠 있다가 올리면 더 떠오른다 */
-.iconButton.icon3d svg {
-  width: 26px;
-  height: 26px;
+/* 라인 아이콘 (검색 · 알림 · 설정 · 다크/라이트) — 선 굵기 2 · 둥근 끝, 색은 글자색(--text-strong).
+   올리면 살짝 떠오른다 */
+.iconButton.iconLine {
+  color: var(--text-strong);
+}
+
+.iconButton.iconLine svg {
+  width: 24px;
+  height: 24px;
   transition: transform 0.18s ease;
 }
 
-.iconButton.icon3d:hover svg {
+.iconButton.iconLine:hover svg {
   transform: translateY(-1.5px) scale(1.06);
 }
 
-.iconButton.icon3d:active svg {
+.iconButton.iconLine:active svg {
   transform: translateY(0.5px) scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .iconButton.icon3d svg {
+  .iconButton.iconLine svg {
     transition: none;
   }
 }
